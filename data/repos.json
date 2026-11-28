@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -61,6 +61,20 @@
         "가짜 3D"
       ],
       "addedAt": "2026-11-28"
+    },
+    {
+      "repo": "Sorbh/interview-me",
+      "vendor": "Sorbh",
+      "category": "tool",
+      "summary": "모호한 요구사항을 시니어 아키텍트처럼 되물어 가며 구현 가능한 기획서(spec)로 바꿔 주는 Claude Code 스킬. 결정 기록·구현 순서까지 남기고, 쓴 기획서가 코드와 어긋난 지점도 검사한다.",
+      "tags": [
+        "Claude Code",
+        "요구사항 분석",
+        "기획서",
+        "스펙 검증"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
     },
     {
       "repo": "daangn/stackflow",
