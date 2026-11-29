@@ -17416,6 +17416,20 @@
       ],
       "addedAt": "2026-11-29",
       "addedVia": "starred"
+    },
+    {
+      "repo": "stablyai/orca",
+      "vendor": "스테이블리 AI",
+      "category": "tool",
+      "summary": "내 구독으로 클로드 코드·코덱스 같은 코딩 에이전트를 여러 개 굴리는 오케스트레이터. 데스크톱·모바일·원격 런타임에서 같은 봇 떼를 쓴다.",
+      "tags": [
+        "TypeScript",
+        "ai-agents",
+        "claude-code",
+        "codex"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
     }
   ]
 }

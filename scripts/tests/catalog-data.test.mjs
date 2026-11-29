@@ -58,7 +58,7 @@ test('카탈로그: 모든 항목에 한국어 한 줄 소개·분류·태그가
 
 test('카탈로그: 별표 720개와 커뮤니티 수집분이 모두 실려 있다', () => {
   const via = (name) => curated.repos.filter((repo) => repo.addedVia === name).length;
-  assert.equal(via('starred'), 749);
+  assert.equal(via('starred'), 750);
   assert.ok(via('show_hn') + via('lobsters') >= 300, `커뮤니티 ${via('show_hn') + via('lobsters')}개`);
   const inCatalog = new Set(catalog.repos.map((repo) => repo.repo.toLowerCase()));
   const missing = curated.repos.filter((repo) => !inCatalog.has(repo.repo.toLowerCase()));
