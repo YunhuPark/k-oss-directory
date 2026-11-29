@@ -17007,6 +17007,415 @@
       ],
       "addedAt": "2026-11-26",
       "addedVia": "show_hn"
+    },
+    {
+      "repo": "ooolabdev/ooosplat",
+      "vendor": "ooolab",
+      "category": "ai",
+      "summary": "영상·이미지를 한 번의 클릭으로 3D 가우시안 스플랫으로 바꿔 주는 로컬 데스크톱 앱.",
+      "tags": [
+        "Rust",
+        "3d",
+        "gaussian-splatting"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "vendor": "Chrome DevTools 팀",
+      "category": "tool",
+      "summary": "코딩 에이전트가 크롬 개발자도구로 실제 페이지를 열어 보고 성능·네트워크·콘솔을 직접 확인하게 해 주는 MCP 서버.",
+      "tags": [
+        "TypeScript",
+        "browser",
+        "chrome",
+        "chrome-devtools",
+        "debugging"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "CopilotKit/CopilotKit",
+      "vendor": "CopilotKit",
+      "category": "frontend",
+      "summary": "에이전트를 앱 안에 넣는 프론트엔드 스택. React·Angular·모바일·Slack에서 생성형 UI를 붙이고, AG-UI 프로토콜의 원조다.",
+      "tags": [
+        "TypeScript",
+        "agent",
+        "agent-native",
+        "agentic-ai",
+        "agents"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "HKUDS/CLI-Anything",
+      "vendor": "홍콩대 HKUDS",
+      "category": "tool",
+      "summary": "코드베이스만 주면 어떤 프로그램이든 에이전트가 쓰는 CLI로 만들어 주는 플러그인. 설치해 둔 CLI를 모아 둔 CLI-Hub도 함께 쓴다.",
+      "tags": [
+        "Python"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "zarazhangrui/frontend-slides",
+      "vendor": "zarazhangrui",
+      "category": "tool",
+      "summary": "에이전트의 프론트엔드 감각으로 웹 슬라이드를 만들어 주는 스킬. PPT 대신 브라우저에서 발표한다.",
+      "tags": [
+        "JavaScript",
+        "ai-slides",
+        "anthropic",
+        "claude",
+        "claude-code"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "NomaDamas/k-skill",
+      "vendor": "NomaDamas",
+      "category": "tool",
+      "summary": "한국 생활에 맞춘 에이전트 스킬 모음. 콘서트 잔여석·영화 시간표·항공권 최저가·한글 문서까지 한국 서비스에 붙여 쓴다.",
+      "tags": [
+        "JavaScript"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "obsidianmd/obsidian-skills",
+      "vendor": "Obsidian",
+      "category": "tool",
+      "summary": "에이전트가 옵시디언과 열린 형식(Markdown·Bases·JSON Canvas)을 다루게 해 주는 공식 스킬.",
+      "tags": [
+        "Shell",
+        "agents",
+        "agentskills",
+        "bases",
+        "chatgpt"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "titanwings/distilly",
+      "vendor": "titanwings",
+      "category": "ai",
+      "summary": "동료·지인·공인을 소재에서 출발한 Person Profile로 증류해 에이전트 스킬로 만든다. 전신은 Colleague Skill.",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "agentic-ai",
+        "ai-agent",
+        "ai-agents"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "wheresryan22/anatomy",
+      "vendor": "wheresryan22",
+      "category": "ai",
+      "summary": "기계와 시스템을 등각 투영 일러스트로 뜯어 보여 주는 에이전트 스킬. 돌려 보고 분해하는 턴테이블까지 만든다.",
+      "tags": [
+        "JavaScript",
+        "agent-skill",
+        "open-source",
+        "svg",
+        "vizualization"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "latent-spaces/brag",
+      "vendor": "latent-spaces",
+      "category": "tool",
+      "summary": "방금 만든 프로젝트를 짧게 공유할 수 있는 런치 영상으로 바꿔 주는 스킬. 한 줄 명령으로 홍보 영상이 나온다.",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "hyperframes"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "AgriciDaniel/claude-seo",
+      "vendor": "AgriciDaniel",
+      "category": "tool",
+      "summary": "기술 SEO부터 E-E-A-T·스키마·GEO/AEO까지 훑는 SEO 스킬. 서브 스킬 26개와 서브 에이전트 19개로 나뉜다.",
+      "tags": [
+        "Python",
+        "ai",
+        "ai-seo",
+        "claude-code",
+        "claude-code-skill"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "zubair-trabzada/geo-seo-claude",
+      "vendor": "zubair-trabzada",
+      "category": "tool",
+      "summary": "AI 검색에 인용되도록 사이트를 손보는 GEO 우선 SEO 스킬. 인용 가능성 점수와 AI 크롤러 진단을 낸다.",
+      "tags": [
+        "Python"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "OthmanAdi/planning-with-files",
+      "vendor": "OthmanAdi",
+      "category": "tool",
+      "summary": "파일로 계획을 남겨 긴 작업을 이어 가게 하는 스킬. 세션이 끊겨도 마크다운 계획에서 복구한다.",
+      "tags": [
+        "Shell",
+        "agent-skills",
+        "autonomous-agents",
+        "claude",
+        "claude-code"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "microsoft/TokenEconomizer",
+      "vendor": "마이크로소프트",
+      "category": "tool",
+      "summary": "코딩 에이전트의 토큰 비용을 경험 기반으로 조절하는 블랙박스 비용 관리 도구.",
+      "tags": [
+        "Python",
+        "agentic-ai",
+        "agentic-coding",
+        "ai-coding",
+        "ai-coding-assistant"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "iart-ai/motion-skills",
+      "vendor": "iart-ai",
+      "category": "ai",
+      "summary": "키네틱 타이포·모션 그래픽·영상 제작을 가르치는 오픈소스 스킬 56종 모음.",
+      "tags": [
+        "HTML",
+        "agent-skills",
+        "ai-agents",
+        "ai-animation",
+        "claude-code"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "CloudAI-X/threejs-skills",
+      "vendor": "CloudAI-X",
+      "category": "frontend",
+      "summary": "three.js 최신 문법을 에이전트가 정확히 쓰게 해 주는 스킬. 조명·재질·카메라·움직임을 3D 장면으로 짜 준다.",
+      "tags": [],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Avijit07x/animateicons",
+      "vendor": "Avijit07x",
+      "category": "frontend",
+      "summary": "React·Vue·Angular·바닐라 JS에서 쓰는 무료 애니메이션 아이콘 1,500종.",
+      "tags": [
+        "TypeScript",
+        "angular",
+        "animated-icons",
+        "animation",
+        "framer-motion"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "StaticMania/tween-ui",
+      "vendor": "StaticMania",
+      "category": "frontend",
+      "summary": "GSAP·Tailwind로 만든 애니메이션 React 컴포넌트. shadcn 레지스트리로 소스를 복사해 가져간다.",
+      "tags": [
+        "TypeScript",
+        "components",
+        "gsap",
+        "gsap-scrolltrigger",
+        "motion"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "PyModel/react-frontend-skills",
+      "vendor": "PyModel",
+      "category": "frontend",
+      "summary": "React 19·Next.js 16·TypeScript 7 기준의 프론트엔드 에이전트 스킬 모음.",
+      "tags": [
+        "JavaScript",
+        "agent-skills",
+        "ai-agents",
+        "ai-coding-assistant",
+        "claude-code"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "oil-oil/oil-ui",
+      "vendor": "oil-oil",
+      "category": "frontend",
+      "summary": "여러 UI 방향을 나란히 만들어 비교하게 해 주는 디자인 스킬. 고른 방향으로 화면을 다듬는다.",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "ai-design",
+        "claude-code",
+        "claude-code-skill"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "fatihaydost/brand-identity-skill",
+      "vendor": "fatihaydost",
+      "category": "frontend",
+      "summary": "로고·글꼴·색을 한 세트로 설계하는 브랜드 아이덴티티 스킬. 사이즈별 로고와 PDF 가이드까지 뽑아 준다.",
+      "tags": [
+        "Python",
+        "accessibility",
+        "agent-skills",
+        "agy",
+        "brand"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "enesozturk/dimensional-drawing",
+      "vendor": "enesozturk",
+      "category": "frontend",
+      "summary": "애플 스타일의 입체 UI 컴포넌트 그림을 만들어 주는 스킬.",
+      "tags": [
+        "HTML",
+        "skills",
+        "ui"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "INSANE0777/Awwwards-mcp",
+      "vendor": "INSANE0777",
+      "category": "frontend",
+      "summary": "어워즈 수상 사이트를 밀어 검색해 실화면과 색·질감까지 가져와 재현하게 해 주는 MCP 서버.",
+      "tags": [
+        "TypeScript",
+        "ai-agents",
+        "awwwards",
+        "claude-code",
+        "codex"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "dream-num/univer",
+      "vendor": "드림넘(Univer)",
+      "category": "frontend",
+      "summary": "엑셀·문서·슬라이드를 앱 안에 넣는 오피스 SDK. 편집·계산·협업·파일 처리를 한 번에 붙인다.",
+      "tags": [
+        "TypeScript",
+        "board",
+        "collaboration",
+        "doc",
+        "docx"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance-src",
+      "vendor": "Google Chrome 팀",
+      "category": "learn",
+      "summary": "코딩 에이전트가 최신 웹 베스트 프랙티스를 계속 따르게 하는 참조 소스.",
+      "tags": [
+        "TypeScript"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "vendor": "알리바바",
+      "category": "tool",
+      "summary": "알리바바 규모에서 굴린 코드 리뷰 도구. 결정적 파이프라인과 LLM을 섞어 빠르게 리뷰한다.",
+      "tags": [
+        "Go",
+        "agent",
+        "agent-skills",
+        "code-review",
+        "code-review-assistant"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ag-ui-protocol/ag-ui",
+      "vendor": "ag-ui-protocol",
+      "category": "frontend",
+      "summary": "에이전트와 프론트엔드를 잇는 상호작용 프로토콜 AG-UI. 에이전트를 웹 앱 안으로 들인다.",
+      "tags": [
+        "TypeScript",
+        "ag-ui-protocol",
+        "agent-frontend",
+        "agent-ui",
+        "agentic-workflow"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "backnotprop/plannotator",
+      "vendor": "backnotprop",
+      "category": "tool",
+      "summary": "에이전트 작업을 계획·결정·주석·코드 리뷰 단계에서 붙잡아 두는 작업 공간.",
+      "tags": [
+        "TypeScript",
+        "agents",
+        "claude-code",
+        "code-review",
+        "codex"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "vendor": "erkamyaman",
+      "category": "tool",
+      "summary": "앱을 Rust로 한 조각씩 다시 쓰게 도와주는 스킬. 매 단계 원본과 대조해 검증한다.",
+      "tags": [
+        "Rust",
+        "agent-skills",
+        "claude-code",
+        "cli",
+        "code-migration"
+      ],
+      "addedAt": "2026-11-29",
+      "addedVia": "starred"
     }
   ]
 }
