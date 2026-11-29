@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -17429,6 +17429,52 @@
         "codex"
       ],
       "addedAt": "2026-11-29",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "vendor": "엔비디아",
+      "category": "ai",
+      "summary": "AI 에이전트 스킬·플러그인을 여러 단계 품질 게이트로 채점하는 평가 프레임워크. 보안 스캔, 하네스 호환성, 스킬 간 기능 중복, 합성 평가 데이터셋 생성, 실제 에이전트 실행까지 한 번에 검사하고 그 CI 템플릿을 다른 저장소에 그대로 붙인다.",
+      "tags": [
+        "AI 에이전트",
+        "평가",
+        "스킬",
+        "보안 스캔",
+        "CI"
+      ],
+      "addedAt": "2026-11-30",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "vendor": "구글 랩스",
+      "category": "tool",
+      "summary": "말로 화면을 설명하면 디자인이 나오는 구글 Stitch MCP 서버용 에이전트 스킬 모음. Agent Skills 표준을 따라 Antigravity·Gemini CLI·클로드 코드·커서에서 같은 스킬을 쓴다.",
+      "tags": [
+        "Agent Skills",
+        "Stitch",
+        "UI 디자인",
+        "MCP"
+      ],
+      "addedAt": "2026-11-30",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Tencent/LoopForge",
+      "vendor": "텐센트",
+      "category": "tool",
+      "summary": "코딩 에이전트에게 일을 순서대로 시키는 셀프호스팅 워크플로 엔진. CodeBuddy·Codex·클로드 코드를 스크립트와 사람 승인 게이트로 엮어 자기 서버에서 돌린다.",
+      "tags": [
+        "AI 에이전트",
+        "워크플로",
+        "오케스트레이션",
+        "셀프호스팅"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT License (자체 확인)",
+      "licenseSource": "curated",
+      "addedAt": "2026-11-30",
       "addedVia": "starred"
     }
   ]
