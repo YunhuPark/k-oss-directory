@@ -53,6 +53,7 @@ K-OSS Directory는 **해외 인디 개발자·소규모 팀의 프로젝트와 �
 | Reddit (`r/opensource` 등) | — | — | 0 | 네트워크에서 403(You've been blocked by network security)으로 접근 불가 — 다음에 다시 시도 |
 
 별표에서 뺀 것: 보관(archived) 52개, AGPL·GPL·SSPL·NOASSERTION 등 비상업/불명 라이선스 430개, 이미 수록된 36개.
+2026-11-30에 인스타 트렌딩·클로드 스킬 게시물에서 확인한 13개 중 `multica-ai/andrej-karpathy-skills`·`anthropics/skills`는 LICENSE 파일이 없어 제외했습니다(별표는 유지). `Tencent/LoopForge`는 GitHub가 NOASSERTION으로 읽지만 LICENSE 원문이 MIT라 큐레이션 값으로 넣었습니다.
 커뮤니티에서 뺀 것: 존재하지 않음 15개, 보관 21개, 비상업 라이선스 283개, 확인 실패 95개, 스타 100 미만 또는 3년 이상 방치 245개.
 별점·최근 푸시 같은 수치는 `public/data/catalog.json`이 매일 갱신하므로, 최신 값은 사이트에서 보는 편이 정확합니다.
 
