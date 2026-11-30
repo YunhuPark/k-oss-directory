@@ -5,7 +5,7 @@
  * Cloudflare Pages도 같은 방식(정적 파일)으로 서빙하므로 미리보기 = 배포본에 가깝다.
  */
 import http from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,32 +25,61 @@ const TYPES = {
 };
 
 export function createServer(root = ROOT) {
+  const publicRoot = path.resolve(root);
+  const within = (base, target) => {
+    const relative = path.relative(base, target);
+    return relative === '' || (relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative));
+  };
+  const reply = (response, status, body, headers = {}) => {
+    response.writeHead(status, { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers });
+    response.end(body);
+  };
   return http.createServer(async (request, response) => {
+    const host = typeof request.headers.host === 'string'
+      ? /^(?:localhost|127\.0\.0\.1|\[::1\])(?::([0-9]{1,5}))?$/i.exec(request.headers.host)
+      : null;
+    if (!host || (host[1] !== undefined && (+host[1] < 1 || +host[1] > 65535))) {
+      reply(response, 403, 'Forbidden');
+      return;
+    }
+    if (!['GET', 'HEAD'].includes(request.method)) {
+      reply(response, 405, 'Method not allowed', { allow: 'GET, HEAD' });
+      return;
+    }
     try {
       const url = decodeURIComponent((request.url ?? '/').split('?')[0]);
       const relative = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
-      const file = path.join(root, relative);
-      // 경로 탈출(../) 방지: root 자체이거나 root 바로 아래 경로만 허용
-      if (file !== root && !file.startsWith(root + path.sep)) {
-        response.writeHead(403).end('Forbidden');
+      const file = path.resolve(publicRoot, relative);
+      if (!within(publicRoot, file)) {
+        reply(response, 403, 'Forbidden');
         return;
       }
-      const info = await stat(file).catch(() => null);
-      const target = info?.isDirectory() ? path.join(file, 'index.html') : file;
+      // Lexical checks alone do not stop directory symlinks/Windows junctions.
+      const realRoot = await realpath(publicRoot);
+      let target = await realpath(file);
+      if (!within(realRoot, target)) {
+        reply(response, 403, 'Forbidden');
+        return;
+      }
+      if ((await stat(target)).isDirectory()) target = await realpath(path.join(target, 'index.html'));
+      if (!within(realRoot, target)) {
+        reply(response, 403, 'Forbidden');
+        return;
+      }
       const body = await readFile(target);
-      response.writeHead(200, {
-        'content-type': TYPES[path.extname(target)] ?? 'application/octet-stream',
-        'cache-control': 'no-store',
+      reply(response, 200, request.method === 'HEAD' ? undefined : body, {
+        'content-type': TYPES[path.extname(target).toLowerCase()] ?? 'application/octet-stream',
+        'content-length': body.byteLength,
       });
-      response.end(body);
     } catch {
-      response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found');
+      reply(response, 404, 'Not found', { 'content-type': 'text/plain; charset=utf-8' });
     }
   });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  createServer().listen(PORT, () => {
-    console.log(`K-OSS Directory → http://localhost:${PORT}`);
+  const server = createServer();
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log(`K-OSS Directory → http://127.0.0.1:${server.address().port}`);
   });
 }
