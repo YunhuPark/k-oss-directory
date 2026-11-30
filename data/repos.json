@@ -17476,6 +17476,80 @@
       "licenseSource": "curated",
       "addedAt": "2026-11-30",
       "addedVia": "starred"
+    },
+    {
+      "repo": "DojoCodingLabs/remotion-superpowers",
+      "vendor": "Dojo Coding",
+      "category": "tool",
+      "summary": "클로드 코드·코덱스·제미나이 CLI에서 Remotion 영상 제작을 통째로 맡기는 에이전트 스킬·플러그인. 대본 한 줄로 보이스오버·배경음악·스톡 영상·AI 이미지·틱톡식 자막·트랜지션을 만들고, 렌더 결과를 AI가 직접 보고 고친다.",
+      "tags": [
+        "Agent Skills",
+        "영상 제작",
+        "Remotion",
+        "MCP"
+      ],
+      "addedAt": "2026-11-30",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Owl-Listener/designer-skills",
+      "vendor": "MC Dean",
+      "category": "tool",
+      "summary": "디자인 실무를 에이전트가 바로 쓸 수 있게 정리한 스킬·커맨드 모음. 리서치·디자인 시스템·UX 전략·UI·인터랙션·프로토타이핑·디자인 운영·비주얼 크리틱까지 5개 컬렉션, 273개 스킬과 76개 커맨드를 클로드 코드·제미나이 CLI에서 같은 방식으로 쓴다.",
+      "tags": [
+        "Agent Skills",
+        "디자인 시스템",
+        "UX",
+        "UI"
+      ],
+      "addedAt": "2026-11-30",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "LobzyJay/motion-design-with-claude-and-codex",
+      "vendor": "LobzyJay",
+      "category": "tool",
+      "summary": "애프터이펙트·블렌더로 모션을 만드는 사람을 위한 에이전트 스킬 세트. 12원칙·이징 분류·타이밍, ExtendScript·표현식, bpy 키프레이밍을 가르치고 After Effects·Blender MCP로 작업 중인 툴을 직접 조작한다.",
+      "tags": [
+        "Agent Skills",
+        "모션 디자인",
+        "애프터이펙트",
+        "블렌더",
+        "MCP"
+      ],
+      "addedAt": "2026-11-30",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "neonwatty/logo-designer-skill",
+      "vendor": "neonwatty",
+      "category": "tool",
+      "summary": "브랜드를 인터뷰하고 SVG 로고 시안 3~5개를 나란히 띄워 고르고 다듬어 PNG(16~2048px)로 내보내는 로고 디자인 에이전트 스킬. 클로드 코드 플러그인·코덱스에서 함께 쓴다.",
+      "tags": [
+        "Agent Skills",
+        "로고",
+        "SVG",
+        "디자인"
+      ],
+      "addedAt": "2026-11-30",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "op7418/logo-generator-skill",
+      "vendor": "op7418",
+      "category": "tool",
+      "summary": "제품 특성만 알려 주면 SVG 로고 시안 6개 이상을 만들고, 12가지 배경 스타일의 고급 쇼케이스 이미지까지 뽑는 로고 생성 스킬. Gemini 3.1 Flash 이미지 모델로 목업을 만들고 HTML 프리뷰로 보여 준다.",
+      "tags": [
+        "Agent Skills",
+        "로고",
+        "SVG",
+        "제미나이"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT License (README 명시, LICENSE 파일 없음)",
+      "licenseSource": "curated",
+      "addedAt": "2026-11-30",
+      "addedVia": "starred"
     }
   ]
 }
