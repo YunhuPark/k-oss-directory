@@ -1,3 +1,5 @@
+import { safeHttpUrl } from '../../public/lib/links.mjs';
+
 /**
  * 순수 함수 모음: GitHub API 응답 + 큐레이션 정보 → catalog.json 항목.
  * 네트워크·파일 접근은 여기에 없다(sync_repos.mjs / seed_from_gh.mjs 담당).
@@ -171,7 +173,7 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now }) {
     licenseName: curated.license ? curated.licenseName ?? null : repo.license?.name ?? null,
     licenseSource: curated.license ? 'curated' : apiLicense ? 'github' : 'none',
     commercialUse: isCommercialLicense(license),
-    homepage: repo.homepage && repo.homepage.trim() ? repo.homepage.trim() : null,
+    homepage: safeHttpUrl(repo.homepage),
     pushedAt: repo.pushed_at ?? null,
     updatedAt: repo.updated_at ?? null,
     createdAt: repo.created_at ?? null,
