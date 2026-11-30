@@ -1,3 +1,4 @@
+import { safeHttpUrl } from './lib/links.mjs';
 import {
   FILTERS,
   SORTS,
@@ -514,6 +515,9 @@ function judgment(repo) {
 }
 
 function detailHtml(repo) {
+  // Recheck at render time: old cached catalogs may predate sync validation.
+  const homepage = safeHttpUrl(repo.homepage);
+  const repositoryUrl = safeHttpUrl(repo.url) || `https://github.com/${String(repo.repo ?? '').split('/').map(encodeURIComponent).join('/')}`;
   const now = state.generatedAt ? new Date(state.generatedAt) : new Date();
   const cloneCommand = `git clone https://github.com/${repo.repo}.git`;
 
@@ -574,11 +578,11 @@ function detailHtml(repo) {
       </p>
     </div>
     <div class="detail-actions">
-      <a class="button button-primary" href="${escapeHtml(repo.url)}" target="_blank" rel="noreferrer noopener">GitHub 열기 ↗</a>
+      <a class="button button-primary" href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noreferrer noopener">GitHub 열기 ↗</a>
       ${
-        repo.homepage
-          ? `<a class="button" href="${escapeHtml(repo.homepage)}" target="_blank" rel="noreferrer noopener">공식 사이트 ↗</a>`
-          : `<a class="button" href="${escapeHtml(`${repo.url}#readme`)}" target="_blank" rel="noreferrer noopener">README 보기 ↗</a>`
+        homepage
+          ? `<a class="button" href="${escapeHtml(homepage)}" target="_blank" rel="noreferrer noopener">공식 사이트 ↗</a>`
+          : `<a class="button" href="${escapeHtml(`${repositoryUrl}#readme`)}" target="_blank" rel="noreferrer noopener">README 보기 ↗</a>`
       }
     </div>`;
 }
