@@ -21,7 +21,7 @@ K-OSS Directory는 **해외 인디 개발자·소규모 팀의 프로젝트와 �
   <img src="docs/demo.gif" alt="K-OSS Directory 사용 데모 — 검색·카테고리 필터·상세 모달의 git clone 복사·다크 모드" width="880">
 </p>
 
-<p align="center"><sub>검색어 입력 → <code>MCP · 스킬</code> 필터 → 정렬 → 상세 모달의 <code>git clone</code> 복사 → 다크 모드 (실제 사이트 화면 11초 녹화)</sub></p>
+<p align="center"><sub>검색어 입력(<code>mcp</code>) → <code>AI·데이터</code> 카테고리 → 상세 모달의 <code>git clone</code> 복사 → 다크 모드 (실제 사이트 화면 13초 녹화)</sub></p>
 
 <details>
 <summary>모바일 화면 보기 (360px)</summary>
