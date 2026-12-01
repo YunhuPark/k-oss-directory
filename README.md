@@ -18,10 +18,10 @@ K-OSS Directory는 **해외 인디 개발자·소규모 팀의 프로젝트와 �
 화면에서는 이 다섯 가지를 카드 한 장에 담고, 검색·카테고리·필터·정렬이 즉시 반영됩니다. 목록은 **24개씩 먼저 보여 주고 `더 보기 (N개 남음)` 버튼으로 이어서 펼칩니다**. 검색은 한·영 유의어 사전과 BM25 관련도 점수로 돌아갑니다. `화면`이라고만 쳐도 `ui`·`ux`·`컴포넌트`·`프론트엔드` 항목이 관련도 순으로 올라오고, `-`·`_`·`/`·공백을 모두 구분자로 봐서 `k-ui-ux`를 쳐도 `k-style-ui-ux`가 바로 나옵니다. 카드마다 `git clone` 명령을 복사할 수 있고, 라이트/다크 모드 선택은 `localStorage`에 남습니다. 모바일 360px에서도 상세 모달은 헤더·하단 버튼이 고정되고 본문만 스크롤되어 `GitHub 열기`가 가려지지 않습니다. 본문 글꼴은 Pretendard이고, 본문 대비는 라이트·다크 모두 4.5:1 이상입니다.
 
 <p align="center">
-  <img src="docs/demo.gif" alt="K-OSS Directory 사용 데모 — 검색·카테고리 필터·상세 모달의 git clone 복사·다크 모드" width="880">
+  <img src="docs/demo.gif" alt="K-OSS Directory 기능 소개 데모 — 검색·카테고리 필터·상세 모달의 git clone 복사·다크 모드" width="880">
 </p>
 
-<p align="center"><sub>검색어 입력(<code>mcp</code>) → <code>AI·데이터</code> 카테고리 → 상세 모달의 <code>git clone</code> 복사 → 다크 모드 (실제 사이트 화면 13초 녹화)</sub></p>
+<p align="center"><sub>1/3 검색(<code>화면</code>) → 2/3 카드의 상업 무료·라이선스 판정 → 3/3 <code>MCP · 스킬</code> 필터 (실제 사이트 화면 20초, 12fps)</sub></p>
 
 <details>
 <summary>모바일 화면 보기 (360px)</summary>
