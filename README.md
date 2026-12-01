@@ -21,7 +21,7 @@ K-OSS Directory는 **해외 인디 개발자·소규모 팀의 프로젝트와 �
   <img src="docs/demo.gif" alt="K-OSS Directory 기능 소개 데모 — 검색·카테고리 필터·상세 모달의 git clone 복사·다크 모드" width="880">
 </p>
 
-<p align="center"><sub>1/3 검색(<code>화면</code>) → 2/3 카드의 상업 무료·라이선스 판정 → 3/3 <code>MCP · 스킬</code> 필터 (실제 사이트 화면 20초, 12fps)</sub></p>
+<p align="center"><sub>1/3 검색(<code>화면</code>) → 2/3 카드의 상업 무료·라이선스 판정 → 3/3 <code>MCP · 스킬</code> 필터 (실제 사이트 화면 28초, 12.5fps)</sub></p>
 
 <details>
 <summary>모바일 화면 보기 (360px)</summary>
