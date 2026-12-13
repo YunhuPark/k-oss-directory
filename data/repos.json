@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -17550,6 +17550,19 @@
       "licenseSource": "curated",
       "addedAt": "2026-11-30",
       "addedVia": "starred"
+    },
+    {
+      "repo": "cooldk/comfyui-kunavo-video-quote",
+      "vendor": "Kunavo",
+      "category": "ai",
+      "summary": "ComfyUI에서 영상 렌더링 전에 모델·해상도·길이별 예상 비용을 계산하는 노드. 공개 가격표를 읽어 한 편 비용과 계산 근거를 돌려주고, API 키는 필요 없다.",
+      "tags": [
+        "Python",
+        "ComfyUI",
+        "비용 계산"
+      ],
+      "addedAt": "2026-12-14",
+      "addedVia": "issue"
     }
   ]
 }

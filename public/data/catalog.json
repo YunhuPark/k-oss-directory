@@ -2,7 +2,7 @@
   "generatedAt": "2026-11-30T01:16:00.376Z",
   "recentSince": "2026-08-30T01:16:00.376Z",
   "source": "github-api",
-  "count": 1361,
+  "count": 1362,
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -59895,6 +59895,42 @@
       "dockerSource": "none",
       "url": "https://github.com/op7418/logo-generator-skill",
       "recent": false,
+      "stale": false
+    },
+    {
+      "repo": "cooldk/comfyui-kunavo-video-quote",
+      "name": "comfyui-kunavo-video-quote",
+      "owner": "cooldk",
+      "vendor": "Kunavo",
+      "category": "ai",
+      "summary": "ComfyUI에서 영상 렌더링 전에 모델·해상도·길이별 예상 비용을 계산하는 노드. 공개 가격표를 읽어 한 편 비용과 계산 근거를 돌려주고, API 키는 필요 없다.",
+      "tags": [
+        "Python",
+        "ComfyUI",
+        "비용 계산"
+      ],
+      "description": "Read a resolution-specific video price in ComfyUI before rendering. No API key or generation call.",
+      "stars": 0,
+      "forks": 1,
+      "openIssues": 0,
+      "language": "Python",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "licenseSource": "github",
+      "commercialUse": true,
+      "homepage": null,
+      "pushedAt": "2026-11-30T01:36:20Z",
+      "updatedAt": "2026-11-30T01:36:24Z",
+      "createdAt": "2026-11-30T01:36:13Z",
+      "archived": false,
+      "defaultBranch": "main",
+      "topics": [],
+      "koreanDocs": false,
+      "koreanDocsSource": "readme",
+      "docker": false,
+      "dockerSource": "none",
+      "url": "https://github.com/cooldk/comfyui-kunavo-video-quote",
+      "recent": true,
       "stale": false
     }
   ]
