@@ -11,7 +11,7 @@ K-OSS Directory는 **해외 인디 개발자·소규모 팀의 프로젝트와 �
 
 - 🌍 **글로벌 + 한국** — 해외 개인·소규모 팀이 만든 실무 오픈소스와 한국 팀·기업·개인 개발자 저장소를 함께, 사람이 검수해 넣습니다.
 - 📘 **한국어 문서** — `README.ko.md` 같은 번역본 존재 여부와 README 한글 비중으로 자동 판정합니다.
-- ⚖️ **상업 무료 라이선스** — MIT·Apache-2.0·BSD·ISC·MPL-2.0·OFL-1.1 등 SPDX 허용 목록과 대조합니다. AGPL·SSPL·사용 제한 라이선스는 넣지 않습니다.
+- ⚖️ **상업 무료 라이선스** — MIT·Apache-2.0·BSD·ISC·MPL-2.0·OFL-1.1 등 SPDX 허용 목록과 대조합니다. AGPL·GPL처럼 상업 사용은 되지만 수정본 배포·네트워크 서비스 제공 시 소스 공개 의무가 붙는 라이선스는 `소스 공개 조건` 배지로 따로 표시해 넣고, SSPL·사용 제한 라이선스는 넣지 않습니다.
 - 🐳 **Docker 실행** — 루트 `Dockerfile`·공식 이미지 여부를 확인하고, `최근 3개월` 푸시 필터를 함께 제공합니다.
 - 🧩 **MCP · 스킬** — MCP 서버·클라이언트(`mcp`·`mcp-server`·`model-context-protocol` 토픽, 이름이 `-mcp`로 끝나는 저장소)와 코딩 에이전트용 스킬·플러그인(`agent-skills`·`claude-code-plugin` 같은 토픽, 소개·설명의 'Claude Code 플러그인')을 한 칩으로 골라 봅니다. 플러그인 구조를 쓰는 일반 프레임워크(oh-my-zsh·eslint·stackflow)와 MCP를 설치 수단으로만 언급하는 도구는 넣지 않습니다.
 
@@ -32,24 +32,24 @@ https://github.com/user-attachments/assets/16a8df87-aa09-4ad4-adfe-f3b13acfa962
 
 ## 수록 현황
 
-**1,362개 저장소** — 전부 상업 무료 라이선스입니다. 한국어 문서 92 · Docker 227 · 최근 3개월 푸시 938 · MCP·스킬 210 · 보관됨 3 (2026-11-30 GitHub API 검증, 2026-12-14 이슈 제보 1개 추가).
+**1,371개 저장소** — 상업 무료 1,369개 · 소스 공개 조건(AGPL) 2개입니다. 한국어 문서 96 · Docker 227 · 최근 3개월 푸시 948 · MCP·스킬 214 · 보관됨 3 (2026-12-18 별표 재대조·요청 3개 추가, 기존 항목 수치는 2026-11-30 동기화 기준).
 
 | 분류 | 프론트엔드 | AI·데이터 | 백엔드·인프라 | 개발 도구 | 학습·자료 | 합계 |
 |---|---|---|---|---|---|---|
-| 저장소 | 123 | 290 | 137 | 724 | 88 | 1,362 |
+| 저장소 | 125 | 293 | 137 | 728 | 88 | 1,371 |
 
 ### 어디서 모았나
 
 | 출처 | 후보 | 검증 통과 | 실제 수록 | 기준 |
 |---|---|---|---|---|
 | 기존 큐레이션(한국 팀·글로벌 인디) | — | — | 521 | 사람이 직접 검수 |
-| GitHub 별표 `YunhuPark` | 1,220 | 758 | 758 | 보관 아님 + 상업 무료 라이선스, 기존 수록분 36개·비상업 라이선스·보관 저장소 제외 (2026-11-30 트렌딩 3개·요청 5개 추가 수록) |
+| GitHub 별표 `YunhuPark` | 1,256 | 764 | 764 | 보관 아님 + 상업 무료 라이선스 (2026-12-18 전수 재대조로 신규 6개 추가, 이름이 바뀐 `hindsightai/hindsight`·`jackwener/twitter-cli` 반영. 기준을 통과하고도 안 실린 별표는 0개) |
 | Hacker News Show HN | Algolia API 글 3,500여 건에서 GitHub URL 1,023개 | 578 | 336 | `gh api repos/{owner}/{repo}`로 존재·비보관·상업 무료 확인 후, **스타 100+ & 최근 3년 푸시**인 인디·메이커 프로젝트 |
 | Lobsters (show/hottest) | 50 | 9 | 6 | 위와 같은 기준 |
 | GeekNews RSS | 최근 20건 | 0 | 0 | 이미 수록·검증된 저장소뿐이라 추가 없음 |
 | Reddit (`r/opensource` 등) | — | — | 0 | 네트워크에서 403(You've been blocked by network security)으로 접근 불가 — 다음에 다시 시도 |
 
-별표에서 뺀 것: 보관(archived) 52개, AGPL·GPL·SSPL·NOASSERTION 등 비상업/불명 라이선스 430개, 이미 수록된 36개.
+별표에서 뺀 것(2026-12-18 기준): 별표 1,256개 중 사이트에 실린 것은 798개(별표 경로 764개 + 다른 경로로 먼저 실린 34개)이고, 안 실린 458개는 보관 51개와 AGPL·GPL·NOASSERTION 등 조건부/불명 라이선스입니다. 상업 무료·비보관인데 안 실린 별표는 없습니다.
 2026-11-30에 인스타 트렌딩·클로드 스킬 게시물에서 확인한 13개 중 `multica-ai/andrej-karpathy-skills`·`anthropics/skills`는 LICENSE 파일이 없어 제외했습니다(별표는 유지). `Tencent/LoopForge`는 GitHub가 NOASSERTION으로 읽지만 LICENSE 원문이 MIT라 큐레이션 값으로 넣었습니다.
 커뮤니티에서 뺀 것: 존재하지 않음 15개, 보관 21개, 비상업 라이선스 283개, 확인 실패 95개, 스타 100 미만 또는 3년 이상 방치 245개.
 별점·최근 푸시 같은 수치는 `public/data/catalog.json`이 매일 갱신하므로, 최신 값은 사이트에서 보는 편이 정확합니다.
@@ -144,13 +144,14 @@ node scripts/seed_from_gh.mjs
 2. `node scripts/seed_from_gh.mjs`로 `catalog.json`을 갱신합니다(또는 Actions 실행).
 3. PR을 올리면 검토 후 반영됩니다. 저장소를 직접 고치기 어렵다면 [제보 이슈](../../issues/new?template=submit-repo.yml)로 알려 주세요.
 
-**수록 기준** — ① 해외 인디 개발자·소규모 팀 또는 한국 팀·기업·개인 개발자가 만든 공개 저장소 ② 지금 실무에 쓸 수 있는 것(보관(archived) 상태이거나 3년 이상 방치 + 대체재가 있으면 제외) ③ 상업 무료 라이선스가 명시된 것.
+**수록 기준** — ① 해외 인디 개발자·소규모 팀 또는 한국 팀·기업·개인 개발자가 만든 공개 저장소 ② 지금 실무에 쓸 수 있는 것(보관(archived) 상태이거나 3년 이상 방치 + 대체재가 있으면 제외) ③ 상업 무료 라이선스가 명시된 것(AGPL·GPL은 소스 공개 조건 배지를 붙여 예외 수록).
 
 ## 판정 규칙 상세
 
 | 판정 | 방법 |
 |---|---|
 | 상업 무료 | SPDX가 MIT·Apache-2.0·BSD-2/3-Clause·ISC·MPL-2.0·CC0-1.0·Unlicense·0BSD·OFL-1.1 중 하나. GitHub이 라이선스를 못 읽는 저장소는 `license`에 사람이 확인한 값을 적는다(`licenseSource: curated`) |
+| 소스 공개 조건 | AGPL·GPL·LGPL. 상업 사용 자체는 가능하지만 수정본을 배포하거나 네트워크 서비스로 제공하면 소스를 같은 라이선스로 공개해야 한다. `상업 무료` 필터에서는 빠지고 카드·상세에 조건 배지가 붙는다 |
 | 한국어 문서 | `koreanDocs` 수동 값 → `README.ko.md`류 파일 → README 한글 100자 이상 순서로 판정 |
 | Docker | `docker` 수동 값 → 루트 `Dockerfile` → topics에 `docker` |
 | MCP · 스킬 | 태그·토픽을 낱말 단위로 본다: `mcp`·`mcp-server`·`mcp-client`·`model-context-protocol`, `-mcp`로 끝나는 이름, `agent-skills`·`claude-skill`·`claude-code-plugin`(플러그인은 claude·codex·skill과 붙어 있을 때만), 소개·원문 설명의 `에이전트 스킬`·`Claude Code 플러그인` 같은 표현. 데이터에 `mcpSkill` 값을 직접 적으면 그 값이 우선한다 |
@@ -183,11 +184,11 @@ node scripts/seed_from_gh.mjs
 ## 카드 아바타
 
 - 카드마다 만든 곳의 GitHub 프로필 그림(`https://github.com/{owner}.png?size=64`)을 32px 타일에 얹고, 그림이 오기 전·실패 시에는 이니셜(S·M·O)을 보여 줍니다.
-- 그림은 화면 근처(±400px)에 온 타일만 받고, 한 번 받은 뒤에는 그대로 둡니다. 요청은 한 번에 6장까지만 보냅니다 — 1,362개 카드가 한꺼번에 요청해 브라우저가 자원 고갈(`ERR_INSUFFICIENT_RESOURCES`)로 터지는 것을 막습니다.
+- 그림은 화면 근처(±400px)에 온 타일만 받고, 한 번 받은 뒤에는 그대로 둡니다. 요청은 한 번에 6장까지만 보냅니다 — 1,371개 카드가 한꺼번에 요청해 브라우저가 자원 고갈(`ERR_INSUFFICIENT_RESOURCES`)로 터지는 것을 막습니다.
 
 ## 검증
 
-- **단위 테스트 57개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·직접 확인 값 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·전부 상업 무료·별표 758개 포함)**
+- **단위 테스트 67개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·직접 확인 값 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 764개 포함)**
 - **헤드리스 브라우저 180개 항목** — 360px·1280px, 라이트·다크에서 첫 화면 구성(제목 → 검색 → 정렬·필터 → 카테고리 → 카드), **첫 화면 24개 렌더 · `더 보기` 1회 48개 · 끝까지 눌러 전체 1,362개 · 버튼 숨김**, **첫 화면·스크롤한 카드의 GitHub 아바타 실제 로드(`img.complete && naturalWidth > 0`)**, **1,361개를 펼쳐도 이미지 요청 실패 0**, **`화면` 검색이 UI·프론트엔드 항목을 관련도 순으로 표시**, **`k-ui-ux` 검색이 `k-style-ui-ux`를 표시**, **`MCP · 스킬` 칩(210개 중 24개·카드 배지·`#f=mcp` 해시 복원·`한국어 문서`와 AND)**, **정렬 커스텀 드롭다운(열기·선택·화살표/Escape/바깥 클릭·해시 복원)**, **글자에 맞춘 칩 폭과 카드 높이 균일**, **상세 모달(README 한 줄·OPEN ISSUES 천 단위 쉼표·`MCP · 스킬` 배지·공식 사이트/README 버튼·모바일에서 `GitHub 열기` 고정)**, 푸터 수록 현황 한 줄, 세부 필터 접힘/펼침, 카테고리 필 칩, 가로 넘침 0, 검색·필터 AND·정렬, 테마 토글·저장, 대비 4.5:1, 해시 복원, 키보드 조작, 콘솔 오류 0, 접근성 이름·터치 타깃
 
 ```bash
@@ -223,6 +224,7 @@ GitHub App 권한 제한으로 워크플로 파일은 `docs/workflows/sync.yml`�
 - [x] 인스타 트렌딩 TOP 5·클로드 스킬 8개에서 고른 3개(`NVIDIA/SkillEvaluator`·`google-labs-code/stitch-skills`·`Tencent/LoopForge`) 수록 → 1,356개, `MCP · 스킬` 205개 (2026-11-30)
 - [x] 요청받은 에이전트 스킬 저장소 5개 별표·검증 후 수록(`DojoCodingLabs/remotion-superpowers`·`Owl-Listener/designer-skills`·`LobzyJay/motion-design-with-claude-and-codex`·`neonwatty/logo-designer-skill`·`op7418/logo-generator-skill`) → 1,361개, `MCP · 스킬` 210개 (2026-11-30)
 - [x] 이슈 #9로 제보받은 `cooldk/comfyui-kunavo-video-quote`(MIT·ComfyUI 비용 계산 노드) 검증 후 수록 → 1,362개 (2026-12-14)
+- [x] 요청 3개(`saadkamal/opensky` MIT, `JinHo-von-Choi/iron-laws`·`Dr-Beck/minimax-studio-lite` AGPL 소스 공개 조건 표시) + 별표 전수 재대조 신규 6개(`darkroomengineering/lenis`·`tesseract-ocr/tesseract`·`Seokwoooo/promptfilm`·`Seokwoooo/lucian-uxui-prompt`·`silascutler/lnkfile`·`daijro/camoucat`) 수록, 이름변경 2개 반영 → 1,371개 (2026-12-18)
 - [ ] 태그 클릭 탐색, 상세 정적 페이지(`/r/{owner}/{repo}`), OG 이미지
 - [ ] 주간 인기순 (스타 증가량 스냅샷)
 
