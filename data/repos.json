@@ -3241,7 +3241,9 @@
         "ai-agents"
       ],
       "addedAt": "2026-11-26",
-      "addedVia": "starred"
+      "addedVia": "starred",
+      "license": "MIT",
+      "licenseName": "MIT License"
     },
     {
       "repo": "trimstray/the-book-of-secret-knowledge",
