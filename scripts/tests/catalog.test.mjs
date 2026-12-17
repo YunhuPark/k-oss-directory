@@ -10,6 +10,7 @@ import {
   detectKoreanDocs,
   hasKoreanReadmeFile,
   isCommercialLicense,
+  isConditionalLicense,
   isRecent,
   monthsAgo,
 } from '../lib/catalog.mjs';
@@ -51,6 +52,23 @@ test('isCommercialLicense: 허용 목록만 true', () => {
   assert.equal(isCommercialLicense('NOASSERTION'), false);
   assert.equal(isCommercialLicense(null), false);
   assert.equal(isCommercialLicense(undefined), false);
+});
+
+test('isConditionalLicense: AGPL·GPL은 상업 무료가 아니라 소스 공개 조건', () => {
+  assert.equal(isConditionalLicense('AGPL-3.0'), true);
+  assert.equal(isConditionalLicense('GPL-3.0'), true);
+  assert.equal(isConditionalLicense('MIT'), false);
+  assert.equal(isConditionalLicense('NOASSERTION'), false);
+  assert.equal(isConditionalLicense(null), false);
+  const entry = buildEntry({
+    curated: { ...curated, repo: 'JinHo-von-Choi/iron-laws', category: 'tool' },
+    repo: { ...repoJson, name: 'iron-laws', license: { spdx_id: 'AGPL-3.0', name: 'GNU Affero General Public License v3.0' } },
+    readmeText: '한국어 문서',
+    rootNames: ['LICENSE'],
+    now,
+  });
+  assert.equal(entry.commercialUse, false);
+  assert.equal(entry.conditionalLicense, true);
 });
 
 test('isCommercialLicense: OFL-1.1 폰트 라이선스는 상업 무료', () => {

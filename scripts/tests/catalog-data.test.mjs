@@ -32,9 +32,17 @@ test('카탈로그: 1,300개 이상, 중복 없음', () => {
   assert.equal(new Set(keys).size, keys.length);
 });
 
-test('카탈로그: 모든 항목이 상업 무료 라이선스이고, 새로 넣은 항목은 보관 상태가 아니다', () => {
-  const bad = catalog.repos.filter((repo) => !COMMERCIAL.has(repo.license));
+test('카탈로그: 모든 항목이 상업 무료이거나 소스 공개 조건으로 표시됐고, 새로 넣은 항목은 보관 상태가 아니다', () => {
+  const bad = catalog.repos.filter(
+    (repo) => !COMMERCIAL.has(repo.license) && repo.conditionalLicense !== true,
+  );
   assert.deepEqual(bad.map((repo) => repo.repo), []);
+  const conditional = catalog.repos.filter((repo) => repo.conditionalLicense);
+  assert.ok(conditional.length > 0, '조건부 항목 없음');
+  for (const repo of conditional) {
+    assert.equal(repo.commercialUse, false, `${repo.repo} 조건부인데 상업 무료로 표시`);
+    assert.match(repo.license, /^(A?GPL|LGPL)-/, `${repo.repo} 조건부 라이선스 ${repo.license}`);
+  }
   // 처음부터 큐레이션해 둔 항목 중에는 보관된 저장소도 있다(카드에 '보관됨' 배지로 표시).
   assert.ok(catalog.repos.filter((repo) => repo.archived).length <= 5);
   const added = new Set(
@@ -56,9 +64,9 @@ test('카탈로그: 모든 항목에 한국어 한 줄 소개·분류·태그가
   }
 });
 
-test('카탈로그: 별표 758개와 커뮤니티 수집분이 모두 실려 있다', () => {
+test('카탈로그: 별표 764개와 커뮤니티 수집분이 모두 실려 있다', () => {
   const via = (name) => curated.repos.filter((repo) => repo.addedVia === name).length;
-  assert.equal(via('starred'), 758);
+  assert.equal(via('starred'), 764);
   assert.ok(via('show_hn') + via('lobsters') >= 300, `커뮤니티 ${via('show_hn') + via('lobsters')}개`);
   const inCatalog = new Set(catalog.repos.map((repo) => repo.repo.toLowerCase()));
   const missing = curated.repos.filter((repo) => !inCatalog.has(repo.repo.toLowerCase()));
