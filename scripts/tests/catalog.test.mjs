@@ -401,3 +401,17 @@ test('buildCatalog: 이전 항목이 있으면 README를 다시 받지 않고 �
   assert.equal(catalog.repos[0].docker, true);
   assert.deepEqual(catalog.repos[0].topics, previous[0].topics);
 });
+
+test('buildEntry: GitHub이 NOASSERTION으로 읽으면 이전 라이선스를 유지한다', () => {
+  const previous = { license: 'MIT', licenseName: 'MIT License', licenseSource: 'github', topics: [] };
+  const entry = buildEntry({
+    curated,
+    repo: { ...repoJson, license: { spdx_id: 'NOASSERTION', name: 'Other' } },
+    readmeText: undefined,
+    rootNames: undefined,
+    now,
+    previous,
+  });
+  assert.equal(entry.license, 'MIT');
+  assert.equal(entry.commercialUse, true);
+});
