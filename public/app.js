@@ -285,7 +285,9 @@ function cardBadges(repo) {
   const license = licenseEvidence(repo);
   const commercial = repo.commercialUse
     ? badge('상업 무료', 'commercial', license.mark)
-    : badge('라이선스 미지정', null, 'question');
+    : repo.conditionalLicense
+      ? badge(`${repo.license} · 소스 공개 조건`, 'conditional', license.mark)
+      : badge('라이선스 미지정', null, 'question');
 
   return [
     commercial,
@@ -475,13 +477,16 @@ function render({ append = false } = {}) {
 /* ── 상세 모달 ──────────────────────────────────── */
 function judgment(repo) {
   const commercialOn = Boolean(repo.commercialUse);
-  const commercialTitle = !commercialOn
-    ? '라이선스 미지정 또는 비상업 라이선스 — 원문 확인 필요'
-    : repo.licenseSource === 'github'
-      ? 'GitHub API로 라이선스 실측'
-      : repo.licenseSource === 'curated'
-        ? 'LICENSE 원문을 직접 확인한 값'
-        : '라이선스 정보 없음';
+  const conditionalOn = !commercialOn && Boolean(repo.conditionalLicense);
+  const commercialTitle = conditionalOn
+    ? '상업 사용은 가능하지만, 수정본을 배포하거나 네트워크 서비스로 제공하면 소스를 같은 라이선스로 공개해야 합니다'
+    : !commercialOn
+      ? '라이선스 미지정 또는 비상업 라이선스 — 원문 확인 필요'
+      : repo.licenseSource === 'github'
+        ? 'GitHub API로 라이선스 실측'
+        : repo.licenseSource === 'curated'
+          ? 'LICENSE 원문을 직접 확인한 값'
+          : '라이선스 정보 없음';
 
   const koreanTitle = !repo.koreanDocs
     ? '한국어 문서 없음(영어 문서)'
@@ -501,7 +506,9 @@ function judgment(repo) {
     )}</span>`;
 
   return [
-    chip('commercial', '상업 무료', commercialOn, commercialTitle),
+    conditionalOn
+      ? chip('conditional', `${repo.license} · 소스 공개 조건`, true, commercialTitle)
+      : chip('commercial', '상업 무료', commercialOn, commercialTitle),
     chip('korean', repo.koreanDocs ? '한국어 문서' : '한국어 문서 없음', Boolean(repo.koreanDocs), koreanTitle),
     chip('docker', repo.docker ? 'Docker' : 'Docker 없음', Boolean(repo.docker), dockerTitle),
     // 목록 카드의 MCP · 스킬 배지와 같은 판별을 모달 배지 줄에도 그대로 보여 준다.
@@ -786,11 +793,13 @@ function bindEvents() {
 function renderCatalogStats() {
   const korean = state.repos.filter((repo) => repo.koreanDocs).length;
   const commercial = state.repos.filter((repo) => repo.commercialUse).length;
+  const conditional = state.repos.filter((repo) => repo.conditionalLicense).length;
   const docker = state.repos.filter((repo) => repo.docker).length;
   el.stats.innerHTML = [
     `<b>${state.repos.length}</b>개 저장소`,
     `한국어 문서 <b>${korean}</b>`,
     `상업 무료 <b>${commercial}</b>`,
+    ...(conditional > 0 ? [`소스 공개 조건 <b>${conditional}</b>`] : []),
     `Docker <b>${docker}</b>`,
   ].join(' · ');
 }

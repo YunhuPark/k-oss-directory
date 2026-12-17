@@ -1008,6 +1008,11 @@ a:hover {
   color: var(--teal-text);
 }
 
+.badge-conditional {
+  background: var(--orange-bg);
+  color: var(--orange-text);
+}
+
 .badge-archived {
   background: var(--orange-bg);
   color: var(--orange-text);
@@ -1349,6 +1354,12 @@ a:hover {
   border-color: transparent;
   background: var(--teal-bg);
   color: var(--teal-text);
+}
+
+.judgment[data-kind="conditional"][data-state="on"] {
+  border-color: transparent;
+  background: var(--orange-bg);
+  color: var(--orange-text);
 }
 
 .judgment[data-kind="archived"] {
