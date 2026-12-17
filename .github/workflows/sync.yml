@@ -1,0 +1,64 @@
+name: 저장소 메타데이터 동기화
+
+on:
+  schedule:
+    # 매일 21:00 UTC = 06:00 KST
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/repos.json'
+      - 'public/**'
+      - 'scripts/**'
+      - '.github/workflows/sync.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-repos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 단위 테스트
+        run: node --test scripts/tests/*.test.mjs
+
+      - name: GitHub 메타데이터 수집
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync_repos.mjs
+
+      - name: 변경 사항 커밋
+        run: |
+          if git diff --quiet -- public/data/catalog.json; then
+            echo "변경된 내용이 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/catalog.json
+          git commit -m "chore(data): 저장소 메타데이터 동기화 $(date -u +%Y-%m-%d)"
+          git push
+
+      # Pages 프로젝트가 Git 연결이 아닌 직접 업로드 방식이라, 동기화한
+      # public/을 여기서 바로 배포해야 라이브 사이트가 바뀐다.
+      - name: Cloudflare Pages 배포
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=k-oss-directory --branch=main
+
+      - name: 실패 시 요약
+        if: failure()
+        run: echo "::error::동기화 또는 배포에 실패했습니다. 직전 catalog.json과 라이브 사이트는 유지됩니다."
