@@ -165,11 +165,21 @@ export function buildStaleEntry(curated, now) {
 }
 
 /** 정상 항목 하나 만들기 */
-export function buildEntry({ curated, repo, readmeText, rootNames, now }) {
+export function buildEntry({ curated, repo, readmeText, rootNames, now, previous = null }) {
   const { owner, name } = ownerOf(curated.repo);
-  const topics = Array.isArray(repo.topics) ? repo.topics : [];
-  const korean = detectKoreanDocs({ curated: curated.koreanDocs, readmeText, rootNames });
-  const docker = detectDocker({ curated: curated.docker, rootNames, topics });
+  // GraphQL 일괄 조회는 토픽을 가져오지 않는다(노드 수 절약). 이전 값이 있으면 재사용한다.
+  const topics = Array.isArray(repo.topics) ? repo.topics : (previous?.topics ?? []);
+  // 이전 카탈로그가 있으면 한국어 문서·Docker 판정을 재사용한다. README와 루트 목록을
+  // 저장소마다 다시 받으면 Actions 토큰 한도(시간당 1,000회)를 넘기기 때문이다.
+  // 큐레이션 수동 값이 있으면 그쪽이 우선하고, 신규 저장소는 readmeText로 새로 판정한다.
+  const korean =
+    typeof curated.koreanDocs !== 'boolean' && previous && readmeText === undefined
+      ? { value: Boolean(previous.koreanDocs), source: previous.koreanDocsSource ?? 'readme' }
+      : detectKoreanDocs({ curated: curated.koreanDocs, readmeText, rootNames });
+  const docker =
+    typeof curated.docker !== 'boolean' && previous && rootNames === undefined
+      ? { value: Boolean(previous.docker), source: previous.dockerSource ?? 'none' }
+      : detectDocker({ curated: curated.docker, rootNames, topics });
   // GitHub이 라이선스를 잘못 읽는 저장소(예: OFL 전문에 저작권 고지가 여러 개 붙은 폰트)는
   // 사람이 LICENSE 원문을 확인한 값(curated.license)을 쓴다. 그 사실을 licenseSource에 남긴다.
   const apiLicense = repo.license?.spdx_id ?? null;
@@ -229,18 +239,24 @@ export async function buildCatalog({ curatedList, client, now = new Date(), prev
       if (!repo) {
         throw new Error(`저장소를 찾을 수 없음: ${curated.repo}`);
       }
-      let readmeText = null;
-      let rootNames = [];
-      try {
-        [readmeText, rootNames] = await Promise.all([
-          client.getReadme(curated.repo),
-          client.getRootNames(curated.repo),
-        ]);
-      } catch (readmeError) {
-        // README/루트 목록 실패는 치명적이지 않다. 큐레이션 값으로 계속 간다.
-        errors.push({ repo: curated.repo, stage: 'readme', reason: String(readmeError.message ?? readmeError) });
+      const prev = previous.get(curated.repo) ?? null;
+      let readmeText;
+      let rootNames;
+      if (!prev) {
+        // 신규 저장소만 README·루트 목록을 받아 한국어 문서·Docker를 판정한다.
+        readmeText = null;
+        rootNames = [];
+        try {
+          [readmeText, rootNames] = await Promise.all([
+            client.getReadme(curated.repo),
+            client.getRootNames(curated.repo),
+          ]);
+        } catch (readmeError) {
+          // README/루트 목록 실패는 치명적이지 않다. 큐레이션 값으로 계속 간다.
+          errors.push({ repo: curated.repo, stage: 'readme', reason: String(readmeError.message ?? readmeError) });
+        }
       }
-      return buildEntry({ curated, repo, readmeText, rootNames, now });
+      return buildEntry({ curated, repo, readmeText, rootNames, now, previous: prev });
     } catch (error) {
       const reason = String(error.message ?? error);
       errors.push({ repo: curated.repo, stage: 'repo', reason });
