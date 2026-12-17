@@ -183,7 +183,11 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now, previous
   // GitHub이 라이선스를 잘못 읽는 저장소(예: OFL 전문에 저작권 고지가 여러 개 붙은 폰트)는
   // 사람이 LICENSE 원문을 확인한 값(curated.license)을 쓴다. 그 사실을 licenseSource에 남긴다.
   const apiLicense = repo.license?.spdx_id ?? null;
-  const license = curated.license ?? apiLicense;
+  // LICENSE에 부가 고지가 붙으면 GitHub이 NOASSERTION으로 읽기도 한다(예: hermes-agent).
+  // 그때마다 상업 무료 판정이 뒤집히지 않게, 이전에 확인된 라이선스가 있으면 유지한다.
+  const license =
+    curated.license ??
+    (apiLicense && apiLicense !== 'NOASSERTION' ? apiLicense : previous?.license ?? apiLicense);
 
   return {
     repo: curated.repo,
@@ -199,8 +203,18 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now, previous
     openIssues: Number.isFinite(repo.open_issues_count) ? repo.open_issues_count : null,
     language: repo.language ?? null,
     license,
-    licenseName: curated.license ? curated.licenseName ?? null : repo.license?.name ?? null,
-    licenseSource: curated.license ? 'curated' : apiLicense ? 'github' : 'none',
+    licenseName: curated.license
+      ? curated.licenseName ?? null
+      : license !== apiLicense
+        ? previous?.licenseName ?? null
+        : repo.license?.name ?? null,
+    licenseSource: curated.license
+      ? 'curated'
+      : license !== apiLicense
+        ? previous?.licenseSource ?? 'github'
+        : apiLicense
+          ? 'github'
+          : 'none',
     commercialUse: isCommercialLicense(license),
     conditionalLicense: isConditionalLicense(license),
     homepage: safeHttpUrl(repo.homepage),
