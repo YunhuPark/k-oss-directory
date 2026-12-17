@@ -188,7 +188,7 @@ node scripts/seed_from_gh.mjs
 
 ## 검증
 
-- **단위 테스트 67개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·직접 확인 값 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 764개 포함)**
+- **단위 테스트 69개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·직접 확인 값 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 764개 포함)**
 - **헤드리스 브라우저 180개 항목** — 360px·1280px, 라이트·다크에서 첫 화면 구성(제목 → 검색 → 정렬·필터 → 카테고리 → 카드), **첫 화면 24개 렌더 · `더 보기` 1회 48개 · 끝까지 눌러 전체 1,362개 · 버튼 숨김**, **첫 화면·스크롤한 카드의 GitHub 아바타 실제 로드(`img.complete && naturalWidth > 0`)**, **1,361개를 펼쳐도 이미지 요청 실패 0**, **`화면` 검색이 UI·프론트엔드 항목을 관련도 순으로 표시**, **`k-ui-ux` 검색이 `k-style-ui-ux`를 표시**, **`MCP · 스킬` 칩(210개 중 24개·카드 배지·`#f=mcp` 해시 복원·`한국어 문서`와 AND)**, **정렬 커스텀 드롭다운(열기·선택·화살표/Escape/바깥 클릭·해시 복원)**, **글자에 맞춘 칩 폭과 카드 높이 균일**, **상세 모달(README 한 줄·OPEN ISSUES 천 단위 쉼표·`MCP · 스킬` 배지·공식 사이트/README 버튼·모바일에서 `GitHub 열기` 고정)**, 푸터 수록 현황 한 줄, 세부 필터 접힘/펼침, 카테고리 필 칩, 가로 넘침 0, 검색·필터 AND·정렬, 테마 토글·저장, 대비 4.5:1, 해시 복원, 키보드 조작, 콘솔 오류 0, 접근성 이름·터치 타깃
 
 ```bash
@@ -198,18 +198,16 @@ PUPPETEER_PATH=/path/to/puppeteer node scripts/ui_check.mjs --out downloads/k-os
 
 ## 배포 (Cloudflare Pages)
 
-1. Cloudflare Pages → *Create a project* → GitHub 저장소 연결
-2. **Build command: (없음)** · **Build output directory: `public`**
-3. 커밋마다 자동 배포. `data/repos.json`을 고치고 동기화가 돌면 사이트가 갱신됩니다.
+Pages 프로젝트 `k-oss-directory`는 Git 연결이 아닌 **직접 업로드** 방식입니다. GitHub 커밋만으로는 사이트가 바뀌지 않으므로, 아래 자동 동기화 워크플로가 동기화 뒤 `public/`을 Pages로 직접 배포합니다.
 
-## 자동 동기화 켜기
+## 자동 동기화
 
-GitHub App 권한 제한으로 워크플로 파일은 `docs/workflows/sync.yml`에 있습니다. 소유자가 GitHub 웹에서 `.github/workflows/sync.yml` 파일을 만들어 내용을 붙여넣으면 매일 06:00 KST에 자동 실행됩니다. Actions 탭 → **저장소 메타데이터 동기화** → *Run workflow* 로 즉시 1회 실행할 수 있습니다.
+`.github/workflows/sync.yml`이 매일 06:00 KST(21:00 UTC)에 실행됩니다. `data/repos.json`·`public/`·`scripts/` 변경 푸시와 Actions 탭 수동 실행(*Run workflow*)으로도 돕니다.
 
-동기화는 실패에 강합니다.
-
+- 메타데이터는 GraphQL로 100개씩 일괄 조회합니다(Actions 토큰 시간당 1,000회 한도 대응). 한국어 문서·Docker 판정과 토픽은 이전 값을 재사용하고, 신규 저장소만 README·루트 목록을 받아 새로 판정합니다.
+- 배포에는 저장소 secret `CLOUDFLARE_API_TOKEN`(Cloudflare Pages Edit 권한)과 `CLOUDFLARE_ACCOUNT_ID`가 필요합니다.
 - 한 저장소가 실패해도 나머지는 갱신하고, 실패한 항목은 **직전 값 유지**
-- 전부 실패하면 기존 `catalog.json`을 **덮어쓰지 않고** 워크플로만 실패 (사이트는 계속 동작)
+- 조회 실패가 5%를 넘으면 기존 `catalog.json`을 **덮어쓰지 않고** 워크플로만 실패 (사이트는 계속 동작)
 - 파일을 쓰기 전에 스키마를 검증 (`assertCatalog`)
 
 ## 로드맵
