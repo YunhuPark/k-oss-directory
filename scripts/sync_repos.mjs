@@ -43,7 +43,14 @@ async function main() {
     console.warn('! GITHUB_TOKEN이 없습니다. 인증 없이 진행합니다(시간당 60회 한도).');
   }
 
-  const client = createGithubClient({ token });
+  const api = createGithubClient({ token });
+  // 메타데이터는 GraphQL 일괄 조회(100개씩). README·루트 목록은 신규 저장소만 REST로 받는다.
+  const batch = await api.getReposBatch(curated.repos.map((repo) => repo.repo));
+  const client = {
+    getRepo: async (fullName) => batch.get(fullName) ?? null,
+    getReadme: (fullName) => api.getReadme(fullName),
+    getRootNames: (fullName) => api.getRootNames(fullName),
+  };
   const { catalog, errors } = await buildCatalog({
     curatedList: curated.repos,
     previousRepos,
@@ -52,6 +59,12 @@ async function main() {
     // Actions 러너에서 1,300여 개 저장소를 3회씩 순차 조회하면 오래 걸린다. 조금만 병렬로.
     concurrency: 4,
   });
+
+  // 조회 실패가 많으면(한도 소진 등) 부분 갱신본으로 덮지 않는다.
+  const repoErrors = errors.filter((e) => e.stage === 'repo').length;
+  if (repoErrors > Math.max(20, Math.floor(curated.repos.length * 0.05))) {
+    throw new Error(`저장소 조회 실패 ${repoErrors}건으로 중단합니다. 기존 카탈로그를 유지합니다.`);
+  }
 
   assertCatalog(catalog);
 
