@@ -45,6 +45,24 @@ export function isCommercialLicense(spdx) {
   return COMMERCIAL_LICENSES.has(spdx);
 }
 
+/**
+ * 상업 사용 자체는 되지만, 수정본을 배포하거나 네트워크 서비스로 제공하면
+ * 소스 공개 의무가 붙는 카피레프트 라이선스. 상업 무료(조건 거의 없음)와
+ * 섞어 보이지 않게 카드에 '소스 공개 조건'으로 따로 표시한다.
+ */
+export const CONDITIONAL_LICENSES = new Set([
+  'AGPL-3.0',
+  'GPL-2.0',
+  'GPL-3.0',
+  'LGPL-2.1',
+  'LGPL-3.0',
+]);
+
+export function isConditionalLicense(spdx) {
+  if (!spdx || typeof spdx !== 'string') return false;
+  return CONDITIONAL_LICENSES.has(spdx);
+}
+
 export function countHangul(text) {
   if (!text) return 0;
   const matches = String(text).match(/[\uAC00-\uD7A3]/g);
@@ -128,6 +146,7 @@ export function buildStaleEntry(curated, now) {
     licenseName: null,
     licenseSource: curated.license ? 'curated' : 'none',
     commercialUse: isCommercialLicense(curated.license),
+    conditionalLicense: isConditionalLicense(curated.license),
     homepage: null,
     pushedAt: null,
     updatedAt: null,
@@ -173,6 +192,7 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now }) {
     licenseName: curated.license ? curated.licenseName ?? null : repo.license?.name ?? null,
     licenseSource: curated.license ? 'curated' : apiLicense ? 'github' : 'none',
     commercialUse: isCommercialLicense(license),
+    conditionalLicense: isConditionalLicense(license),
     homepage: safeHttpUrl(repo.homepage),
     pushedAt: repo.pushed_at ?? null,
     updatedAt: repo.updated_at ?? null,
@@ -273,6 +293,8 @@ export function assertCatalog(catalog) {
     if (typeof entry.docker !== 'boolean') problems.push(`docker 형식 오류: ${entry.repo}`);
     if (entry.mcpSkill !== undefined && typeof entry.mcpSkill !== 'boolean') problems.push(`mcpSkill 형식 오류: ${entry.repo}`);
     if (typeof entry.commercialUse !== 'boolean') problems.push(`commercialUse 형식 오류: ${entry.repo}`);
+    if (entry.conditionalLicense !== undefined && typeof entry.conditionalLicense !== 'boolean')
+      problems.push(`conditionalLicense 형식 오류: ${entry.repo}`);
   }
 
   if (problems.length > 0) {
