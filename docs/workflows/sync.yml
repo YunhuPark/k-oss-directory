@@ -1,6 +1,3 @@
-# 이 파일은 .github/workflows/sync.yml 로 옮기면 활성화됩니다.
-# (GitHub App 권한상 .github/workflows 경로에 직접 push하지 못해 docs/에 둡니다.)
-# 옮기는 방법: GitHub 웹에서 .github/workflows/sync.yml 새 파일을 만들어 이 내용을 붙여넣고 커밋.
 name: 저장소 메타데이터 동기화
 
 on:
@@ -11,6 +8,7 @@ on:
   push:
     paths:
       - 'data/repos.json'
+      - 'public/**'
       - 'scripts/**'
       - '.github/workflows/sync.yml'
 
@@ -24,7 +22,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +50,15 @@ jobs:
           git commit -m "chore(data): 저장소 메타데이터 동기화 $(date -u +%Y-%m-%d)"
           git push
 
+      # Pages 프로젝트가 Git 연결이 아닌 직접 업로드 방식이라, 동기화한
+      # public/을 여기서 바로 배포해야 라이브 사이트가 바뀐다.
+      - name: Cloudflare Pages 배포
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=k-oss-directory --branch=main
+
       - name: 실패 시 요약
         if: failure()
-        run: echo "::error::동기화에 실패했습니다. 직전 catalog.json은 유지되어 사이트는 계속 동작합니다."
+        run: echo "::error::동기화 또는 배포에 실패했습니다. 직전 catalog.json과 라이브 사이트는 유지됩니다."
