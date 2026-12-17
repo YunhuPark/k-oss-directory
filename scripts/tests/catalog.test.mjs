@@ -352,3 +352,52 @@ test('assertCatalog: 깨진 데이터는 거부한다', () => {
   );
   assert.throws(() => assertCatalog({ repos: good.repos }), /generatedAt/);
 });
+
+import { mapGraphqlRepo } from '../lib/github.mjs';
+
+test('mapGraphqlRepo: GraphQL 노드를 REST 모양으로 바꾼다', () => {
+  const mapped = mapGraphqlRepo({
+    name: 'es-toolkit',
+    owner: { login: 'toss' },
+    description: 'desc',
+    stargazerCount: 12000,
+    forkCount: 300,
+    issues: { totalCount: 42 },
+    primaryLanguage: { name: 'TypeScript' },
+    licenseInfo: { spdxId: 'MIT', name: 'MIT License' },
+    homepageUrl: 'https://es-toolkit.dev',
+    pushedAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-02T00:00:00Z',
+    createdAt: '2024-03-01T00:00:00Z',
+    isArchived: false,
+    defaultBranchRef: { name: 'main' },
+  });
+  assert.equal(mapped.stargazers_count, 12000);
+  assert.equal(mapped.open_issues_count, 42);
+  assert.equal(mapped.license.spdx_id, 'MIT');
+  assert.equal(mapped.topics, undefined); // 토픽은 이전 값 재사용
+  assert.equal(mapGraphqlRepo(null), null);
+});
+
+test('buildCatalog: 이전 항목이 있으면 README를 다시 받지 않고 판정을 재사용한다', async () => {
+  const previous = [{
+    ...buildEntry({ curated, repo: repoJson, readmeText: '한국어 문서입니다 '.repeat(20), rootNames: ['Dockerfile'], now }),
+  }];
+  assert.equal(previous[0].koreanDocs, true);
+  assert.equal(previous[0].docker, true);
+  let readmeCalls = 0;
+  const client = {
+    getRepo: async () => ({ ...repoJson, stargazers_count: 99999, topics: undefined }),
+    getReadme: async () => { readmeCalls += 1; return null; },
+    getRootNames: async () => { readmeCalls += 1; return []; },
+  };
+  const { catalog, errors } = await buildCatalog({
+    curatedList: [curated], client, now, previousRepos: previous,
+  });
+  assert.equal(errors.length, 0);
+  assert.equal(readmeCalls, 0);
+  assert.equal(catalog.repos[0].stars, 99999);
+  assert.equal(catalog.repos[0].koreanDocs, true);
+  assert.equal(catalog.repos[0].docker, true);
+  assert.deepEqual(catalog.repos[0].topics, previous[0].topics);
+});
