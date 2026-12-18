@@ -202,7 +202,7 @@ Pages 프로젝트 `k-oss-directory`는 Git 연결이 아닌 **직접 업로드*
 
 ## 자동 동기화
 
-`.github/workflows/sync.yml`이 매일 06:00 KST(21:00 UTC)에 실행됩니다. `data/repos.json`·`public/`·`scripts/` 변경 푸시와 Actions 탭 수동 실행(*Run workflow*)으로도 돕니다.
+`.github/workflows/sync.yml`이 매일 06:17 KST(21:17 UTC, 정각 혼잡 회피)에 실행됩니다. `data/repos.json`·`public/`·`scripts/` 변경 푸시와 Actions 탭 수동 실행(*Run workflow*)으로도 돕니다.
 
 - 메타데이터는 GraphQL로 100개씩 일괄 조회합니다(Actions 토큰 시간당 1,000회 한도 대응). 한국어 문서·Docker 판정과 토픽은 이전 값을 재사용하고, 신규 저장소만 README·루트 목록을 받아 새로 판정합니다.
 - 배포에는 저장소 secret `CLOUDFLARE_API_TOKEN`(Cloudflare Pages Edit 권한)과 `CLOUDFLARE_ACCOUNT_ID`가 필요합니다.
