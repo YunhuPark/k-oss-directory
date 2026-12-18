@@ -2,8 +2,8 @@ name: 저장소 메타데이터 동기화
 
 on:
   schedule:
-    # 매일 21:00 UTC = 06:00 KST
-    - cron: '0 21 * * *'
+    # 매일 21:17 UTC = 06:17 KST (정각은 예약 실행이 몰려 건너뛰어질 수 있어 비켜 둠)
+    - cron: '17 21 * * *'
   workflow_dispatch:
   push:
     paths:
