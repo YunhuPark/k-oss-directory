@@ -147,7 +147,7 @@ export function buildStaleEntry(curated, now) {
     licenseSource: curated.license ? 'curated' : 'none',
     commercialUse: isCommercialLicense(curated.license),
     conditionalLicense: isConditionalLicense(curated.license),
-    homepage: null,
+    homepage: safeHttpUrl(curated.homepage),
     pushedAt: null,
     updatedAt: null,
     createdAt: null,
@@ -217,7 +217,8 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now, previous
           : 'none',
     commercialUse: isCommercialLicense(license),
     conditionalLicense: isConditionalLicense(license),
-    homepage: safeHttpUrl(repo.homepage),
+    // 한국어 프로젝트 페이지처럼 사람이 확인한 공식 사이트가 있으면 GitHub 홈페이지보다 우선한다.
+    homepage: safeHttpUrl(curated.homepage) ?? safeHttpUrl(repo.homepage),
     pushedAt: repo.pushed_at ?? null,
     updatedAt: repo.updated_at ?? null,
     createdAt: repo.created_at ?? null,

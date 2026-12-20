@@ -32,11 +32,11 @@ https://github.com/user-attachments/assets/16a8df87-aa09-4ad4-adfe-f3b13acfa962
 
 ## 수록 현황
 
-**1,371개 저장소** — 상업 무료 1,369개 · 소스 공개 조건(AGPL) 2개입니다. 한국어 문서 96 · Docker 227 · 최근 3개월 푸시 948 · MCP·스킬 214 · 보관됨 3 (2026-12-18 별표 재대조·요청 3개 추가, 기존 항목 수치는 2026-11-30 동기화 기준).
+**1,372개 저장소** — 상업 무료 1,369개 · 소스 공개 조건(AGPL·GPL) 3개입니다. 한국어 문서 97 · Docker 227 · 최근 3개월 푸시 948 · MCP·스킬 214 · 보관됨 5 (2026-12-21 이슈 제보 1개 추가, 수치는 2026-12-19 동기화 기준).
 
 | 분류 | 프론트엔드 | AI·데이터 | 백엔드·인프라 | 개발 도구 | 학습·자료 | 합계 |
 |---|---|---|---|---|---|---|
-| 저장소 | 125 | 293 | 137 | 728 | 88 | 1,371 |
+| 저장소 | 125 | 294 | 137 | 728 | 88 | 1,372 |
 
 ### 어디서 모았나
 
@@ -134,6 +134,7 @@ node scripts/seed_from_gh.mjs
      "category": "frontend",        // frontend | ai | backend | tool | learn
      "summary": "한 줄 소개",         // 한국어로 직접 씁니다
      "tags": ["React", "모달"],
+     "homepage": "https://example.dev/ko/", // 선택: 직접 확인한 공식 사이트로 덮어쓸 때만
      "koreanDocs": true,            // 선택: 자동 판정을 덮어쓸 때만
      "docker": true,                // 선택: Dockerfile/이미지를 직접 확인했을 때만
      "mcpSkill": false,             // 선택: MCP·스킬 자동 판별을 뒤집어야 할 때만
@@ -152,6 +153,7 @@ node scripts/seed_from_gh.mjs
 |---|---|
 | 상업 무료 | SPDX가 MIT·Apache-2.0·BSD-2/3-Clause·ISC·MPL-2.0·CC0-1.0·Unlicense·0BSD·OFL-1.1 중 하나. GitHub이 라이선스를 못 읽는 저장소는 `license`에 사람이 확인한 값을 적는다(`licenseSource: curated`) |
 | 소스 공개 조건 | AGPL·GPL·LGPL. 상업 사용 자체는 가능하지만 수정본을 배포하거나 네트워크 서비스로 제공하면 소스를 같은 라이선스로 공개해야 한다. `상업 무료` 필터에서는 빠지고 카드·상세에 조건 배지가 붙는다 |
+| 공식 사이트 | `homepage` 수동 값 → GitHub 저장소에 등록된 홈페이지 |
 | 한국어 문서 | `koreanDocs` 수동 값 → `README.ko.md`류 파일 → README 한글 100자 이상 순서로 판정 |
 | Docker | `docker` 수동 값 → 루트 `Dockerfile` → topics에 `docker` |
 | MCP · 스킬 | 태그·토픽을 낱말 단위로 본다: `mcp`·`mcp-server`·`mcp-client`·`model-context-protocol`, `-mcp`로 끝나는 이름, `agent-skills`·`claude-skill`·`claude-code-plugin`(플러그인은 claude·codex·skill과 붙어 있을 때만), 소개·원문 설명의 `에이전트 스킬`·`Claude Code 플러그인` 같은 표현. 데이터에 `mcpSkill` 값을 직접 적으면 그 값이 우선한다 |
@@ -184,12 +186,12 @@ node scripts/seed_from_gh.mjs
 ## 카드 아바타
 
 - 카드마다 만든 곳의 GitHub 프로필 그림(`https://github.com/{owner}.png?size=64`)을 32px 타일에 얹고, 그림이 오기 전·실패 시에는 이니셜(S·M·O)을 보여 줍니다.
-- 그림은 화면 근처(±400px)에 온 타일만 받고, 한 번 받은 뒤에는 그대로 둡니다. 요청은 한 번에 6장까지만 보냅니다 — 1,371개 카드가 한꺼번에 요청해 브라우저가 자원 고갈(`ERR_INSUFFICIENT_RESOURCES`)로 터지는 것을 막습니다.
+- 그림은 화면 근처(±400px)에 온 타일만 받고, 한 번 받은 뒤에는 그대로 둡니다. 요청은 한 번에 6장까지만 보냅니다 — 1,372개 카드가 한꺼번에 요청해 브라우저가 자원 고갈(`ERR_INSUFFICIENT_RESOURCES`)로 터지는 것을 막습니다.
 
 ## 검증
 
-- **단위 테스트 70개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·직접 확인 값 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 764개 포함)**
-- **헤드리스 브라우저 180개 항목** — 360px·1280px, 라이트·다크에서 첫 화면 구성(제목 → 검색 → 정렬·필터 → 카테고리 → 카드), **첫 화면 24개 렌더 · `더 보기` 1회 48개 · 끝까지 눌러 전체 1,362개 · 버튼 숨김**, **첫 화면·스크롤한 카드의 GitHub 아바타 실제 로드(`img.complete && naturalWidth > 0`)**, **1,361개를 펼쳐도 이미지 요청 실패 0**, **`화면` 검색이 UI·프론트엔드 항목을 관련도 순으로 표시**, **`k-ui-ux` 검색이 `k-style-ui-ux`를 표시**, **`MCP · 스킬` 칩(210개 중 24개·카드 배지·`#f=mcp` 해시 복원·`한국어 문서`와 AND)**, **정렬 커스텀 드롭다운(열기·선택·화살표/Escape/바깥 클릭·해시 복원)**, **글자에 맞춘 칩 폭과 카드 높이 균일**, **상세 모달(README 한 줄·OPEN ISSUES 천 단위 쉼표·`MCP · 스킬` 배지·공식 사이트/README 버튼·모바일에서 `GitHub 열기` 고정)**, 푸터 수록 현황 한 줄, 세부 필터 접힘/펼침, 카테고리 필 칩, 가로 넘침 0, 검색·필터 AND·정렬, 테마 토글·저장, 대비 4.5:1, 해시 복원, 키보드 조작, 콘솔 오류 0, 접근성 이름·터치 타깃
+- **단위 테스트 71개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·직접 확인 값 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 764개 포함)**
+- **헤드리스 브라우저 180개 항목** — 360px·1280px, 라이트·다크에서 첫 화면 구성(제목 → 검색 → 정렬·필터 → 카테고리 → 카드), **첫 화면 24개 렌더 · `더 보기` 1회 48개 · 끝까지 눌러 전체 1,372개 · 버튼 숨김**, **첫 화면·스크롤한 카드의 GitHub 아바타 실제 로드(`img.complete && naturalWidth > 0`)**, **1,371개를 펼쳐도 이미지 요청 실패 0**, **`화면` 검색이 UI·프론트엔드 항목을 관련도 순으로 표시**, **`k-ui-ux` 검색이 `k-style-ui-ux`를 표시**, **`MCP · 스킬` 칩(214개 중 24개·카드 배지·`#f=mcp` 해시 복원·`한국어 문서`와 AND)**, **정렬 커스텀 드롭다운(열기·선택·화살표/Escape/바깥 클릭·해시 복원)**, **글자에 맞춘 칩 폭과 카드 높이 균일**, **상세 모달(README 한 줄·OPEN ISSUES 천 단위 쉼표·`MCP · 스킬` 배지·공식 사이트/README 버튼·모바일에서 `GitHub 열기` 고정)**, 푸터 수록 현황 한 줄, 세부 필터 접힘/펼침, 카테고리 필 칩, 가로 넘침 0, 검색·필터 AND·정렬, 테마 토글·저장, 대비 4.5:1, 해시 복원, 키보드 조작, 콘솔 오류 0, 접근성 이름·터치 타깃
 
 ```bash
 node --test scripts/tests/*.test.mjs
@@ -223,6 +225,7 @@ Pages 프로젝트 `k-oss-directory`는 Git 연결이 아닌 **직접 업로드*
 - [x] 요청받은 에이전트 스킬 저장소 5개 별표·검증 후 수록(`DojoCodingLabs/remotion-superpowers`·`Owl-Listener/designer-skills`·`LobzyJay/motion-design-with-claude-and-codex`·`neonwatty/logo-designer-skill`·`op7418/logo-generator-skill`) → 1,361개, `MCP · 스킬` 210개 (2026-11-30)
 - [x] 이슈 #9로 제보받은 `cooldk/comfyui-kunavo-video-quote`(MIT·ComfyUI 비용 계산 노드) 검증 후 수록 → 1,362개 (2026-12-14)
 - [x] 요청 3개(`saadkamal/opensky` MIT, `JinHo-von-Choi/iron-laws`·`Dr-Beck/minimax-studio-lite` AGPL 소스 공개 조건 표시) + 별표 전수 재대조 신규 6개(`darkroomengineering/lenis`·`tesseract-ocr/tesseract`·`Seokwoooo/promptfilm`·`Seokwoooo/lucian-uxui-prompt`·`silascutler/lnkfile`·`daijro/camoucat`) 수록, 이름변경 2개 반영 → 1,371개 (2026-12-18)
+- [x] 이슈 #10으로 제보받은 `ztxtech/dstz`(MIT·Dempster–Shafer 증거 이론 Python 라이브러리, 한국어 페이지·문서 제공) 검증 후 수록 → 1,372개 (2026-12-21)
 - [ ] 태그 클릭 탐색, 상세 정적 페이지(`/r/{owner}/{repo}`), OG 이미지
 - [ ] 주간 인기순 (스타 증가량 스냅샷)
 

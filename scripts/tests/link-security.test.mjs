@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import { buildEntry } from '../lib/catalog.mjs';
 import { safeHttpUrl } from '../../public/lib/links.mjs';
 
-const build = (homepage) => buildEntry({
-  curated: { repo: 'example/project', vendor: 'Fixture', category: 'tool', summary: 'Fixture' },
+const build = (homepage, curatedHomepage) => buildEntry({
+  curated: {
+    repo: 'example/project', vendor: 'Fixture', category: 'tool', summary: 'Fixture',
+    ...(curatedHomepage !== undefined ? { homepage: curatedHomepage } : {}),
+  },
   repo: { homepage }, readmeText: '', rootNames: [], now: new Date('2026-11-30T00:00:00Z'),
 });
 
@@ -18,6 +21,12 @@ test('ordinary absolute web links retain their existing representation', () => {
   for (const homepage of ['https://example.test', 'http://example.test/docs?q=one#section']) {
     assert.equal(build('  ' + homepage + '  ').homepage, homepage);
   }
+});
+
+test('curated homepage overrides repository metadata only when it is a safe web link', () => {
+  assert.equal(build('https://repo.example', 'https://curated.example/ko/').homepage, 'https://curated.example/ko/');
+  assert.equal(build('https://repo.example', 'javascript:alert(1)').homepage, 'https://repo.example');
+  assert.equal(build(null, 'https://curated.example/ko/').homepage, 'https://curated.example/ko/');
 });
 
 test('render-time validation also handles cached data types and credential URLs', () => {

@@ -17699,6 +17699,23 @@
       ],
       "addedAt": "2026-12-18",
       "addedVia": "starred"
+    },
+    {
+      "repo": "ztxtech/dstz",
+      "vendor": "Tianxiang Zhan",
+      "category": "ai",
+      "summary": "증거 이론(Dempster–Shafer)·믿음 함수·불확실성 추론을 위한 Python 라이브러리. 질량 함수와 신뢰도·가능도, 증거 결합과 충돌 처리, 랜덤 순열·그래프 집합, 증거 기반 딥러닝(EDL)을 다루며 NumPy 기본에 PyTorch·JAX도 선택할 수 있다.",
+      "tags": [
+        "Python",
+        "증거 이론",
+        "불확실성 추론",
+        "Dempster–Shafer",
+        "딥러닝"
+      ],
+      "homepage": "https://ztxtech.github.io/dstz/ko/",
+      "koreanDocs": true,
+      "addedAt": "2026-12-21",
+      "addedVia": "issue"
     }
   ]
 }
