@@ -17749,6 +17749,275 @@
       "homepage": "https://anriku-ventures.github.io/webgpu-storm-clouds/",
       "addedAt": "2026-12-23",
       "addedVia": "issue"
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "vendor": "Bootstrap",
+      "category": "frontend",
+      "summary": "반응형 모바일 우선 웹을 만드는 가장 널리 쓰이는 HTML·CSS·JS 프레임워크. 기본 브랜치는 Bootstrap 6 개발용이고 v5는 v5-dev 브랜치에 있다.",
+      "tags": [
+        "JavaScript",
+        "CSS",
+        "프레임워크",
+        "UI",
+        "반응형"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "earendil-works/pi",
+      "vendor": "Earendil Works",
+      "category": "tool",
+      "summary": "최소한으로 만들고 확장해서 쓰는 AI 에이전트 하네스이자 코딩 에이전트 CLI. 통합 LLM API, 에이전트 루프, TUI에 확장·스킬·프롬프트 템플릿·테마를 붙인다.",
+      "tags": [
+        "TypeScript",
+        "코딩 에이전트",
+        "CLI",
+        "하네스",
+        "LLM"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "shanraisshan/claude-code-best-practice",
+      "vendor": "Shayan Rais",
+      "category": "learn",
+      "summary": "Claude Code 실전 베스트 프랙티스 모음. 서브에이전트·명령·스킬·워크플로·훅·MCP·설정·메모리를 예제 폴더와 함께 정리했다.",
+      "tags": [
+        "Claude Code",
+        "에이전트",
+        "가이드",
+        "베스트 프랙티스",
+        "AI"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "commaai/openpilot",
+      "vendor": "comma.ai",
+      "category": "ai",
+      "summary": "로봇을 위한 오픈소스 운영체제. 현재 325개 이상 자동차의 운전자 보조 시스템을 업그레이드하며, 도로 주행용 오픈소스 자율주행 스택이다.",
+      "tags": [
+        "Python",
+        "자율주행",
+        "로보틱스",
+        "운전자 보조",
+        "C++"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "google-research/harness2",
+      "vendor": "Google Research",
+      "category": "ai",
+      "summary": "모델 가중치는 그대로 두고 실행 하네스를 스스로 고쳐 가는 재귀 에이전트 연구 프레임워크. 작업 단위와 하네스 단위 두 단계로 개선하며 OpenCode·Codex 실행기와 JobBench 등을 지원한다.",
+      "tags": [
+        "Python",
+        "AI 에이전트",
+        "하네스",
+        "벤치마크",
+        "연구"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "google/skills",
+      "vendor": "Google",
+      "category": "tool",
+      "summary": "구글 제품과 기술을 위한 공식 에이전트 스킬 모음. Google Cloud 인증·아키텍처·데이터·에이전트 플랫폼 사용법을 SKILL.md로 정리해 npx skills add google/skills로 설치한다.",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "Google Cloud",
+        "AI 에이전트"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "1jehuang/jcode",
+      "vendor": "1jehuang",
+      "category": "tool",
+      "summary": "Rust로 만든 고성능 코딩 에이전트 하네스. 하나의 백그라운드 프로세스를 공유하며 여러 에이전트를 병렬로 돌린다.",
+      "tags": [
+        "Rust",
+        "코딩 에이전트",
+        "멀티에이전트",
+        "CLI",
+        "TUI"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "BitterSecurity/Decepticon",
+      "vendor": "BitterSecurity",
+      "category": "tool",
+      "summary": "레드팀용 자율 해킹 에이전트. AI 에이전트가 정찰부터 취약점 검증까지 자율 모의침투 테스트를 수행한다. 한국어 README가 있다.",
+      "tags": [
+        "Python",
+        "보안",
+        "레드팀",
+        "에이전트",
+        "모의침투"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "0x4m4/hexstrike-ai",
+      "vendor": "0x4m4",
+      "category": "tool",
+      "summary": "AI 에이전트가 150여 개 보안 도구를 자율 실행하게 하는 MCP 서버. 모의침투·취약점 탐색·버그바운티 자동화를 위한 사이버보안 플랫폼이다.",
+      "tags": [
+        "Python",
+        "MCP",
+        "사이버보안",
+        "모의침투",
+        "보안 자동화"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "fastrepl/anarlog",
+      "vendor": "Fastrepl",
+      "category": "ai",
+      "summary": "회의에 봇을 들이지 않는 로컬 우선 AI 회의록 앱. 기기 오디오를 듣고 Whisper·Soniqo 등으로 전사해 노트를 로컬 SQLite에 보관하며, macOS·Windows·Linux를 지원하는 Granola 대안이다. ※ enterprise/ 폴더는 별도 상용 라이선스(오픈소스 아님).",
+      "tags": [
+        "Rust",
+        "AI 회의록",
+        "로컬 우선",
+        "SQLite",
+        "BYOK",
+        "음성 전사"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "vendor": "Meng To",
+      "category": "tool",
+      "summary": "디자이너 Meng To가 랜딩 페이지·게임·필름에서 뽑은 에이전트 스킬 모음. Codex·Claude Code·Cursor에 SKILL.md를 주면 3D 인터랙션과 모션을 재현한다.",
+      "tags": [
+        "HTML",
+        "agent-skills",
+        "디자인",
+        "웹 디자인",
+        "코딩 에이전트"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "NVIDIA/garak",
+      "vendor": "NVIDIA",
+      "category": "tool",
+      "summary": "LLM 애플리케이션 취약점 스캐너. 환각·데이터 유출·프롬프트 인젝션·탈옥 등 190여 개 프로브로 모델과 가드레일을 레드팀한다.",
+      "tags": [
+        "Python",
+        "LLM 보안",
+        "레드팀",
+        "취약점 스캔",
+        "가드레일"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "deepseek-ai/3FS",
+      "vendor": "DeepSeek",
+      "category": "backend",
+      "summary": "딥시크가 AI 학습·추론용으로 만든 고성능 분산 파일 시스템. SSD와 RDMA 네트워크를 묶어 수천 개 SSD의 대역폭을 한 저장층으로 쓴다.",
+      "tags": [
+        "C++",
+        "분산 파일 시스템",
+        "AI 인프라",
+        "RDMA",
+        "SSD"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "Leonxlnx/cinetic",
+      "vendor": "Leon Lin",
+      "category": "tool",
+      "summary": "코딩 에이전트가 시네마틱 런치 필름과 모션 디자인을 만들게 하는 스킬. 대본 작성, 아트워크 애니메이션, 음악 컷, 내보내기 검수까지 Cinetic Studio로 돕는다.",
+      "tags": [
+        "agent-skills",
+        "Claude Code",
+        "모션 디자인",
+        "Remotion",
+        "영상"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "NVIDIA/NOCA",
+      "vendor": "NVIDIA",
+      "category": "ai",
+      "summary": "엔비디아의 컴퓨터 사용 에이전트 NOCA. 격리된 데스크톱·브라우저·터미널을 여러 대 한 터미널에서 에이전트가 조작하게 한다.",
+      "tags": [
+        "Python",
+        "AI 에이전트",
+        "컴퓨터 사용",
+        "CLI",
+        "NVIDIA"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "google/GNM",
+      "vendor": "Google",
+      "category": "ai",
+      "summary": "구글의 3D 파라메트릭 인체 모델 생태계. 고정밀 머리 모델 GNM Head와 사진 한 장으로 머리를 추정하는 인지 스택을 공개한다.",
+      "tags": [
+        "Python",
+        "3D",
+        "인체 모델",
+        "3DMM",
+        "디지털 휴먼"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "google-gemini/gemini-skills",
+      "vendor": "Google Gemini",
+      "category": "tool",
+      "summary": "Gemini API·SDK·모델 상호작용의 최신 사용법을 담은 에이전트 스킬 모음. Gemini API 개발, Live API, 임베딩 RAG, 이미지·영상 생성 스킬 등을 npx skills add로 설치한다.",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "Gemini API",
+        "RAG",
+        "Live API"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "danieldaeschle/rusty-teams",
+      "vendor": "Daniel Daeschle",
+      "category": "tool",
+      "summary": "Rust와 GPUI로 만든 네이티브 Microsoft Teams 채팅 클라이언트. Windows·Linux·macOS에서 로그인만 하면 쓴다.",
+      "tags": [
+        "Rust",
+        "GPUI",
+        "Microsoft Teams",
+        "데스크톱 앱"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "trending"
     }
   ]
 }
