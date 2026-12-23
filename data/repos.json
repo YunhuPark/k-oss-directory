@@ -17732,6 +17732,23 @@
       ],
       "addedAt": "2026-12-23",
       "addedVia": "issue"
+    },
+    {
+      "repo": "anriku-ventures/webgpu-storm-clouds",
+      "vendor": "Anriku Ventures",
+      "category": "frontend",
+      "summary": "WebGPU와 WGSL로 실시간 구름과 번개를 그리는 배경 렌더러. 캔버스에 초기화 함수를 붙이면 홈페이지 히어로용 3D 구름·번개 배경을 그려 주고, GPU가 느리거나 모션 감소 설정이면 그림으로 대체한다.",
+      "tags": [
+        "WebGPU",
+        "WGSL",
+        "TypeScript",
+        "배경 효과",
+        "구름",
+        "번개"
+      ],
+      "homepage": "https://anriku-ventures.github.io/webgpu-storm-clouds/",
+      "addedAt": "2026-12-23",
+      "addedVia": "issue"
     }
   ]
 }
