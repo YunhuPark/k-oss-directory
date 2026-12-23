@@ -17716,6 +17716,22 @@
       "koreanDocs": true,
       "addedAt": "2026-12-21",
       "addedVia": "issue"
+    },
+    {
+      "repo": "lsszz2100/kshorts-studio",
+      "vendor": "lsszz2100",
+      "category": "ai",
+      "summary": "주제 한 줄에서 대본·한국어 음성·장면 이미지·자막·BGM까지 이어서 9:16 쇼츠를 만드는 Windows 데스크톱 앱. Electron + React + FFmpeg 기반이고, API 키 없이 무료 엔진만으로도 렌더할 수 있다.",
+      "tags": [
+        "Electron",
+        "React",
+        "FFmpeg",
+        "YouTube Shorts",
+        "한국어 TTS",
+        "쇼츠 자동화"
+      ],
+      "addedAt": "2026-12-23",
+      "addedVia": "issue"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-22T02:43:53.233Z",
   "recentSince": "2026-09-22T02:43:53.233Z",
   "source": "github-api",
-  "count": 1372,
+  "count": 1373,
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -61789,6 +61789,53 @@
       "docker": false,
       "dockerSource": "none",
       "url": "https://github.com/ztxtech/dstz",
+      "recent": true,
+      "stale": false
+    },
+    {
+      "repo": "lsszz2100/kshorts-studio",
+      "name": "kshorts-studio",
+      "owner": "lsszz2100",
+      "vendor": "lsszz2100",
+      "category": "ai",
+      "summary": "주제 한 줄에서 대본·한국어 음성·장면 이미지·자막·BGM까지 이어서 9:16 쇼츠를 만드는 Windows 데스크톱 앱. Electron + React + FFmpeg 기반이고, API 키 없이 무료 엔진만으로도 렌더할 수 있다.",
+      "tags": [
+        "Electron",
+        "React",
+        "FFmpeg",
+        "YouTube Shorts",
+        "한국어 TTS",
+        "쇼츠 자동화"
+      ],
+      "description": "One topic line → script, Korean voice-over, scene images, subtitles, BGM → a finished 9:16 YouTube Short. Windows desktop app (Electron + React + FFmpeg); free engines, no API keys required.",
+      "stars": 76,
+      "forks": 42,
+      "openIssues": 0,
+      "language": "TypeScript",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "licenseSource": "github",
+      "commercialUse": true,
+      "conditionalLicense": false,
+      "homepage": null,
+      "pushedAt": "2026-12-20T11:29:25Z",
+      "updatedAt": "2026-12-16T06:50:44Z",
+      "createdAt": "2026-11-14T13:01:48Z",
+      "archived": false,
+      "defaultBranch": "master",
+      "topics": [
+        "ai-video",
+        "korean",
+        "shorts-automation",
+        "text-to-video",
+        "tts",
+        "youtube-shorts"
+      ],
+      "koreanDocs": true,
+      "koreanDocsSource": "readme",
+      "docker": false,
+      "dockerSource": "none",
+      "url": "https://github.com/lsszz2100/kshorts-studio",
       "recent": true,
       "stale": false
     }
