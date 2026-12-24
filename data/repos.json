@@ -18018,6 +18018,20 @@
       ],
       "addedAt": "2026-12-23",
       "addedVia": "trending"
+    },
+    {
+      "repo": "getagentseal/codeburn",
+      "vendor": "AgentSeal",
+      "category": "tool",
+      "summary": "Claude Code·Codex·Cursor 등 AI 코딩 도구의 토큰 사용량과 비용을 로컬 로그로 분석하는 도구. 모델·프로젝트·작업별로 나눠 보고, 낭비 지점과 절감 방법을 제안한다.",
+      "tags": [
+        "TypeScript",
+        "토큰",
+        "비용 분석",
+        "Claude Code",
+        "CLI"
+      ],
+      "addedAt": "2026-12-25"
     }
   ]
 }
