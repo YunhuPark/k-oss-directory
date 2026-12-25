@@ -42,6 +42,10 @@ const COMMERCIAL = new Set([
   'FSL-1.1-ALv2',
   'WTFPL',
   'PostgreSQL License',
+  // 2026-12-25 별표 누락 감사 C4(README에만 자유 라이선스 표기 24개)의 표기 그대로의 값
+  'BSD',
+  'Public Domain',
+  'MIT + CC-BY-3.0',
   'OpenMDW-1.1',
   'SAM License',
   'DINOv3 License',
@@ -100,11 +104,12 @@ test('카탈로그: 모든 항목에 한국어 한 줄 소개·분류·태그가
   }
 });
 
-test('카탈로그: 별표 849개와 커뮤니티 수집분이 모두 실려 있다', () => {
+test('카탈로그: 별표 873개와 커뮤니티 수집분이 모두 실려 있다', () => {
   const via = (name) => curated.repos.filter((repo) => repo.addedVia === name).length;
   // 2026-12-25 별표 누락 감사 C1(표준 라이선스 54개)을 더해 764 → 818개,
-  // 이어서 C2(조건부·자체 무료 32개 중 별표 31개)를 더해 818 → 849개
-  assert.equal(via('starred'), 849);
+  // 이어서 C2(조건부·자체 무료 32개 중 별표 31개)를 더해 818 → 849개,
+  // 이어서 C4(README에만 자유 라이선스 표기 25개 중 24개)를 더해 849 → 873개
+  assert.equal(via('starred'), 873);
   assert.ok(via('show_hn') + via('lobsters') >= 300, `커뮤니티 ${via('show_hn') + via('lobsters')}개`);
   const inCatalog = new Set(catalog.repos.map((repo) => repo.repo.toLowerCase()));
   const missing = curated.repos.filter((repo) => !inCatalog.has(repo.repo.toLowerCase()));

@@ -160,6 +160,9 @@ const firstPageCount = (count) => Math.min(count, PAGE_SIZE);
 async function openFilters(page) {
   const expanded = await page.$eval('#filter-toggle', (node) => node.getAttribute('aria-expanded'));
   if (expanded !== 'true') {
+    // 스크롤한 상태에서는 상단 고정 헤더가 누를 버튼을 가릴 수 있어 맨 위로 올린 뒤 누른다.
+    // 페이지의 scroll-behavior: smooth 때문에 'instant'로 바로 올린다.
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
     await page.click('#filter-toggle');
     await page.waitForFunction(() => !document.getElementById('filter-panel').hidden);
   }
@@ -168,6 +171,7 @@ async function openFilters(page) {
 async function closeFilters(page) {
   const expanded = await page.$eval('#filter-toggle', (node) => node.getAttribute('aria-expanded'));
   if (expanded === 'true') {
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
     await page.click('#filter-toggle');
     await page.waitForFunction(() => document.getElementById('filter-panel').hidden);
   }
@@ -199,6 +203,7 @@ async function main() {
   const commercialKorean = repos.filter((repo) => repo.commercialUse && repo.koreanDocs).length;
   const koreanCount = repos.filter((repo) => repo.koreanDocs).length;
   const commercialCount = repos.filter((repo) => repo.commercialUse).length;
+  const conditionalCount = repos.filter((repo) => repo.conditionalLicense).length;
   const mcpCount = repos.filter((repo) => hasMcpSkill(repo)).length;
   const mcpKoreanCount = repos.filter((repo) => hasMcpSkill(repo) && repo.koreanDocs).length;
   const chartHits = expectedNames(repos, { query: '차트' });
@@ -391,7 +396,7 @@ async function main() {
           belowGrid: node.getBoundingClientRect().top > document.querySelector('.grid').getBoundingClientRect().bottom,
         };
       });
-      const expectedStats = `${total}개 저장소 · 한국어 문서 ${koreanCount} · 상업 무료 ${commercialCount} · Docker ${dockerCount}`;
+      const expectedStats = `${total}개 저장소 · 한국어 문서 ${koreanCount} · 상업 무료 ${commercialCount}${conditionalCount > 0 ? ` · 소스 공개 조건 ${conditionalCount}` : ''} · Docker ${dockerCount}`;
       check(
         `[${viewport.name}] 수록 현황은 푸터 한 줄`,
         footerStats?.inFooter && footerStats.belowGrid && footerStats.text === expectedStats && footerStats.fontSize <= 13.5,
@@ -1714,8 +1719,13 @@ async function main() {
         `detail-${viewport.name}.png · ${detailShot.size} bytes`,
       );
 
-      // 대표 저장소(morluto/rea: homepage·MCP · 스킬·OPEN ISSUES 1,195)로 나머지 디테일을 확인한다.
+      // 대표 저장소(morluto/rea: homepage·MCP · 스킬)로 나머지 디테일을 확인한다.
+      // OPEN ISSUES는 하드코딩하지 않고 현재 catalog.json의 실제 값과 대조한다.
       const featured = repos.find((repo) => repo.repo === 'morluto/rea');
+      const expectedFeaturedIssues =
+        featured?.openIssues === null || featured?.openIssues === undefined
+          ? '—'
+          : Number(featured.openIssues).toLocaleString('en-US');
       const featuredCard = await page.$(`.card[data-repo="${featured.repo}"]`);
       check(`[${viewport.name}] 대표 카드(morluto/rea) 찾음`, Boolean(featuredCard), featured.repo);
       if (featuredCard) {
@@ -1741,8 +1751,9 @@ async function main() {
           };
         });
         check(
-          `[${viewport.name}] 모달 OPEN ISSUES 1,195 천 단위 쉼표`,
-          featuredState.spec['OPEN ISSUES'] === '1,195' && /^\d{1,3}(,\d{3})+$/.test(featuredState.spec['OPEN ISSUES']),
+          `[${viewport.name}] 모달 OPEN ISSUES ${expectedFeaturedIssues} 천 단위 쉼표`,
+          featuredState.spec['OPEN ISSUES'] === expectedFeaturedIssues &&
+            /^\d{1,3}(,\d{3})*$/.test(featuredState.spec['OPEN ISSUES']),
           `OPEN ISSUES ${featuredState.spec['OPEN ISSUES']}`,
         );
         check(

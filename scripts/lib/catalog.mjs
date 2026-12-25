@@ -42,6 +42,10 @@ export const CATEGORIES = {
  * - 'FSL-1.1-ALv2': 경쟁 제품 금지, 2년 뒤 Apache-2.0 전환.
  * - 'WTFPL': 사실상 제한 없는 퍼미시브.
  * - 'PostgreSQL License': 퍼미시브, 상업 사용 무료·저작권 고지 유지.
+ * README에만 라이선스를 표기한 저장소(루트 LICENSE 파일 없음)의 표기 그대로의 값:
+ * - 'BSD': 버전을 적지 않고 BSD로만 표기 — BSD 2·3-Clause 계열 모두 상업 무료.
+ * - 'Public Domain': README 배지의 퍼블릭 도메인 표기 — 사실상 제한 없음.
+ * - 'MIT + CC-BY-3.0': 코드 MIT, 내용 CC-BY-3.0(출처 표시 조건).
  * 모델 라이선스(가중치·모델 사용 조건):
  * - 'OpenMDW-1.1': 상업 포함 허용, 재배포 시 라이선스·고지 유지.
  * - 'SAM License'·'DINOv3 License': 상업 사용 가능, 군사·제재 대상 사용 금지·동일 조건 재배포.
@@ -79,6 +83,9 @@ export const COMMERCIAL_LICENSES = new Set([
   'FSL-1.1-ALv2',
   'WTFPL',
   'PostgreSQL License',
+  'BSD',
+  'Public Domain',
+  'MIT + CC-BY-3.0',
   'OpenMDW-1.1',
   'SAM License',
   'DINOv3 License',
