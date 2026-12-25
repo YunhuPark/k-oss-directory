@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -22509,6 +22509,59 @@
       "licenseSource": "curated",
       "addedAt": "2026-12-25",
       "addedVia": "starred"
+    },
+    {
+      "repo": "lsszz2100/grok-builders-kit",
+      "vendor": "lsszz2100",
+      "category": "ai",
+      "summary": "xAI Grok API를 터미널·Python·MCP에서 쓰는 무의존성 Python 키트. ask·review·research·content·extract CLI와 stdio MCP 서버(3개 도구), 구조화 출력·스트리밍·재시도, 키 없이 요청 본문만 보는 --dry-run을 제공한다.",
+      "tags": [
+        "Python",
+        "Grok",
+        "xAI",
+        "MCP",
+        "CLI",
+        "LLM"
+      ],
+      "addedAt": "2026-12-26",
+      "addedVia": "issue"
+    },
+    {
+      "repo": "lsszz2100/barohae",
+      "vendor": "lsszz2100",
+      "category": "ai",
+      "summary": "말하거나 글로 부탁하면 화면을 보고 포인터로 클릭·입력하는 Windows 바탕 화면 위젯. Claude·GPT·Gemini를 연결해 쓰고, 앱 열기·탭·스크롤·볼륨은 AI 없이 PC에서 처리하며 지난 일을 기억해 루틴으로 실행한다.",
+      "tags": [
+        "Windows",
+        "AI 에이전트",
+        "데스크톱 자동화",
+        "음성 명령",
+        "Python",
+        "computer use"
+      ],
+      "addedAt": "2026-12-26",
+      "addedVia": "issue"
+    },
+    {
+      "repo": "healthvietnam/healthvietnam.com",
+      "vendor": "Health Vietnam",
+      "category": "learn",
+      "summary": "한국어 포함 15개 언어의 근거 기반 건강 디렉터리와 무료 임상 계산기. 60개 브라우저 전용 계산기·52개 건강 퀴즈를 담고, 5개 에이전트 스킬(SKILL.md)과 무인증 읽기 전용 Remote MCP(12개 도구)를 제공한다(참고용, 비진단). ※ CC-BY-4.0: 출처 표시 시 상업 사용 가능.",
+      "tags": [
+        "건강",
+        "임상 계산기",
+        "다국어",
+        "MCP",
+        "Agent Skills",
+        "의료"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseName": "Creative Commons Attribution 4.0 International",
+      "licenseSource": "curated",
+      "koreanDocs": true,
+      "homepage": "https://healthvietnam.com",
+      "addedAt": "2026-12-26",
+      "addedVia": "issue"
     }
   ]
 }
