@@ -26,6 +26,30 @@ const COMMERCIAL = new Set([
   // SPDX 표준은 아니지만 상업 사용이 무료인 원문 확인 라이선스(요약에 ※ 주의 문구)
   'MIT + Commons Clause 1.0',
   'GreenSock Standard "No Charge" License',
+  // 2026-12-25 별표 누락 감사 C2(조건부·자체·모델 무료 32개)의 원문 확인 라이선스
+  'Sustainable Use License 1.0',
+  'MIT + Polyform Shield 1.0.0',
+  'Modified Apache-2.0 (Dify)',
+  'Open WebUI License',
+  'MinerU Open Source License',
+  'Remotion License',
+  'Elastic License 2.0',
+  'Modified Apache-2.0 (Hypit)',
+  'Mixed License (MIT + CC-BY-NC 4.0 + CC-BY 4.0)',
+  'Modified Apache-1.1 (Impacket)',
+  'OpenRoots Agent License 2.3',
+  'Transitions.dev License',
+  'FSL-1.1-ALv2',
+  'WTFPL',
+  'PostgreSQL License',
+  'OpenMDW-1.1',
+  'SAM License',
+  'DINOv3 License',
+  'Modified MIT License (Kimi K2)',
+  'Modified MIT License (Kimi K2.5)',
+  'Kimi K3 License',
+  'Llama Community License',
+  'Stability AI Community License',
 ]);
 const CATEGORIES = new Set(['frontend', 'ai', 'backend', 'tool', 'learn']);
 
@@ -76,10 +100,11 @@ test('카탈로그: 모든 항목에 한국어 한 줄 소개·분류·태그가
   }
 });
 
-test('카탈로그: 별표 818개와 커뮤니티 수집분이 모두 실려 있다', () => {
+test('카탈로그: 별표 849개와 커뮤니티 수집분이 모두 실려 있다', () => {
   const via = (name) => curated.repos.filter((repo) => repo.addedVia === name).length;
-  // 2026-12-25 별표 누락 감사 C1(표준 라이선스 54개)을 더해 764 → 818개
-  assert.equal(via('starred'), 818);
+  // 2026-12-25 별표 누락 감사 C1(표준 라이선스 54개)을 더해 764 → 818개,
+  // 이어서 C2(조건부·자체 무료 32개 중 별표 31개)를 더해 818 → 849개
+  assert.equal(via('starred'), 849);
   assert.ok(via('show_hn') + via('lobsters') >= 300, `커뮤니티 ${via('show_hn') + via('lobsters')}개`);
   const inCatalog = new Set(catalog.repos.map((repo) => repo.repo.toLowerCase()));
   const missing = curated.repos.filter((repo) => !inCatalog.has(repo.repo.toLowerCase()));

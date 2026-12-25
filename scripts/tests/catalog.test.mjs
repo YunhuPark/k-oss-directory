@@ -71,16 +71,43 @@ test('isConditionalLicense: AGPL·GPL은 상업 무료가 아니라 소스 공�
   assert.equal(entry.conditionalLicense, true);
 });
 
-test('isCommercialLicense: OFL-1.1 폰트 라이선스와 CC-BY-4.0(출처 표시 시)은 상업 무료', () => {
+test('isCommercialLicense: OFL-1.1 폰트, CC-BY-4.0, 조건부·자체·모델 라이선스도 상업 무료', () => {
   // Pretendard·D2 Coding처럼 앱·웹에 임베드해 배포해도 되는 글꼴 라이선스
   assert.equal(isCommercialLicense('OFL-1.1'), true);
   // CC-BY-4.0은 저작자·출처 표시를 붙이면 상업 사용까지 허용한다(heydamir/unslop)
   assert.equal(isCommercialLicense('CC-BY-4.0'), true);
   // ShareAlike(동일 조건 재배포)가 붙은 CC는 허용 목록에 넣지 않는다
   assert.equal(isCommercialLicense('CC-BY-SA-4.0'), false);
-  // SPDX 표준은 아니지만 상업 사용이 무료인 원문 확인 라이선스(조건은 요약의 ※ 문구로 안내)
-  assert.equal(isCommercialLicense('MIT + Commons Clause 1.0'), true);
-  assert.equal(isCommercialLicense('GreenSock Standard "No Charge" License'), true);
+  // SPDX 표준은 아니지만 LICENSE 원문을 확인한 조건부·자체·모델 라이선스(조건은 요약의 ※ 문구로 안내)
+  for (const license of [
+    'MIT + Commons Clause 1.0',
+    'GreenSock Standard "No Charge" License',
+    'Sustainable Use License 1.0',
+    'MIT + Polyform Shield 1.0.0',
+    'Modified Apache-2.0 (Dify)',
+    'Open WebUI License',
+    'MinerU Open Source License',
+    'Remotion License',
+    'Elastic License 2.0',
+    'Modified Apache-2.0 (Hypit)',
+    'Mixed License (MIT + CC-BY-NC 4.0 + CC-BY 4.0)',
+    'Modified Apache-1.1 (Impacket)',
+    'OpenRoots Agent License 2.3',
+    'Transitions.dev License',
+    'FSL-1.1-ALv2',
+    'WTFPL',
+    'PostgreSQL License',
+    'OpenMDW-1.1',
+    'SAM License',
+    'DINOv3 License',
+    'Modified MIT License (Kimi K2)',
+    'Modified MIT License (Kimi K2.5)',
+    'Kimi K3 License',
+    'Llama Community License',
+    'Stability AI Community License',
+  ]) {
+    assert.equal(isCommercialLicense(license), true, license);
+  }
   assert.equal(isCommercialLicense('SSPL-1.0'), false);
   const entry = buildEntry({
     curated: { ...curated, repo: 'heydamir/unslop', category: 'tool' },

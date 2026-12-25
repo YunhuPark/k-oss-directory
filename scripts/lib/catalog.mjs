@@ -15,16 +15,40 @@ export const CATEGORIES = {
 };
 
 /**
- * 회사 서비스에 그대로 써도 된다고 판단하는 상업 무료 라이선스(SPDX + 원문 확인 비표준 2종).
+ * 상업 사용이 가능하다고 판단한 라이선스(SPDX 표준 + LICENSE 원문 확인 비표준).
  * OFL-1.1은 글꼴을 앱·웹에 임베드해 배포해도 되는 라이선스라 폰트 저장소에 한해 허용한다
  * (OFL은 폰트 자체를 유료로 재판매하는 것만 막는다).
  * CC-BY-4.0은 상업 사용까지 허용하지만 저작자·출처 표시(저작자 이름·라이선스 링크) 조건이
  * 붙으므로, 이 라이선스를 쓰는 저장소는 요약에 출처 표시 조건을 적는다. 같은 CC라도
  * ShareAlike(CC-BY-SA)처럼 이어 쓰는 작업물에 같은 조건을 요구하는 라이선스는 넣지 않는다.
- * 아래 두 비표준 라이선스는 GitHub API가 라이선스를 읽지 못해(licenseSource: curated) 원문을
- * 사람이 확인한 값이다. 상업 사용은 무료이지만 조건이 붙으므로 요약에 ※로 주의를 적는다.
- * - 'MIT + Commons Clause 1.0': 상업 앱·웹사이트에 쓰는 건 무료, 부품 자체 판매·재배포만 금지.
+ *
+ * 아래는 GitHub API가 라이선스를 읽지 못해(licenseSource: curated) 원문을 사람이 확인한
+ * 조건부·자체·모델 라이선스다. 상업 사용 자체는 가능하지만 규모·용도·브랜딩 조건이 붙으므로,
+ * 해당 저장소 요약 끝에 ※ 주의 문구로 제한을 적는다.
+ * - 'MIT + Commons Clause 1.0': 상업 앱 사용 가능, 부품 자체 판매·재배포만 금지.
  * - 'GreenSock Standard "No Charge" License': 일반 상업 사용 무료, 경쟁 시각 빌더 제작 등 제한.
+ * - 'Sustainable Use License 1.0': 내부 업무·비상업만 허용(타인 배포는 무료 비상업만). n8n·oh-my-openagent.
+ * - 'MIT + Polyform Shield 1.0.0': 코어 MIT, autogpt_platform/ 폴더만 경쟁 금지(Polyform Shield).
+ * - 'Modified Apache-2.0 (Dify)': 상업 사용 가능, 멀티테넌트 SaaS 운영·프론트엔드 로고 제거 제한.
+ * - 'Open WebUI License': BSD-3식, 'Open WebUI' 브랜딩 유지 의무(사용자 50명 이하 예외).
+ * - 'MinerU Open Source License': Apache-2.0 + MAU 1억/월매출 $20M 초과 시 별도 계약, 온라인 서비스 출처 표시.
+ * - 'Remotion License': 개인·3인 이하 기업 상업 무료, 그 이상 Company License 필요.
+ * - 'Elastic License 2.0': 호스팅 서비스 제공·라이선스 키 우회 금지.
+ * - 'Modified Apache-2.0 (Hypit)': 자사 내부 사용만 무료, 멀티테넌트·상업 재판매 제한.
+ * - 'Mixed License (MIT + CC-BY-NC 4.0 + CC-BY 4.0)': 코드 MIT, 문서·프롬프트 CC-BY-NC 4.0, 이미지 CC-BY 4.0.
+ * - 'Modified Apache-1.1 (Impacket)': 수정 Apache 1.1, 상업 사용 가능·재배포 시 고지·이름 사용 제한.
+ * - 'OpenRoots Agent License 2.3': 연매출 $20M 이하·개인 무료, 초과 시 로열티·AI 학습은 별도 라이선스.
+ * - 'Transitions.dev License': 개인·상업 무제한, 경쟁 전환 라이브러리 재배포만 금지(도구 부분 MIT).
+ * - 'FSL-1.1-ALv2': 경쟁 제품 금지, 2년 뒤 Apache-2.0 전환.
+ * - 'WTFPL': 사실상 제한 없는 퍼미시브.
+ * - 'PostgreSQL License': 퍼미시브, 상업 사용 무료·저작권 고지 유지.
+ * 모델 라이선스(가중치·모델 사용 조건):
+ * - 'OpenMDW-1.1': 상업 포함 허용, 재배포 시 라이선스·고지 유지.
+ * - 'SAM License'·'DINOv3 License': 상업 사용 가능, 군사·제재 대상 사용 금지·동일 조건 재배포.
+ * - 'Modified MIT License (Kimi K2)'·'(Kimi K2.5)': MAU 1억/월매출 $20M 초과 상업 서비스에 모델명 표시.
+ * - 'Kimi K3 License': 위 표시 조건 + 연매출 $20M 초과 모델 서비스 사업자는 별도 계약.
+ * - 'Llama Community License': 상업 사용 가능, 월 MAU 7억 초과 시 별도 허가·"Built with Llama" 표시.
+ * - 'Stability AI Community License': 연매출 $1M 미만 상업 무료, 초과 시 별도 계약·"Powered by Stability AI" 표시.
  */
 export const COMMERCIAL_LICENSES = new Set([
   'MIT',
@@ -40,6 +64,29 @@ export const COMMERCIAL_LICENSES = new Set([
   'OFL-1.1',
   'MIT + Commons Clause 1.0',
   'GreenSock Standard "No Charge" License',
+  'Sustainable Use License 1.0',
+  'MIT + Polyform Shield 1.0.0',
+  'Modified Apache-2.0 (Dify)',
+  'Open WebUI License',
+  'MinerU Open Source License',
+  'Remotion License',
+  'Elastic License 2.0',
+  'Modified Apache-2.0 (Hypit)',
+  'Mixed License (MIT + CC-BY-NC 4.0 + CC-BY 4.0)',
+  'Modified Apache-1.1 (Impacket)',
+  'OpenRoots Agent License 2.3',
+  'Transitions.dev License',
+  'FSL-1.1-ALv2',
+  'WTFPL',
+  'PostgreSQL License',
+  'OpenMDW-1.1',
+  'SAM License',
+  'DINOv3 License',
+  'Modified MIT License (Kimi K2)',
+  'Modified MIT License (Kimi K2.5)',
+  'Kimi K3 License',
+  'Llama Community License',
+  'Stability AI Community License',
 ]);
 
 /** "최근"의 기준: 3개월 */

@@ -19149,6 +19149,535 @@
       "licenseSource": "curated",
       "addedAt": "2026-12-25",
       "addedVia": "starred"
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "vendor": "Vinta Software",
+      "category": "learn",
+      "summary": "파이썬으로 무엇을 만들고 싶을 때 어느 도구를 쓸지 찾아 주는 대표 어썸 리스트. 웹·데이터·AI·CLI 등 분야별 라이브러리와 자료를 한 문서에 정리했다. ※ CC-BY-4.0: 출처 표시 시 상업 사용 가능.",
+      "tags": [
+        "Python",
+        "awesome list",
+        "학습 자료",
+        "커뮤니티"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseName": "Creative Commons Attribution 4.0 International",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "n8n-io/n8n",
+      "vendor": "n8n",
+      "category": "tool",
+      "summary": "노드 기반 화면에서 업무 자동화와 AI 워크플로를 조립하는 플랫폼. 400개 넘는 서비스 연동을 갖추고 클라우드나 자체 서버에 설치해 돌린다. ※ Sustainable Use License: 내부 업무·비상업만 허용.",
+      "tags": [
+        "워크플로 자동화",
+        "셀프호스팅",
+        "AI 워크플로",
+        "TypeScript"
+      ],
+      "license": "Sustainable Use License 1.0",
+      "licenseName": "Sustainable Use License 1.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "vendor": "Significant Gravitas",
+      "category": "ai",
+      "summary": "목표를 주면 AI 에이전트 팀이 조사·콘텐츠·영업·운영 작업을 나눠 처리하는 플랫폼. 관리형 서비스로 쓰거나 자기 서버에 설치해 모델을 붙인다. ※ 코어 MIT, autogpt_platform/ 폴더만 Polyform Shield(경쟁 금지).",
+      "tags": [
+        "AI 에이전트",
+        "워크플로",
+        "자동화",
+        "Python"
+      ],
+      "license": "MIT + Polyform Shield 1.0.0",
+      "licenseName": "MIT License + PolyForm Shield 1.0.0 (autogpt_platform/)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "langgenius/dify",
+      "vendor": "LangGenius",
+      "category": "ai",
+      "summary": "에이전트 워크플로와 RAG 파이프라인을 한 작업 공간에서 만드는 LLM 앱 플랫폼. 클라우드·VPC·자체 서버에 올려 여러 모델과 도구를 연결한다. ※ 수정 Apache-2.0: 멀티테넌트 SaaS 운영·로고 제거 제한.",
+      "tags": [
+        "LLM",
+        "RAG",
+        "워크플로",
+        "셀프호스팅"
+      ],
+      "license": "Modified Apache-2.0 (Dify)",
+      "licenseName": "Modified Apache License 2.0 (Dify)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "open-webui/open-webui",
+      "vendor": "Open WebUI",
+      "category": "ai",
+      "summary": "Ollama·OpenAI API 같은 모델을 웹 채팅 화면으로 쓰는 셀프호스팅 AI 인터페이스. 사용자·권한 관리와 대화 기록을 갖추고 자체 서버에 띄운다. ※ Open WebUI License: 브랜딩 유지 의무(사용자 50명 이하 예외).",
+      "tags": [
+        "AI 채팅",
+        "Ollama",
+        "셀프호스팅",
+        "Svelte"
+      ],
+      "license": "Open WebUI License",
+      "licenseName": "Open WebUI License (BSD-3-Clause 기반)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "opendatalab/MinerU",
+      "vendor": "OpenDataLab",
+      "category": "ai",
+      "summary": "PDF·오피스 문서를 LLM이 읽기 좋은 마크다운·JSON으로 바꾸는 문서 파싱 도구. 표·수식·도표가 섞인 복잡한 문서를 에이전트 워크플로에 넘긴다. ※ Apache-2.0 + 조건: MAU 1억/월매출 $20M 초과 시 별도 계약·출처 표시.",
+      "tags": [
+        "PDF",
+        "문서 파싱",
+        "LLM",
+        "Python"
+      ],
+      "license": "MinerU Open Source License",
+      "licenseName": "MinerU Open Source License (Apache-2.0 + 추가 조건)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "remotion-dev/remotion",
+      "vendor": "Remotion",
+      "category": "frontend",
+      "summary": "React 코드로 동영상과 모션 그래픽을 만들어 렌더링하는 프레임워크. 컴포넌트와 애니메이션을 그대로 써서 데이터 기반 영상을 코드로 찍는다. ※ Remotion License: 개인·3인 이하 기업 상업 무료, 그 이상 유료.",
+      "tags": [
+        "React",
+        "동영상",
+        "모션 그래픽",
+        "TypeScript"
+      ],
+      "license": "Remotion License",
+      "licenseName": "Remotion License (Free License / Company License)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "code-yeongyu/oh-my-openagent",
+      "vendor": "code-yeongyu",
+      "category": "tool",
+      "summary": "프롬프트에 \"mass ulw\" 같은 키워드 하나를 넣어 그래프 엔지니어링 작업을 맡기는 코딩 에이전트 도구. 여러 에이전트와 모델을 엮어 복잡한 작업을 나눠 돌린다. ※ Sustainable Use License: 내부 업무·비상업만 허용.",
+      "tags": [
+        "AI 에이전트",
+        "코딩 에이전트",
+        "멀티 에이전트",
+        "TypeScript"
+      ],
+      "license": "Sustainable Use License 1.0",
+      "licenseName": "Sustainable Use License 1.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "vendor": "David Haz",
+      "category": "frontend",
+      "summary": "React·Next.js용 애니메이션 인터랙티브 컴포넌트를 모은 라이브러리. 복사해 바로 쓰는 컴포넌트와 배경·텍스처·사운드 도구를 제공한다. ※ MIT + Commons Clause 1.0: 상업 앱 사용은 가능, 컴포넌트 자체 판매·재배포 금지.",
+      "tags": [
+        "React",
+        "UI 컴포넌트",
+        "애니메이션",
+        "JavaScript"
+      ],
+      "license": "MIT + Commons Clause 1.0",
+      "licenseName": "MIT + Commons Clause License Condition v1.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mksglu/context-mode",
+      "vendor": "Mert Koseoglu",
+      "category": "tool",
+      "summary": "코딩 에이전트의 컨텍스트 창을 아끼려고 도구 출력을 밖에서 샌드박스·SQLite FTS5로 검색하는 로컬 플러그인. 여러 에이전트를 지원하고 텔레메트리가 없다. ※ Elastic License 2.0: 호스팅 서비스 제공·라이선스 우회 금지.",
+      "tags": [
+        "AI 에이전트",
+        "컨텍스트",
+        "SQLite",
+        "플러그인"
+      ],
+      "license": "Elastic License 2.0",
+      "licenseName": "Elastic License 2.0 (ELv2)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "hypit-ai/hypit",
+      "vendor": "Hypit.AI",
+      "category": "ai",
+      "summary": "바이럴 영상 하나를 샷·대사·B-roll까지 나눠 AI 에이전트가 변형 영상을 대량으로 만드는 워크플로 도구. 얼굴·문구·장면을 바꿔 여러 버전을 찍어 낸다. ※ 수정 Apache-2.0: 자사 내부 사용만 무료, 재판매·멀티테넌트 제한.",
+      "tags": [
+        "AI 영상",
+        "영상 편집",
+        "에이전트",
+        "TypeScript"
+      ],
+      "license": "Modified Apache-2.0 (Hypit)",
+      "licenseName": "Modified Apache License 2.0 (Hypit)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "vendor": "Lemomo (LemoLab)",
+      "category": "tool",
+      "summary": "코드로 영상을 만드는 Claude Code용 영상 스타일 프롬프트와 데모 필름 99종을 모은 툴박스. 스타일마다 프롬프트와 예시 영상을 함께 준다. ※ 혼합 라이선스: 코드 MIT, 문서·프롬프트 CC-BY-NC 4.0, 이미지 CC-BY 4.0.",
+      "tags": [
+        "Claude Code",
+        "영상 제작",
+        "프롬프트",
+        "스타일"
+      ],
+      "license": "Mixed License (MIT + CC-BY-NC 4.0 + CC-BY 4.0)",
+      "licenseName": "Mixed License: MIT (코드) + CC-BY-NC 4.0 (문서·프롬프트) + CC-BY 4.0 (이미지)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "microsoft/OmniParser",
+      "vendor": "Microsoft",
+      "category": "ai",
+      "summary": "화면 캡처를 읽어 GUI 요소와 위치를 찾아 주는 비전 기반 화면 파싱 도구. 아이콘·텍스트를 인식해 GUI 에이전트가 버튼을 누를 좌표를 잡는다. ※ CC-BY-4.0: 출처 표시 시 상업 사용 가능.",
+      "tags": [
+        "GUI 에이전트",
+        "컴퓨터 비전",
+        "화면 인식",
+        "Jupyter Notebook"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "fortra/impacket",
+      "vendor": "Fortra",
+      "category": "tool",
+      "summary": "SMB·Kerberos·LDAP 등 네트워크 프로토콜을 다루는 파이썬 클래스 모음. 취약점 검증과 모의침투에서 인증·패킷을 다루는 도구로 쓴다. ※ 수정 Apache 1.1: 상업 사용 가능, 재배포 시 고지·이름 사용 제한.",
+      "tags": [
+        "Python",
+        "보안",
+        "네트워크",
+        "모의침투"
+      ],
+      "license": "Modified Apache-1.1 (Impacket)",
+      "licenseName": "Modified Apache License 1.1 (Impacket)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "NVIDIA/cosmos",
+      "vendor": "엔비디아",
+      "category": "ai",
+      "summary": "로봇·자율주행·스마트 인프라용 물리 AI를 만들 때 쓰는 월드 모델·데이터셋·도구 플랫폼. NVIDIA Cosmos 모델과 학습·추론 도구를 함께 준다. ※ OpenMDW-1.1: 상업 사용 가능, 재배포 시 라이선스·고지 유지.",
+      "tags": [
+        "월드 모델",
+        "로보틱스",
+        "물리 AI",
+        "Python"
+      ],
+      "license": "OpenMDW-1.1",
+      "licenseName": "OpenMDW License Agreement 1.1",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "facebookresearch/sam3",
+      "vendor": "메타",
+      "category": "ai",
+      "summary": "Meta의 Segment Anything Model 3(SAM 3) 추론·파인튜닝 코드와 예제 노트북. 텍스트·이미지 프롬프트로 영상 속 객체를 분할하는 데 쓴다. ※ SAM License: 상업 사용 가능, 군사·제재 대상 사용 금지·동일 조건 재배포.",
+      "tags": [
+        "이미지 분할",
+        "컴퓨터 비전",
+        "파인튜닝",
+        "Python"
+      ],
+      "license": "SAM License",
+      "licenseName": "SAM License (Meta)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mjmirza/app-store-compliance",
+      "vendor": "mjmirza",
+      "category": "tool",
+      "summary": "앱스토어·구글플레이 심사 거절 사례 128가지와 제출 전 점검 규칙을 모은 플레이북. 프라이버시 매니페스트·데이터 안전성 신고와 다가오는 규정 일정까지 확인한다. ※ OpenRoots Agent License 2.3: 연매출 $20M 이하·개인 무료.",
+      "tags": [
+        "앱스토어",
+        "구글플레이",
+        "컴플라이언스",
+        "AI 에이전트"
+      ],
+      "license": "OpenRoots Agent License 2.3",
+      "licenseName": "OpenRoots Agent License 2.3 (SPDX: LicenseRef-OpenRoots-ORA-2.3)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "facebookresearch/dinov3",
+      "vendor": "메타",
+      "category": "ai",
+      "summary": "Meta의 자가지도 비전 모델 DINOv3의 PyTorch 참조 구현과 사전학습 모델. 이미지 특징 추출과 세그멘테이션·검출 등 후속 작업에 쓴다. ※ DINOv3 License: 상업 사용 가능, 군사·제재 대상 사용 금지·동일 조건 재배포.",
+      "tags": [
+        "컴퓨터 비전",
+        "이미지 특징",
+        "자가지도 학습",
+        "PyTorch"
+      ],
+      "license": "DINOv3 License",
+      "licenseName": "DINOv3 License (Meta)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "MoonshotAI/Kimi-K2",
+      "vendor": "Moonshot AI",
+      "category": "ai",
+      "summary": "Moonshot AI의 대형 언어모델 Kimi K2 공개 저장소. 모델 카드와 사용 문서를 제공하고 상용 제품에도 조건부로 쓸 수 있다. ※ Modified MIT: MAU 1억/월매출 $20M 초과 상업 서비스에 \"Kimi K2\" 표시.",
+      "tags": [
+        "LLM",
+        "Kimi",
+        "언어모델",
+        "Moonshot AI"
+      ],
+      "license": "Modified MIT License (Kimi K2)",
+      "licenseName": "Modified MIT License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "MoonshotAI/Kimi-K3",
+      "vendor": "Moonshot AI",
+      "category": "ai",
+      "summary": "Moonshot AI가 공개한 차세대 대형 언어모델 Kimi K3 저장소. 모델 가중치와 추론·학습 코드를 조건부 허용 라이선스로 배포한다. ※ Kimi K3 License: MAU 1억/월매출 $20M 초과 서비스에 \"Kimi K3\" 표시, 연매출 $20M 초과 모델 서비스 사업자는 별도 계약.",
+      "tags": [
+        "LLM",
+        "Kimi",
+        "언어모델",
+        "Moonshot AI"
+      ],
+      "license": "Kimi K3 License",
+      "licenseName": "Kimi K3 License (Modified MIT 기반)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "lorien/awesome-web-scraping",
+      "vendor": "lorien",
+      "category": "learn",
+      "summary": "웹 스크래핑과 데이터 처리를 위한 라이브러리·도구·API를 분야별로 모은 어썸 리스트. 크롤링·파싱·브라우저 자동화 도구를 비교해 고른다. ※ CC-BY-4.0: 출처 표시 시 상업 사용 가능.",
+      "tags": [
+        "웹 스크래핑",
+        "크롤링",
+        "awesome list",
+        "데이터"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseName": "Creative Commons Attribution 4.0 International",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Jakubantalik/transitions.dev",
+      "vendor": "Jakub Antalik",
+      "category": "frontend",
+      "summary": "웹 UI에 쓸 수 있는 전환(motion) 66종과 코딩 에이전트용 스킬을 모은 라이브러리. 복사해 바로 쓰거나 에이전트에게 적용을 맡긴다. ※ Transitions.dev License: 개인·상업 무제한, 전환 라이브러리 경쟁 재배포만 금지.",
+      "tags": [
+        "UI 애니메이션",
+        "전환",
+        "React",
+        "에이전트 스킬"
+      ],
+      "license": "Transitions.dev License",
+      "licenseName": "Transitions.dev License (도구 부분 MIT)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "meta-llama/llama-models",
+      "vendor": "메타",
+      "category": "ai",
+      "summary": "Llama 2·3·4 모델군의 사용 문서와 학습·평가 유틸리티를 모은 공식 저장소. 모델별 라이선스와 사용 정책을 확인하고 모델을 내려받는다. ※ Llama Community License: 상업 사용 가능, 월 MAU 7억 초과 시 별도 허가·\"Built with Llama\" 표시.",
+      "tags": [
+        "LLM",
+        "Llama",
+        "언어모델",
+        "PyTorch"
+      ],
+      "license": "Llama Community License",
+      "licenseName": "Llama Community License (Llama 2·3·4 모델별)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "EdOverflow/can-i-take-over-xyz",
+      "vendor": "EdOverflow",
+      "category": "learn",
+      "summary": "댕글링 DNS 레코드로 서브도메인을 가로챌 수 있는지 서비스별로 정리한 보안 참고 목록. 점검 대상 도메인의 취약 여부를 확인하는 데 쓴다. ※ CC-BY-4.0: 출처 표시 시 상업 사용 가능.",
+      "tags": [
+        "보안",
+        "서브도메인",
+        "DNS",
+        "참고 자료"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ThoughtfulDev/EagleEye",
+      "vendor": "ThoughtfulDev",
+      "category": "tool",
+      "summary": "이미지 인식과 역이미지 검색으로 SNS 프로필을 찾아 주는 얼굴 검색 도구. 사진 한 장으로 인스타그램·페이스북·트위터 계정 후보를 추적한다. ※ WTFPL: 사실상 제한 없는 퍼미시브 라이선스.",
+      "tags": [
+        "얼굴 인식",
+        "역이미지 검색",
+        "OSINT",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "timofurrer/awesome-asyncio",
+      "vendor": "Tim Furrer",
+      "category": "learn",
+      "summary": "파이썬 asyncio 프레임워크·라이브러리·자료를 모은 어썸 리스트. 비동기 웹 서버·큐·네트워킹 도구를 찾을 때 참고한다. ※ CC-BY-4.0: 출처 표시 시 상업 사용 가능.",
+      "tags": [
+        "Python",
+        "asyncio",
+        "awesome list",
+        "비동기"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseName": "Creative Commons Attribution 4.0 International",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "bugcrowd/bugcrowd_university",
+      "vendor": "Bugcrowd",
+      "category": "learn",
+      "summary": "보안 연구자를 위해 Bugcrowd가 공개한 교육 콘텐츠 모음. 취약점 조사와 버그 바운티 참여에 필요한 기초 자료를 제공한다. ※ CC-BY-4.0: 출처 표시 시 상업 사용 가능.",
+      "tags": [
+        "보안 교육",
+        "버그 바운티",
+        "학습 자료",
+        "취약점"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "MoonshotAI/Kimi-K2.5",
+      "vendor": "Moonshot AI",
+      "category": "ai",
+      "summary": "Moonshot AI의 비주얼 에이전트 지향 대형 언어모델 Kimi K2.5 공개 저장소. 모델 사용 문서와 코드를 제공하고 조건부 상업 사용이 허용된다. ※ Modified MIT: MAU 1억/월매출 $20M 초과 상업 서비스에 \"Kimi K2.5\" 표시.",
+      "tags": [
+        "LLM",
+        "Kimi",
+        "언어모델",
+        "Moonshot AI"
+      ],
+      "license": "Modified MIT License (Kimi K2.5)",
+      "licenseName": "Modified MIT License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Stability-AI/stable-fast-3d",
+      "vendor": "Stability AI",
+      "category": "ai",
+      "summary": "단일 이미지에서 UV 언랩과 조명 분리를 갖춘 3D 메시를 빠르게 만드는 모델 SF3D. 텍스처와 조명을 분리해 3D 에셋 제작에 쓴다. ※ Stability AI Community License: 연매출 $1M 미만 상업 무료, 초과 시 별도 계약·\"Powered by Stability AI\" 표시.",
+      "tags": [
+        "3D",
+        "이미지에서 3D",
+        "메시 생성",
+        "Python"
+      ],
+      "license": "Stability AI Community License",
+      "licenseName": "Stability AI Community License Agreement",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "realZachi/pg-jev",
+      "vendor": "realZachi",
+      "category": "backend",
+      "summary": "PostgreSQL 테이블에 자연어로 질문하면 SQL을 만들어 답하는 확장. TypeSafe의 Jev를 이용해 데이터베이스 안에서 바로 질의한다. ※ PostgreSQL License: 상업 사용 무료, 저작권 고지 유지.",
+      "tags": [
+        "PostgreSQL",
+        "SQL",
+        "자연어 질의",
+        "Shell"
+      ],
+      "license": "PostgreSQL License",
+      "licenseName": "PostgreSQL License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "51x/WHP",
+      "vendor": "51x",
+      "category": "tool",
+      "summary": "마이크로소프트 윈도우 해킹·점검 도구를 모은 모음집. 공개된 유틸리티와 스크립트를 한데 담아 두었다. ※ WTFPL: 사실상 제한 없는 퍼미시브 라이선스.",
+      "tags": [
+        "Windows",
+        "보안",
+        "해킹",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "TheBushidoCollective/han",
+      "vendor": "The Bushido Collective",
+      "category": "tool",
+      "summary": "윤리적·전문적 소프트웨어 개발 원칙을 담은 Claude Code 플러그인 마켓플레이스. 플러그인을 골라 코딩 에이전트의 작업 규칙을 정한다. ※ FSL-1.1-ALv2: 경쟁 제품 금지, 2년 뒤 Apache-2.0 전환.",
+      "tags": [
+        "Claude Code",
+        "플러그인",
+        "AI 에이전트",
+        "TypeScript"
+      ],
+      "license": "FSL-1.1-ALv2",
+      "licenseName": "Functional Source License 1.1, ALv2 Future License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
     }
   ]
 }
