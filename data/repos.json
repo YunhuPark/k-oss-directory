@@ -18048,6 +18048,151 @@
       "koreanDocs": true,
       "addedAt": "2026-12-25",
       "addedVia": "issue"
+    },
+    {
+      "repo": "bilalgursen/liquid-glass",
+      "vendor": "Bilal Abdullah Gürşen",
+      "category": "frontend",
+      "summary": "React용 유리(글래스) UI 컴포넌트 모음. 버튼·스위치·슬라이더마다 WebGL2 굴절 렌즈와 스프링 물리를 얹었고, MIT라 상업 서비스에 그대로 쓴다.",
+      "tags": [
+        "React",
+        "WebGL",
+        "UI 컴포넌트"
+      ],
+      "mcpSkill": true,
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "kevintngo/looseleaf",
+      "vendor": "Kevin Ngo",
+      "category": "frontend",
+      "summary": "손으로 그린 공책 느낌의 shadcn/ui 컴포넌트 123종. 부품·props·data-slot 이름을 그대로 유지해 기존 shadcn 코드를 안 바꾸고 갈아 끼운다.",
+      "tags": [
+        "React",
+        "shadcn",
+        "UI 컴포넌트"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "gkurt/tegaki",
+      "vendor": "Gokhan Kurt",
+      "category": "frontend",
+      "summary": "어떤 글꼴의 글자든 손으로 쓰듯 한 획씩 그려 주는 필기 애니메이션. 경로 작업 없이 React·CLI에서 바로 쓴다.",
+      "tags": [
+        "TypeScript",
+        "애니메이션",
+        "필기"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "lucasmarkes/hairline",
+      "vendor": "lucasmarkes",
+      "category": "frontend",
+      "summary": "포인터에 반응하는 등각 선 그림 33종. React와 일반 DOM 어디서나 쓰고, 새 그림을 그려 주는 에이전트 스킬(hairline-create)을 함께 제공한다.",
+      "tags": [
+        "React",
+        "SVG",
+        "아이소메트릭"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "bas3line/ascii",
+      "vendor": "bas3line",
+      "category": "frontend",
+      "summary": "웹페이지·README·터미널에 넣는 애니메이션 ASCII 아트 240여 종. TypeScript라 React·Next.js·Astro에서 한 태그로 붙이고 MIT로 무료다.",
+      "tags": [
+        "TypeScript",
+        "ASCII",
+        "애니메이션"
+      ],
+      "mcpSkill": true,
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "css-doodle/css-doodle",
+      "vendor": "css-doodle",
+      "category": "frontend",
+      "summary": "CSS 규칙만으로 격자무늬·생성 패턴·아이콘을 그리는 웹 컴포넌트. 난수와 수학을 섞어 창의 코딩·장식용 그래픽을 만들고 MPL-2.0이다.",
+      "tags": [
+        "CSS",
+        "제너레이티브",
+        "웹 컴포넌트"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "rvanwijnen/spectral.js",
+      "vendor": "Ronald van Wijnen",
+      "category": "frontend",
+      "summary": "물감 섞임을 실제처럼 계산하는 JavaScript 색 혼합 라이브러리. Kubelka-Munk 이론으로 빨강과 파랑이 회색이 아닌 보라가 되게 섞는다.",
+      "tags": [
+        "JavaScript",
+        "색상",
+        "Kubelka-Munk"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "gokayfem/glsl-studies",
+      "vendor": "Gökay Aydoğan",
+      "category": "frontend",
+      "summary": "GLSL ES 3.00·WebGL2로 만든 절차적 그래픽 스터디 1,000개 모음. 천·모피·지형·대기 등 재질별 셰이더를 44개 컬렉션으로 묶었다.",
+      "tags": [
+        "GLSL",
+        "WebGL",
+        "셰이더"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "originalankur/maptoposter",
+      "vendor": "Ankur Gupta",
+      "category": "tool",
+      "summary": "도시 이름을 넣으면 미니멀 지도 포스터를 만들어 주는 Python 도구. 테마·반경·언어 글꼴을 고르고 A4·4K 해상도로 내보낸다.",
+      "tags": [
+        "Python",
+        "지도",
+        "포스터"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "xikhar/pixelcore",
+      "vendor": "xikhar",
+      "category": "tool",
+      "summary": "빛과 층을 갖춘 픽셀 아트를 만들어 주는 에이전트 스킬. WebGL2 엔진을 함께 넣어 게임·루프·캐릭터·포스터를 정해진 팔레트로 렌더링한다.",
+      "tags": [
+        "agent-skills",
+        "Claude Code",
+        "픽셀 아트"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "lovisdotio/cloud-lab",
+      "vendor": "lovisdotio",
+      "category": "frontend",
+      "summary": "WebGL2로 구름을 실시간 3D로 그려 주는 렌더러. 8가지 구름 형태와 7가지 조명, 바람·시간 흐름을 씨앗값으로 재현하고 의존성 없이 붙인다.",
+      "tags": [
+        "WebGL",
+        "3D",
+        "구름"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
     }
   ]
 }
