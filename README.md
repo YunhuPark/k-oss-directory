@@ -32,18 +32,18 @@ https://github.com/user-attachments/assets/16a8df87-aa09-4ad4-adfe-f3b13acfa962
 
 ## 수록 현황
 
-**1,408개 저장소** — 상업 무료 1,405개 · 소스 공개 조건(AGPL·GPL) 3개입니다. 한국어 문서 100 · Docker 227 · 최근 3개월 푸시 980 · MCP·스킬 235 · 보관됨 7 (2026-12-25 인스타 릴스 추천 14개 추가, 메타데이터는 2026-12-25 동기화 기준).
+**1,462개 저장소** — 상업 무료 1,459개 · 소스 공개 조건(AGPL·GPL) 3개입니다. 한국어 문서 101 · Docker 235 · 최근 3개월 푸시 1,020 · MCP·스킬 241 · 보관됨 7 (2026-12-25 별표 누락 감사 C1 54개 추가, 메타데이터는 2026-12-25 동기화 기준).
 
 | 분류 | 프론트엔드 | AI·데이터 | 백엔드·인프라 | 개발 도구 | 학습·자료 | 합계 |
 |---|---|---|---|---|---|---|
-| 저장소 | 138 | 300 | 138 | 743 | 89 | 1,408 |
+| 저장소 | 141 | 312 | 145 | 773 | 91 | 1,462 |
 
 ### 어디서 모았나
 
 | 출처 | 후보 | 검증 통과 | 실제 수록 | 기준 |
 |---|---|---|---|---|
 | 기존 큐레이션(한국 팀·글로벌 인디) | — | — | 521 | 사람이 직접 검수 |
-| GitHub 별표 `YunhuPark` | 1,256 | 764 | 764 | 보관 아님 + 상업 무료 라이선스 (2026-12-18 전수 재대조로 신규 6개 추가, 이름이 바뀐 `hindsightai/hindsight`·`jackwener/twitter-cli` 반영. 기준을 통과하고도 안 실린 별표는 0개) |
+| GitHub 별표 `YunhuPark` | 1,255 | 853 | 853 | 보관 아님 + 상업 무료 라이선스 (2026-12-25 전수 감사에서 NOASSERTION 원문을 다시 읽어 표준 허용 라이선스인데 빠져 있던 54개 수록. 기준을 통과하고도 안 실린 별표는 0개) |
 | Hacker News Show HN | Algolia API 글 3,500여 건에서 GitHub URL 1,023개 | 578 | 336 | `gh api repos/{owner}/{repo}`로 존재·비보관·상업 무료 확인 후, **스타 100+ & 최근 3년 푸시**인 인디·메이커 프로젝트 |
 | Lobsters (show/hottest) | 50 | 9 | 6 | 위와 같은 기준 |
 | GitHub Trending (daily·weekly·한국어) | 32 | 18 | 18 | 이미 수록 7개·제외 7개를 뺀 추천 18개를 `gh api`로 라이선스·비보관·최근 푸시 재확인 후 수록 (2026-12-23) |
@@ -51,7 +51,8 @@ https://github.com/user-attachments/assets/16a8df87-aa09-4ad4-adfe-f3b13acfa962
 | GeekNews RSS | 최근 20건 | 0 | 0 | 이미 수록·검증된 저장소뿐이라 추가 없음 |
 | Reddit (`r/opensource` 등) | — | — | 0 | 네트워크에서 403(You've been blocked by network security)으로 접근 불가 — 다음에 다시 시도 |
 
-별표에서 뺀 것(2026-12-18 기준): 별표 1,256개 중 사이트에 실린 것은 798개(별표 경로 764개 + 다른 경로로 먼저 실린 34개)이고, 안 실린 458개는 보관 51개와 AGPL·GPL·NOASSERTION 등 조건부/불명 라이선스입니다. 상업 무료·비보관인데 안 실린 별표는 없습니다.
+별표에서 뺀 것(2026-12-25 전수 감사 기준): 별표 1,255개 중 사이트에 실린 것은 853개(별표 경로 818개 + 다른 경로로 먼저 실린 35개)이고, 안 실린 402개는 GPL·AGPL·LGPL·CC-BY-SA 165개, 비표준·사용 제한 라이선스 31개, 라이선스 없음 140개, 보관됨 51개, 비영리·지역 제한·전용 등 15개입니다. 상업 무료·비보관인데 안 실린 별표는 없습니다.
+2026-12-25 별표 누락 감사에서 GitHub API가 `NOASSERTION`으로 읽은 LICENSE 원문을 다시 읽어 표준 허용 라이선스로 확인된 54개를 수록했습니다(모두 `licenseSource: curated`). 이 중 일부 폴더에 별도 라이선스가 있는 7개(`Stirling-Tools/Stirling-PDF`·`chatwoot/chatwoot`·`langfuse/langfuse`·`mastra-ai/mastra`·`sinaptik-ai/pandas-ai`·`termux/termux-packages`·`NVIDIA/TensorRT-LLM`)는 기존 `fastrepl/anarlog`처럼 요약 끝에 `※` 주의 문구를 붙였습니다. `meta/muse-gadget-sdk`는 GitHub API가 읽은 `Apache-2.0`을 그대로 썼고, `modelcontextprotocol/servers`·`f/prompts.chat`·`python-trio/trio`·`kando-menu/kando`처럼 코드·데이터에 다른 라이선스가 섞인 항목은 요약에 그 사실을 적었습니다.
 2026-12-23 GitHub Trending 추가분 중 `fastrepl/anarlog`은 저장소 루트가 MIT이지만 `enterprise/` 폴더는 별도 상용 라이선스(오픈소스 아님)라 요약에 주의를 표기했습니다.
 2026-12-25 인스타 릴스 'GitHub 19' 19개를 모두 수록했습니다. 처음 허용 목록 밖이라 제외했던 `heydamir/unslop`(CC-BY-4.0, 출처 표시 시 상업 사용 가능)은 허용 목록에 추가했고, `DavidHDev/canvas-ui`(MIT + Commons Clause 1.0, 상업 앱 사용 가능·부품 자체 판매·재배포 금지)와 `greensock/GSAP`(GreenSock Standard "No Charge" License, 상업 사용 무료·경쟁 빌더 사용 제한)는 라이선스 원문을 확인한 `curated` 값으로 정확한 이름과 주의 문구를 달아 수록했습니다.
 2026-11-30에 인스타 트렌딩·클로드 스킬 게시물에서 확인한 13개 중 `multica-ai/andrej-karpathy-skills`·`anthropics/skills`는 LICENSE 파일이 없어 제외했습니다(별표는 유지). `Tencent/LoopForge`는 GitHub가 NOASSERTION으로 읽지만 LICENSE 원문이 MIT라 큐레이션 값으로 넣었습니다.
@@ -190,12 +191,12 @@ node scripts/seed_from_gh.mjs
 ## 카드 아바타
 
 - 카드마다 만든 곳의 GitHub 프로필 그림(`https://github.com/{owner}.png?size=64`)을 32px 타일에 얹고, 그림이 오기 전·실패 시에는 이니셜(S·M·O)을 보여 줍니다.
-- 그림은 화면 근처(±400px)에 온 타일만 받고, 한 번 받은 뒤에는 그대로 둡니다. 요청은 한 번에 6장까지만 보냅니다 — 1,408개 카드가 한꺼번에 요청해 브라우저가 자원 고갈(`ERR_INSUFFICIENT_RESOURCES`)로 터지는 것을 막습니다.
+- 그림은 화면 근처(±400px)에 온 타일만 받고, 한 번 받은 뒤에는 그대로 둡니다. 요청은 한 번에 6장까지만 보냅니다 — 1,462개 카드가 한꺼번에 요청해 브라우저가 자원 고갈(`ERR_INSUFFICIENT_RESOURCES`)로 터지는 것을 막습니다.
 
 ## 검증
 
-- **단위 테스트 71개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·CC-BY-4.0·원문 확인 비표준 라이선스 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 764개 포함)**
-- **헤드리스 브라우저 180개 항목** — 360px·1280px, 라이트·다크에서 첫 화면 구성(제목 → 검색 → 정렬·필터 → 카테고리 → 카드), **첫 화면 24개 렌더 · `더 보기` 1회 48개 · 끝까지 눌러 전체 1,408개 · 버튼 숨김**, **첫 화면·스크롤한 카드의 GitHub 아바타 실제 로드(`img.complete && naturalWidth > 0`)**, **1,405개를 펼쳐도 이미지 요청 실패 0**, **`화면` 검색이 UI·프론트엔드 항목을 관련도 순으로 표시**, **`k-ui-ux` 검색이 `k-style-ui-ux`를 표시**, **`MCP · 스킬` 칩(235개 중 24개·카드 배지·`#f=mcp` 해시 복원·`한국어 문서`와 AND)**, **정렬 커스텀 드롭다운(열기·선택·화살표/Escape/바깥 클릭·해시 복원)**, **글자에 맞춘 칩 폭과 카드 높이 균일**, **상세 모달(README 한 줄·OPEN ISSUES 천 단위 쉼표·`MCP · 스킬` 배지·공식 사이트/README 버튼·모바일에서 `GitHub 열기` 고정)**, 푸터 수록 현황 한 줄, 세부 필터 접힘/펼침, 카테고리 필 칩, 가로 넘침 0, 검색·필터 AND·정렬, 테마 토글·저장, 대비 4.5:1, 해시 복원, 키보드 조작, 콘솔 오류 0, 접근성 이름·터치 타깃
+- **단위 테스트 71개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·CC-BY-4.0·원문 확인 비표준 라이선스 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 818개 포함)**
+- **헤드리스 브라우저 180개 항목** — 360px·1280px, 라이트·다크에서 첫 화면 구성(제목 → 검색 → 정렬·필터 → 카테고리 → 카드), **첫 화면 24개 렌더 · `더 보기` 1회 48개 · 끝까지 눌러 전체 1,462개 · 버튼 숨김**, **첫 화면·스크롤한 카드의 GitHub 아바타 실제 로드(`img.complete && naturalWidth > 0`)**, **1,459개를 펼쳐도 이미지 요청 실패 0**, **`화면` 검색이 UI·프론트엔드 항목을 관련도 순으로 표시**, **`k-ui-ux` 검색이 `k-style-ui-ux`를 표시**, **`MCP · 스킬` 칩(241개 중 24개·카드 배지·`#f=mcp` 해시 복원·`한국어 문서`와 AND)**, **정렬 커스텀 드롭다운(열기·선택·화살표/Escape/바깥 클릭·해시 복원)**, **글자에 맞춘 칩 폭과 카드 높이 균일**, **상세 모달(README 한 줄·OPEN ISSUES 천 단위 쉼표·`MCP · 스킬` 배지·공식 사이트/README 버튼·모바일에서 `GitHub 열기` 고정)**, 푸터 수록 현황 한 줄, 세부 필터 접힘/펼침, 카테고리 필 칩, 가로 넘침 0, 검색·필터 AND·정렬, 테마 토글·저장, 대비 4.5:1, 해시 복원, 키보드 조작, 콘솔 오류 0, 접근성 이름·터치 타깃
 
 ```bash
 node --test scripts/tests/*.test.mjs
@@ -235,6 +236,7 @@ Pages 프로젝트 `k-oss-directory`는 Git 연결이 아닌 **직접 업로드*
 - [x] GitHub Trending(daily·weekly·한국어) 추천 18개 검증 후 수록 → 1,392개, `fastrepl/anarlog`은 `enterprise/` 별도 상용 라이선스 주의 표기 (2026-12-23)
 - [x] 이슈 #13으로 제보받은 `lsszz2100/skilltrigger`(MIT·Agent Skill 트리거율 평가 CLI, docs/README.ko.md) 검증 후 수록 → 1,394개 (2026-12-25)
 - [x] 인스타 릴스 'GitHub 19' 19개 모두 수록(기존 5개 + 신규 14개: CC-BY-4.0 허용 후 `heydamir/unslop`, `DavidHDev/canvas-ui`(MIT + Commons Clause 1.0), `greensock/GSAP`(GreenSock Standard License)까지) → 1,408개, `MCP · 스킬` 235개 (2026-12-25)
+- [x] 별표 누락 전수 감사 C1(표준 라이선스 누락 54개: `f/prompts.chat`·`Stirling-Tools/Stirling-PDF`·`modelcontextprotocol/servers`·`langfuse/langfuse`·`mastra-ai/mastra`·`rapid7/metasploit-framework`·`lucide-icons/lucide`·`NVIDIA/TensorRT-LLM` 등) 수록 → 1,462개, `MCP · 스킬` 241개, `※` 주의 문구 7개 (2026-12-25)
 - [ ] 태그 클릭 탐색, 상세 정적 페이지(`/r/{owner}/{repo}`), OG 이미지
 - [ ] 주간 인기순 (스타 증가량 스냅샷)
 
