@@ -71,11 +71,47 @@ test('isConditionalLicense: AGPL·GPL은 상업 무료가 아니라 소스 공�
   assert.equal(entry.conditionalLicense, true);
 });
 
-test('isCommercialLicense: OFL-1.1 폰트 라이선스는 상업 무료', () => {
+test('isCommercialLicense: OFL-1.1 폰트 라이선스와 CC-BY-4.0(출처 표시 시)은 상업 무료', () => {
   // Pretendard·D2 Coding처럼 앱·웹에 임베드해 배포해도 되는 글꼴 라이선스
   assert.equal(isCommercialLicense('OFL-1.1'), true);
-  assert.equal(isCommercialLicense('CC-BY-4.0'), false);
+  // CC-BY-4.0은 저작자·출처 표시를 붙이면 상업 사용까지 허용한다(heydamir/unslop)
+  assert.equal(isCommercialLicense('CC-BY-4.0'), true);
+  // ShareAlike(동일 조건 재배포)가 붙은 CC는 허용 목록에 넣지 않는다
   assert.equal(isCommercialLicense('CC-BY-SA-4.0'), false);
+  // SPDX 표준은 아니지만 상업 사용이 무료인 원문 확인 라이선스(조건은 요약의 ※ 문구로 안내)
+  assert.equal(isCommercialLicense('MIT + Commons Clause 1.0'), true);
+  assert.equal(isCommercialLicense('GreenSock Standard "No Charge" License'), true);
+  assert.equal(isCommercialLicense('SSPL-1.0'), false);
+  const entry = buildEntry({
+    curated: { ...curated, repo: 'heydamir/unslop', category: 'tool' },
+    repo: {
+      ...repoJson,
+      name: 'unslop',
+      owner: { login: 'heydamir' },
+      license: { spdx_id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International' },
+    },
+    readmeText: 'English readme',
+    rootNames: ['LICENSE'],
+    now,
+  });
+  assert.equal(entry.license, 'CC-BY-4.0');
+  assert.equal(entry.commercialUse, true);
+  const curatedCanvas = buildEntry({
+    curated: {
+      ...curated,
+      repo: 'DavidHDev/canvas-ui',
+      category: 'frontend',
+      license: 'MIT + Commons Clause 1.0',
+      licenseName: 'MIT + Commons Clause License Condition v1.0',
+    },
+    repo: { ...repoJson, name: 'canvas-ui', license: { spdx_id: 'NOASSERTION', name: 'Other' } },
+    readmeText: null,
+    rootNames: ['LICENSE.md'],
+    now,
+  });
+  assert.equal(curatedCanvas.license, 'MIT + Commons Clause 1.0');
+  assert.equal(curatedCanvas.licenseSource, 'curated');
+  assert.equal(curatedCanvas.commercialUse, true);
 });
 
 test('buildEntry: GitHub이 라이선스를 못 읽으면 직접 확인한 OFL-1.1을 쓴다', () => {

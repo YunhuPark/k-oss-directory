@@ -18193,6 +18193,50 @@
       ],
       "addedAt": "2026-12-25",
       "addedVia": "instagram"
+    },
+    {
+      "repo": "heydamir/unslop",
+      "vendor": "Damir Sokolovsky",
+      "category": "tool",
+      "summary": "Claude Code·Codex·Antigravity에서 AI 티 나는 UI(보라 그라데이션·글로우·이모지 라벨)를 찾아 디자인 방향을 잡고 화면을 단계별로 다듬어 주는 디자인 스킬. ※ CC-BY-4.0(출처 표시 시 상업 사용 가능).",
+      "tags": [
+        "agent-skills",
+        "Claude Code",
+        "UI 디자인"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "DavidHDev/canvas-ui",
+      "vendor": "David Haz",
+      "category": "frontend",
+      "summary": "HTML 위에 WebGL·WebGPU 효과를 얹는 크리에이티브 캔버스 컴포넌트 38종. React·Vue·Svelte·Solid·Preact와 바닐라 JS를 지원하는 shadcn 방식 레지스트리다. ※ MIT + Commons Clause 1.0: 상업 앱 사용은 가능, 부품 자체 판매·재배포 금지.",
+      "tags": [
+        "TypeScript",
+        "WebGL",
+        "UI 컴포넌트"
+      ],
+      "license": "MIT + Commons Clause 1.0",
+      "licenseName": "MIT + Commons Clause License Condition v1.0",
+      "mcpSkill": true,
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
+    },
+    {
+      "repo": "greensock/GSAP",
+      "vendor": "GreenSock",
+      "category": "frontend",
+      "summary": "웹 애니메이션 라이브러리. CSS·SVG·캔버스·React 등 무엇이든 부드럽게 움직이고 ScrollTrigger·SplitText까지 모든 플러그인이 무료다. ※ GreenSock 자체 무료 라이선스(표준 SPDX 아님): 사용 전 약관(gsap.com/standard-license) 확인.",
+      "tags": [
+        "JavaScript",
+        "애니메이션",
+        "ScrollTrigger"
+      ],
+      "license": "GreenSock Standard \"No Charge\" License",
+      "licenseName": "Standard \"No Charge\" GSAP License",
+      "addedAt": "2026-12-25",
+      "addedVia": "instagram"
     }
   ]
 }

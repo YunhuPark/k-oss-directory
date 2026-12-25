@@ -19,9 +19,13 @@ const COMMERCIAL = new Set([
   'ISC',
   'MPL-2.0',
   'CC0-1.0',
+  'CC-BY-4.0', // 출처 표시 시 상업 사용 가능
   'Unlicense',
   '0BSD',
   'OFL-1.1',
+  // SPDX 표준은 아니지만 상업 사용이 무료인 원문 확인 라이선스(요약에 ※ 주의 문구)
+  'MIT + Commons Clause 1.0',
+  'GreenSock Standard "No Charge" License',
 ]);
 const CATEGORIES = new Set(['frontend', 'ai', 'backend', 'tool', 'learn']);
 

@@ -15,9 +15,16 @@ export const CATEGORIES = {
 };
 
 /**
- * 회사 서비스에 그대로 써도 된다고 판단하는 SPDX 라이선스.
+ * 회사 서비스에 그대로 써도 된다고 판단하는 상업 무료 라이선스(SPDX + 원문 확인 비표준 2종).
  * OFL-1.1은 글꼴을 앱·웹에 임베드해 배포해도 되는 라이선스라 폰트 저장소에 한해 허용한다
  * (OFL은 폰트 자체를 유료로 재판매하는 것만 막는다).
+ * CC-BY-4.0은 상업 사용까지 허용하지만 저작자·출처 표시(저작자 이름·라이선스 링크) 조건이
+ * 붙으므로, 이 라이선스를 쓰는 저장소는 요약에 출처 표시 조건을 적는다. 같은 CC라도
+ * ShareAlike(CC-BY-SA)처럼 이어 쓰는 작업물에 같은 조건을 요구하는 라이선스는 넣지 않는다.
+ * 아래 두 비표준 라이선스는 GitHub API가 라이선스를 읽지 못해(licenseSource: curated) 원문을
+ * 사람이 확인한 값이다. 상업 사용은 무료이지만 조건이 붙으므로 요약에 ※로 주의를 적는다.
+ * - 'MIT + Commons Clause 1.0': 상업 앱·웹사이트에 쓰는 건 무료, 부품 자체 판매·재배포만 금지.
+ * - 'GreenSock Standard "No Charge" License': 일반 상업 사용 무료, 경쟁 시각 빌더 제작 등 제한.
  */
 export const COMMERCIAL_LICENSES = new Set([
   'MIT',
@@ -27,9 +34,12 @@ export const COMMERCIAL_LICENSES = new Set([
   'ISC',
   'MPL-2.0',
   'CC0-1.0',
+  'CC-BY-4.0',
   'Unlicense',
   '0BSD',
   'OFL-1.1',
+  'MIT + Commons Clause 1.0',
+  'GreenSock Standard "No Charge" License',
 ]);
 
 /** "최근"의 기준: 3개월 */

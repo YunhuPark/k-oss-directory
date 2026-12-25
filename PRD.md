@@ -151,8 +151,10 @@ GitHub 저장소 검색은 **필터는 있지만 "회사에서 써도 되는가"
 
 ### 7.4 판정 규칙 (모두 스크립트가 계산, 결과를 데이터에 남긴다)
 
-- **상업 무료**: `MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, CC0-1.0, Unlicense, 0BSD, OFL-1.1` 중 하나면 `true`. 라이선스 없음은 `false`(표시: `라이선스 미지정`).
+- **상업 무료**: `MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, CC0-1.0, CC-BY-4.0, Unlicense, 0BSD, OFL-1.1, MIT + Commons Clause 1.0, GreenSock Standard "No Charge" License` 중 하나면 `true`. 라이선스 없음은 `false`(표시: `라이선스 미지정`).
   - OFL-1.1은 글꼴을 앱·웹에 임베드해 배포해도 되는 라이선스라 폰트 저장소에 한해 허용한다(폰트 자체의 유료 재판매만 금지).
+  - CC-BY-4.0은 저작자·출처 표시(저작자 이름·라이선스 링크)를 붙이면 상업 사용까지 허용한다. ShareAlike(CC-BY-SA)는 허용 목록에 넣지 않으며, CC-BY-4.0 저장소는 요약에 출처 표시 조건을 적는다.
+  - `MIT + Commons Clause 1.0`(상업 앱 사용 가능, 부품 자체 판매·재배포 금지)과 `GreenSock Standard "No Charge" License`(일반 상업 사용 무료, 경쟁 시각 빌더 제작 등 제한)는 SPDX 표준이 아니라 GitHub API가 읽지 못하므로 `license`에 사람이 확인한 값을 적고(`licenseSource: curated`) 요약의 `※` 문구에 제한을 적는다.
   - GitHub API가 `NOASSERTION`으로 읽는 저장소(Pretendard처럼 OFL 전문에 저작권 고지가 여러 개 붙은 경우)는 `data/repos.json`의 `license`에 LICENSE 원문을 확인한 값을 적고 `licenseSource: curated`로 남긴다. 화면에서는 `?` 표시로 API 실측(`✓`)과 구분한다.
 - **한국어 문서**: ① `data/repos.json`의 `koreanDocs`가 있으면 그 값(`source: curated`) ② 없으면 README 원문의 한글 글자 수 ≥ 100 또는 루트에 `README.ko.md`·`README-ko_kr.md`·`README.kr.md`가 있으면 `true`(`source: readme`).
 - **Docker**: `data/repos.json`의 `docker`가 `true`면 `true`(`source: curated`, 저장소 안 Dockerfile 경로를 사람이 확인) ② 아니면 루트 `Dockerfile` 존재 또는 topics에 `docker` 포함(`source: detected`).
