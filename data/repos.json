@@ -20087,6 +20087,2425 @@
       "licenseSource": "curated",
       "addedAt": "2026-12-25",
       "addedVia": "starred"
+    },
+    {
+      "repo": "6e726d/PyWiWi",
+      "vendor": "6e726d",
+      "category": "tool",
+      "summary": "윈도우 네이티브 Wi-Fi API를 파이썬에서 쓰는 바인딩. 주변 무선 네트워크 목록과 인터페이스 정보를 코드로 조회한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Windows",
+        "Wi-Fi",
+        "Python 바인딩",
+        "네트워크"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "abus-aikorea/voice-pro",
+      "vendor": "abus-aikorea",
+      "category": "ai",
+      "summary": "음성 인식·번역·다국어 더빙을 한 웹 앱에서 처리하는 AI 음성 도구. 유튜브 영상 가져오기부터 화자 분리·자막·목소리 복제 더빙까지 이어서 만든다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "음성 인식",
+        "번역",
+        "더빙",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "adityaarsharma/wordpress-malware-removal",
+      "vendor": "adityaarsharma",
+      "category": "tool",
+      "summary": "AI 에이전트(Claude·Cursor·Codex·MCP·SSH)와 함께 워드프레스 사이트를 점검·정리·경화하는 보안 도구. 숨은 악성코드를 찾아 제거하고 노출된 부분을 잠근다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "WordPress",
+        "악성코드 제거",
+        "보안",
+        "에이전트 스킬"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Aefyr/SAI",
+      "vendor": "Aefyr",
+      "category": "tool",
+      "summary": "안드로이드에서 분할 APK(App Bundle)를 설치해 주는 앱. 루팅 없이도 나눠진 APK 조각을 하나로 묶어 설치하며, 현재 개발은 사실상 멈춘 상태다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Android",
+        "APK 설치",
+        "분할 APK",
+        "Java"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "AFLplusplus/AFLplusplus",
+      "vendor": "AFL++",
+      "category": "tool",
+      "summary": "커버리지 기반 퍼저 AFL을 이어받은 AFL++ 퍼징 도구. QEMU·충돌 없는 커버리지·강화된 변이 전략을 갖춰 바이너리와 라이브러리의 취약점을 찾는다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "퍼징",
+        "보안 테스트",
+        "C",
+        "바이너리"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "AlDanial/cloc",
+      "vendor": "AlDanial",
+      "category": "tool",
+      "summary": "수많은 프로그래밍 언어의 공백·주석·코드 줄 수를 세어 주는 CLI. 디렉터리나 압축 파일을 받아 언어별 통계표로 내놓는다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "코드 줄 수",
+        "통계",
+        "CLI",
+        "Perl"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "AlessandroZ/BeRoot",
+      "vendor": "AlessandroZ",
+      "category": "tool",
+      "summary": "윈도우·리눅스·맥에서 권한 상승이 가능한지 점검하는 프로젝트. 흔한 설정 오류를 찾아 관리자 권한으로 올라가는 경로를 보여 준다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "권한 상승",
+        "Windows",
+        "Linux",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "AlessandroZ/LaZagne",
+      "vendor": "AlessandroZ",
+      "category": "tool",
+      "summary": "컴퓨터에 저장된 비밀번호를 되살려 주는 자격증명 복구 도구. 브라우저·메일·메신저 등 여러 앱이 디스크에 남긴 자격증명을 찾아낸다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "자격증명 복구",
+        "비밀번호",
+        "포렌식",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Alishahryar1/free-claude-code",
+      "vendor": "Alishahryar1",
+      "category": "tool",
+      "summary": "Claude Code·Codex·OpenCode 등 12개 코딩 에이전트 하네스를 여러 모델 제공자에 연결해 쓰는 오픈소스 라우터. 터미널·IDE·브라우저에서 돌린다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "Claude Code",
+        "AI 에이전트",
+        "LLM 라우터",
+        "Python"
+      ],
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0 only (LICENSE의 SPDX 표기)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Antonin-Deniau/cave_miner",
+      "vendor": "Antonin Deniau",
+      "category": "tool",
+      "summary": "바이너리 안에 쓸 수 있는 빈 공간(코드 케이브)을 찾아 주는 도구. 페이로드를 끼워 넣을 여유 공간을 PE·ELF 파일에서 검색한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "리버스 엔지니어링",
+        "바이너리",
+        "코드 케이브",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "AppFlowy-IO/AppFlowy",
+      "vendor": "AppFlowy",
+      "category": "tool",
+      "summary": "노션을 대체하는 오픈소스 AI 협업 워크스페이스. 문서·위키·프로젝트·칸반을 한곳에서 관리하고 데이터는 직접 통제한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "Notion 대체",
+        "협업 워크스페이스",
+        "프로젝트 관리",
+        "Dart"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ArmisSecurity/blueborne",
+      "vendor": "Armis",
+      "category": "tool",
+      "summary": "블루투스 취약점 BlueBorne을 재현하는 개념 증명 스크립트 모음. 취약한 기기에서 원격 코드 실행을 보여 주던 공개 PoC다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "블루투스",
+        "취약점",
+        "PoC",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Arvanaghi/CheckPlease",
+      "vendor": "Arvanaghi",
+      "category": "tool",
+      "summary": "샌드박스 탐지·회피 기법을 여러 언어로 구현한 모듈 모음. PowerShell·Python·Go·C#·Rust 등으로 악성코드가 분석 환경을 알아채는 방식을 보여 준다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "샌드박스 우회",
+        "악성코드 분석",
+        "보안",
+        "Go"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "barseghyanartur/tld",
+      "vendor": "Artur Barseghyan",
+      "category": "backend",
+      "summary": "주소에서 최상위 도메인(TLD)을 뽑아 주는 파이썬 라이브러리. 도메인 목록을 내장해 서브도메인·국가 코드를 정확히 분리한다. ※ GPL-2.0 / LGPL-2.1 / MPL-1.1: 셋 중 하나 선택, 수정·배포 시 선택한 라이선스의 소스 공개 의무.",
+      "tags": [
+        "도메인",
+        "URL 파싱",
+        "Python 라이브러리",
+        "최상위 도메인"
+      ],
+      "license": "GPL-2.0 / LGPL-2.1 / MPL-1.1",
+      "licenseName": "GPL-2.0 / LGPL-2.1 / MPL-1.1 중 선택",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "bartobri/no-more-secrets",
+      "vendor": "bartobri",
+      "category": "tool",
+      "summary": "영화 Sneakers의 데이터 해독 장면을 터미널에서 재현하는 장난감 CLI. 텍스트가 흩뿌려지다 맞춰지는 애니메이션을 파이프로 붙인다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "터미널",
+        "시각 효과",
+        "CLI",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "bee-san/RustScan",
+      "vendor": "bee-san",
+      "category": "tool",
+      "summary": "러스트로 만든 빠른 포트 스캐너. 대량 포트는 RustScan이 먼저 찾고 결과를 Nmap에 넘겨 상세 점검을 맡긴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "포트 스캔",
+        "Rust",
+        "네트워크",
+        "보안"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "bettercap/bettercap",
+      "vendor": "bettercap",
+      "category": "tool",
+      "summary": "802.11·BLE·HID·IPv4/IPv6 네트워크 정찰과 중간자 공격을 한 도구로 묶은 스위스 아미 나이프. 보안 점검용 모듈과 대화형 콘솔을 제공한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "네트워크",
+        "MITM",
+        "Wi-Fi",
+        "Go"
+      ],
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "blacklanternsecurity/bbot",
+      "vendor": "Black Lantern Security",
+      "category": "tool",
+      "summary": "모듈을 조합해 인터넷상의 공격 표면을 재귀적으로 훑는 OSINT 스캐너. 서브도메인·이메일·기술 스택을 모아 그래프로 보여 준다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "OSINT",
+        "정찰",
+        "스캐너",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "blechschmidt/massdns",
+      "vendor": "blechschmidt",
+      "category": "tool",
+      "summary": "대량 DNS 조회를 아주 빠르게 처리하는 리졸버. 서브도메인 열거와 응답 수집을 병렬로 돌려 공격 표면 정찰에 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "DNS",
+        "서브도메인",
+        "정찰",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "blender/blender",
+      "vendor": "Blender Foundation",
+      "category": "tool",
+      "summary": "블렌더 재단이 만드는 무료 오픈소스 3D 제작 스위트 공식 미러. 모델링·조각·애니메이션·렌더링·합성·비디오 편집을 한 프로그램에서 한다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "3D",
+        "CGI",
+        "모델링",
+        "C++"
+      ],
+      "license": "GPL-2.0",
+      "licenseName": "GNU General Public License v2.0 (Blender)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "CapSoftware/Cap",
+      "vendor": "Cap Software",
+      "category": "tool",
+      "summary": "Loom을 대신하는 오픈소스 화면 녹화 앱. 가볍고 공유하기 쉬운 화면 영상을 데스크톱과 웹에서 만든다. ※ AGPL-3.0 + MIT: 수정·네트워크 서비스 제공 시 소스 공개 의무(cap-camera*·scap-* crate는 MIT).",
+      "tags": [
+        "화면 녹화",
+        "스크린 레코더",
+        "Loom 대체",
+        "Rust"
+      ],
+      "license": "AGPL-3.0 + MIT",
+      "licenseName": "AGPL-3.0 (cap-camera*·scap-* crate는 MIT)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "cdpdriver/zendriver",
+      "vendor": "cdpdriver",
+      "category": "tool",
+      "summary": "nodriver에서 갈라진 비동기 파이썬 브라우저 자동화 라이브러리. WebDriver 없이 크롬 DevTools 프로토콜로 빠르게 동작하고 봇 탐지를 피한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "브라우저 자동화",
+        "스크래핑",
+        "Python",
+        "CDP"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "chaitin/SafeLine",
+      "vendor": "Chaitin",
+      "category": "backend",
+      "summary": "셀프호스팅 웹 방화벽이자 리버스 프록시. 웹 앱 앞에 세워 공격과 익스플로잇을 막고 관리 화면에서 규칙을 관리한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "WAF",
+        "방화벽",
+        "리버스 프록시",
+        "Go"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ChrisTruncer/PenTestScripts",
+      "vendor": "Chris Truncer",
+      "category": "tool",
+      "summary": "모의 침투의 여러 단계에서 쓰는 스크립트 모음. 자산 수집·권한 상승·후속 작업에 쓸 수 있게 만든 작은 도구들을 한 저장소에 모았다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "펜테스트",
+        "스크립트",
+        "PowerShell",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "citronneur/rdpy",
+      "vendor": "citronneur",
+      "category": "backend",
+      "summary": "Twisted로 구현한 파이썬 RDP(원격 데스크톱 프로토콜) 스택. 원격 화면을 다루거나 RDP 트래픽을 분석하는 데 쓰는 라이브러리다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "RDP",
+        "프로토콜",
+        "Twisted",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "cliffe/SecGen",
+      "vendor": "cliffe",
+      "category": "tool",
+      "summary": "무작위로 취약점이 있는 가상머신을 만들어 주는 실습 도구. 모의 침투 교육용 타깃 환경을 취약한 서비스와 계정으로 자동 구성한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무(SecGen/SecGen 포크).",
+      "tags": [
+        "모의 침투",
+        "가상머신",
+        "교육",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Comfy-Org/ComfyUI",
+      "vendor": "Comfy Org",
+      "category": "ai",
+      "summary": "노드 그래프로 디퓨전 모델 파이프라인을 조립하는 이미지·영상 생성 GUI·API·백엔드. 가장 빠른 로컬 추론 엔진을 표방하고 커스텀 워크플로를 노드로 저장한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "디퓨전 모델",
+        "이미지 생성",
+        "노드 그래프",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "D4Vinci/Clickjacking-Tester",
+      "vendor": "D4Vinci",
+      "category": "tool",
+      "summary": "웹사이트가 클릭재킹에 취약한지 확인하고 개념 증명 페이지를 만들어 주는 파이썬 스크립트. 프레임 차단 헤더가 없는지 점검한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "클릭재킹",
+        "웹 보안",
+        "점검",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "D4Vinci/Domain-Checker",
+      "vendor": "D4Vinci",
+      "category": "tool",
+      "summary": "도메인·서브도메인 목록의 HTTP 응답 상태를 한 번에 확인하는 파이썬 도구. 버그바운티와 모의 침투에서 살아 있는 호스트를 빠르게 추린다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "도메인",
+        "HTTP 상태",
+        "점검",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "D4Vinci/elpscrk",
+      "vendor": "D4Vinci",
+      "category": "tool",
+      "summary": "사람의 프로필·순열·통계를 조합해 맞춤형 비밀번호 사전을 만들어 주는 도구. Mr.Robot에 나온 같은 이름 도구에서 착안했다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "워드리스트",
+        "비밀번호",
+        "브루트포스",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "D4Vinci/Exif-Grabber",
+      "vendor": "D4Vinci",
+      "category": "tool",
+      "summary": "사진에서 EXIF 정보를 두 가지 방법으로 뽑아 주는 파이썬 도구. 촬영 위치·기기·시간 같은 메타데이터를 확인한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "EXIF",
+        "이미지",
+        "메타데이터",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "DanMcInerney/LANs.py",
+      "vendor": "Dan McInerney",
+      "category": "tool",
+      "summary": "같은 와이파이의 활성 사용자를 찾아 ARP·DNS를 속이고 트래픽을 지켜보는 스크립트. 지금은 관리가 중단돼 대신 bettercap을 권한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Wi-Fi",
+        "ARP 스푸핑",
+        "MITM",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Datalux/Osintgram",
+      "vendor": "Datalux",
+      "category": "tool",
+      "summary": "인스타그램 닉네임 하나로 상대의 게시물·팔로워·관심사를 조사하는 OSINT 대화형 셸. 계정 분석에 필요한 수집 명령을 한곳에 모았다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "OSINT",
+        "인스타그램",
+        "Python",
+        "분석"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "DataSploit/datasploit",
+      "vendor": "DataSploit",
+      "category": "tool",
+      "summary": "회사·사람·전화번호·비트코인 주소를 공개 출처에서 정찰하는 OSINT 프레임워크. 여러 모듈의 원시 데이터를 모아 여러 형식으로 내보낸다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무(dvopsway/datasploit 포크).",
+      "tags": [
+        "OSINT",
+        "정찰",
+        "데이터 수집",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "debpalash/VoiceStudio",
+      "vendor": "debpalash",
+      "category": "ai",
+      "summary": "내 컴퓨터에서 돌아가는 오픈소스 ElevenLabs 대안. 목소리 복제·음성 설계·영상 더빙·받아쓰기·오디오북을 646개 언어로 만든다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "음성 복제",
+        "TTS",
+        "더빙",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "deepzec/Bad-Pdf",
+      "vendor": "deepzec",
+      "category": "tool",
+      "summary": "악성 PDF로 Net-NTLM 해시를 빼오는 개념 증명 도구. SMB 공유를 가리키는 PDF를 열게 해 인증 해시를 캡처한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "펜테스트",
+        "NTLM",
+        "PDF",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "derek73/python-nameparser",
+      "vendor": "Derek Gulbranson",
+      "category": "backend",
+      "summary": "사람 이름을 호칭·이름·성·접미사·별칭으로 나눠 주는 파이썬 라이브러리. 타입을 갖추고 의존성 없이 CJK 이름도 처리한다. ※ LGPL-2.1: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "이름 파싱",
+        "Python 라이브러리",
+        "CJK",
+        "텍스트"
+      ],
+      "license": "LGPL-2.1",
+      "licenseName": "GNU Lesser General Public License v2.1 or later",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "drk1wi/Modlishka",
+      "vendor": "drk1wi",
+      "category": "tool",
+      "summary": "피싱 훈련에 쓰는 리버스 프록시 도구. 표적이 진짜 로그인 페이지라 믿게 트래픽을 중계하며 2단계 인증 코드까지 가로챈다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "리버스 프록시",
+        "피싱",
+        "2FA",
+        "Go"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "dxa4481/Pastejacking",
+      "vendor": "dxa4481",
+      "category": "tool",
+      "summary": "웹페이지가 사용자 클립보드 내용을 몰래 바꿔치기하는 방식을 보여 주는 데모. 복사한 주소 대신 공격자 주소가 붙는 클립보드 재킹을 재현한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "클립보드",
+        "웹 보안",
+        "데모",
+        "HTML"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ElDavoo/wa-crypt-tools",
+      "vendor": "ElDavoo",
+      "category": "tool",
+      "summary": "왓츠앱 백업 파일(.crypt12·14·15)을 키로 복호화·암호화하는 도구. 포렌식 조사에서 백업 내용을 열어 볼 때 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "WhatsApp",
+        "백업 복호화",
+        "포렌식",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "enthec/webappanalyzer",
+      "vendor": "Enthec",
+      "category": "backend",
+      "summary": "비공개로 전환된 Wappalyzer의 공개 후속 프로젝트. 사이트가 어떤 기술을 쓰는지 판별하는 지문(fingerprint) 규칙을 계속 관리한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "기술 스택 탐지",
+        "Wappalyzer",
+        "지문",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "epinna/weevely3",
+      "vendor": "epinna",
+      "category": "tool",
+      "summary": "펜테스트용 무장 웹 셸. 타깃 서버에 PHP 셸을 올리고 원격으로 명령 실행·파일 전송·권한 상승을 돕는 모듈을 붙인다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "웹 셸",
+        "펜테스트",
+        "PHP",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "eternnoir/pyTelegramBotAPI",
+      "vendor": "eternnoir",
+      "category": "backend",
+      "summary": "텔레그램 봇 API를 다루는 파이썬 라이브러리. 메시지·버튼·파일·웹훅을 동기·비동기로 쉽게 다룬다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Telegram",
+        "봇",
+        "Python 라이브러리",
+        "API"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "evilsocket/ditto",
+      "vendor": "evilsocket",
+      "category": "tool",
+      "summary": "비슷하게 생긴 IDN 호모그래프 도메인을 만들고 탐지하는 도구. 펀치코드로 라틴 문자와 닮은 도메인을 찾아낸다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "IDN",
+        "피싱",
+        "유사 도메인",
+        "Go"
+      ],
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "evilsocket/kitsune",
+      "vendor": "evilsocket",
+      "category": "ai",
+      "summary": "비슷하게 행동하는 트위터 프로필을 찾아 묶어 주는 인공신경망 도구. 프로필 키워드·활동 통계를 학습해 봇이나 조작 계정 후보를 추린다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "신경망",
+        "트위터",
+        "프로필 분석",
+        "Python"
+      ],
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "evilsocket/legba",
+      "vendor": "evilsocket",
+      "category": "tool",
+      "summary": "여러 프로토콜의 자격증명을 대입해 보는 고속 브루트포서·패스워드 스프레이어. SSH·HTTP·FTP·SMB 등 다양한 서비스를 한 도구로 점검한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "브루트포스",
+        "자격증명",
+        "Rust",
+        "네트워크"
+      ],
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "evilsocket/shellz",
+      "vendor": "evilsocket",
+      "category": "tool",
+      "summary": "SSH·텔넷·Kubernetes·WinRM·웹 셸을 한곳에서 관리하는 작은 유틸리티. 여러 서버의 셸을 하나의 목록에서 열고 다룬다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "셸 관리",
+        "SSH",
+        "Kubernetes",
+        "Go"
+      ],
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "FFmpeg/FFmpeg",
+      "vendor": "FFmpeg",
+      "category": "tool",
+      "summary": "영상·오디오 변환과 인코딩에 널리 쓰이는 오픈소스 멀티미디어 프레임워크 공식 미러. 수백 개 코덱·필터·컨테이너를 명령줄이나 라이브러리로 다룬다. ※ LGPL-2.1: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무(--enable-gpl 빌드는 GPL-2.0).",
+      "tags": [
+        "영상 처리",
+        "오디오",
+        "코덱",
+        "C"
+      ],
+      "license": "LGPL-2.1",
+      "licenseName": "GNU Lesser General Public License v2.1 or later (--enable-gpl 시 GPL-2.0 or later)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Fincept-Corporation/FinceptTerminal",
+      "vendor": "Fincept",
+      "category": "tool",
+      "summary": "시장 분석·투자 리서치·경제 지표를 한 화면에서 탐색하는 금융 터미널. 여러 데이터 소스를 붙여 마켓·백테스트·포트폴리오를 대시보드에서 살핀다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "금융",
+        "투자 분석",
+        "터미널",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "vendor": "firecrawl",
+      "category": "ai",
+      "summary": "AI 에이전트가 읽기 좋은 마크다운·구조화 데이터로 웹을 긁어 주는 웹 데이터 API. 검색·크롤·추출을 한곳에서 처리하고 에이전트를 웹에 연결한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "웹 크롤링",
+        "LLM",
+        "검색 API",
+        "TypeScript"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "FluxionNetwork/fluxion",
+      "vendor": "Fluxion",
+      "category": "tool",
+      "summary": "linset을 계승한 무선 펜테스트 도구. 가짜 와이파이 접속 화면으로 비밀번호를 묻고, 해로운 AP를 세워 핸드셰이크를 캡처한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Wi-Fi",
+        "악성 AP",
+        "펜테스트",
+        "HTML"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "getmaxun/maxun",
+      "vendor": "Maxun",
+      "category": "tool",
+      "summary": "웹사이트를 구조화된 API로 바꿔 주는 오픈소스 웹 데이터 플랫폼. 노코드로 크롤링·검색·모니터링 봇을 만들고 AI로 데이터를 추출한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "웹 스크래핑",
+        "노코드",
+        "브라우저 자동화",
+        "TypeScript"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "govolution/avet",
+      "vendor": "govolution",
+      "category": "tool",
+      "summary": "안티바이러스 탐지를 우회하는 실행 파일을 만드는 도구(AntiVirus Evasion Tool). 칠투 페이로드를 여러 방식으로 감싸 탐지를 피하는지 시험한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "안티바이러스 우회",
+        "칠투",
+        "악성코드",
+        "Shell"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "guelfoweb/knockpy",
+      "vendor": "guelfoweb",
+      "category": "tool",
+      "summary": "도메인의 서브도메인을 사전으로 훑어 찾는 스캔 도구. 응답 IP·서버 헤더·와일드카드 DNS를 함께 확인해 결과를 정리한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "서브도메인",
+        "DNS",
+        "정찰",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "hakluke/hakrawler",
+      "vendor": "hakluke",
+      "category": "tool",
+      "summary": "웹 앱 안의 엔드포인트와 자산을 빠르게 찾아 주는 단순한 크롤러. 페이지와 자바스크립트에서 링크·폼·시크릿을 긁어 버그바운티 정찰에 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "크롤러",
+        "웹 정찰",
+        "버그바운티",
+        "Go"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "hisxo/gitGraber",
+      "vendor": "hisxo",
+      "category": "tool",
+      "summary": "GitHub를 실시간으로 지켜보다가 민감한 데이터(키·비밀번호·토큰)가 올라오면 알려 주는 모니터링 도구. Google·아마존·페이팔 같은 서비스 키 패턴을 검색한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "GitHub",
+        "유출 탐지",
+        "OSINT",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "hluk/CopyQ",
+      "vendor": "hluk",
+      "category": "tool",
+      "summary": "고급 기능을 갖춘 클립보드 관리자. 복사한 내용을 태그·메모와 함께 보관하고 검색·스크립트 처리 후 다시 붙여 넣는다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "클립보드",
+        "생산성",
+        "Qt",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "horizon-rust/horizon",
+      "vendor": "horizon-rust",
+      "category": "tool",
+      "summary": "마인크래프트 26.4를 러스트로 처음부터 다시 구현한 게임 클라이언트. 기존 월드와 서버에 접속할 수 있고 Java 에디션을 따로 가지고 있어야 한다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무(일부 병합 코드는 MIT).",
+      "tags": [
+        "Minecraft",
+        "Rust",
+        "게임 클라이언트",
+        "모드"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "imputnet/cobalt",
+      "vendor": "imputnet",
+      "category": "tool",
+      "summary": "광고·추적기 없이 링크만 붙여넣으면 영상·음악 파일을 받아 주는 미디어 다운로더. 셀프호스팅할 수 있고 웹 앱과 API로 쓴다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "미디어 다운로더",
+        "오디오",
+        "영상",
+        "Svelte"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "InfamousSYN/rogue",
+      "vendor": "InfamousSYN",
+      "category": "tool",
+      "summary": "모의 침투와 레드팀에서 가짜 무선 AP를 세우는 확장형 툴킷. 원하는 옵션으로 접속점을 배포하고 클라이언트를 받아 낸다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "악성 AP",
+        "펜테스트",
+        "Wi-Fi",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "infobyte/spoilerwall",
+      "vendor": "Infobyte",
+      "category": "tool",
+      "summary": "모든 포트를 영화 스포일러로 응답하게 해 포트 스캔을 골치 아프게 만드는 네트워크 강화 도구. 서비스가 없는 포트를 뒤지는 스캐너를 속인다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "네트워크",
+        "포트 스푸핑",
+        "방화벽",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Integuru-AI/Integuru",
+      "vendor": "Integuru",
+      "category": "ai",
+      "summary": "공개 API가 없는 서비스도 브라우저를 대신 조작해 고객 권한의 API 통합을 만들어 주는 에이전트 도구. 마우스·네트워크 요청을 관찰해 호출 코드를 생성한다(이 저장소는 2024년 v0 프로토타입). ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "API 통합",
+        "에이전트",
+        "웹 자동화",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "jivoi/awesome-ml-for-cybersecurity",
+      "vendor": "jivoi",
+      "category": "learn",
+      "summary": "사이버 보안에 머신러닝을 쓰는 논문·도구·데이터셋을 모아 둔 어썸 리스트. 공격 탐지·악성코드 분류·피싱 연구 자료를 분야별로 정리했다. ※ CC-BY-SA-4.0: 출처 표시·동일 조건 변경허락 의무.",
+      "tags": [
+        "보안",
+        "머신러닝",
+        "어썸 리스트",
+        "자료"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "licenseName": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "JoelFH23/uqload-downloader-python",
+      "vendor": "JoelFH23",
+      "category": "tool",
+      "summary": "UQload 영상의 정보를 읽고 내려받는 가벼운 파이썬 라이브러리. 외부 의존성 없이 표준 라이브러리만으로 메타데이터와 직접 링크를 뽑는다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "다운로더",
+        "UQload",
+        "Python",
+        "표준 라이브러리"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "jwasham/coding-interview-university",
+      "vendor": "jwasham",
+      "category": "learn",
+      "summary": "소프트웨어 엔지니어가 되기 위한 컴퓨터 과학 공부 계획 전체를 한 문서에 담았다. 자료구조·알고리즘·시스템·네트워크를 순서대로 따라가는 면접 준비 로드맵이다. ※ CC-BY-SA-4.0: 출처 표시·동일 조건 변경허락 의무.",
+      "tags": [
+        "컴퓨터 과학",
+        "면접 준비",
+        "학습 로드맵",
+        "자료"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "k4yt3x/video2x",
+      "vendor": "k4yt3x",
+      "category": "tool",
+      "summary": "머신러닝으로 영상 해상도를 높이고 프레임을 보간해 부드럽게 만드는 업스케일링 도구. 6.0에서 C/C++로 새로 써 Windows·Linux GUI와 설치본을 제공한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "영상 업스케일",
+        "프레임 보간",
+        "AI",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "KathanP19/HowToHunt",
+      "vendor": "KathanP19",
+      "category": "learn",
+      "summary": "각종 웹 취약점을 찾는 방법과 테스트 사례를 모은 방법론 문서. 버그바운티 사냥꾼이 취약점 점검 순서를 따라갈 때 참고한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "버그바운티",
+        "웹 보안",
+        "체크리스트",
+        "학습"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "KDE/kdenlive",
+      "vendor": "KDE",
+      "category": "tool",
+      "summary": "KDE가 만드는 무료 오픈소스 영상 편집기. MLT 프레임워크 기반으로 타임라인 편집·효과·전환을 데스크톱에서 제공한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "영상 편집",
+        "KDE",
+        "Qt",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "KDE/krita",
+      "vendor": "KDE",
+      "category": "tool",
+      "summary": "KDE의 크로스 플랫폼 디지털 페인팅·일러스트 프로그램. 브러시·애니메이션·만화 제작 도구를 갖춰 처음부터 끝까지 그림을 만든다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "디지털 페인팅",
+        "일러스트",
+        "KDE",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "LandGrey/pydictor",
+      "vendor": "LandGrey",
+      "category": "tool",
+      "summary": "무차별 대입 공격에 쓰는 사전을 만드는 파이썬 생성기. 기본·교체·접미사 규칙을 조합해 상황에 맞는 비밀번호 목록을 만든다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "워드리스트",
+        "사전 생성",
+        "브루트포스",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "lanjelot/patator",
+      "vendor": "lanjelot",
+      "category": "tool",
+      "summary": "모듈식으로 여러 서비스의 자격증명을 대입해 보는 다목적 브루트포서. FTP·SSH·HTTP·SQL 등 모듈을 골라 유연하게 조합한다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "브루트포스",
+        "자격증명",
+        "모듈식",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "laramies/theHarvester",
+      "vendor": "laramies",
+      "category": "tool",
+      "summary": "공개 출처에서 이메일·서브도메인·사람 이름을 모아 주는 OSINT 수집 도구. 검색 엔진과 네임 서버를 훑어 조직의 자산 목록을 만든다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "OSINT",
+        "이메일",
+        "서브도메인",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "lgandx/Responder",
+      "vendor": "lgandx",
+      "category": "tool",
+      "summary": "LLMNR·NBT-NS·mDNS 질의에 응답해 자격증명 해시를 받아 내는 네트워크 공격 도구. HTTP·SMB·MSSQL·FTP·LDAP 인증 서버를 함께 띄운다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무(SpiderLabs/Responder 포크).",
+      "tags": [
+        "LLMNR",
+        "NTLM",
+        "네트워크",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "lightpanda-io/browser",
+      "vendor": "Lightpanda",
+      "category": "tool",
+      "summary": "AI 에이전트와 자동화를 위해 Zig로 처음부터 새로 만든 헤드리스 브라우저. 크로미움을 포크하지 않고 가볍고 빠르게 페이지를 렌더한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "헤드리스 브라우저",
+        "자동화",
+        "AI",
+        "Zig"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "linuxscout/pyarabic",
+      "vendor": "linuxscout",
+      "category": "backend",
+      "summary": "아랍어 글자와 문장을 다루는 파이썬 라이브러리. 아랍어 문자 판별·모음 표시 제거·정규화 같은 기본 처리 함수를 제공한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "아랍어",
+        "자연어 처리",
+        "Python 라이브러리",
+        "텍스트"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "LionSec/xerosploit",
+      "vendor": "LionSec",
+      "category": "tool",
+      "summary": "중간자 공격을 손쉽게 돌리는 프레임워크. ARP 스푸핑과 트래픽 가로채기 도구를 하나의 메뉴로 묶어 점검을 진행한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "MITM",
+        "펜테스트",
+        "Ruby",
+        "네트워크"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "lnxg33k/webhandler",
+      "vendor": "lnxg33k",
+      "category": "tool",
+      "summary": "PHP의 시스템 함수를 불러 셸처럼 쓰게 해 주는 핸들러. 서버에 바인드·리버스 셸을 붙이고 명령을 실행한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "웹 셸",
+        "PHP",
+        "펜테스트",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Lopseg/Jsdir",
+      "vendor": "Lopseg",
+      "category": "tool",
+      "summary": "Burp Suite 확장으로, 자바스크립트 파일에서 숨은 URL 경로를 뽑아 예쁘게 정리해 저장한다. 버그바운티에서 숨은 엔드포인트를 찾을 때 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Burp Suite",
+        "JavaScript",
+        "버그바운티",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "lufox-digital/security-audit-skill",
+      "vendor": "Lufox Digital",
+      "category": "tool",
+      "summary": "OWASP Top 10·CWE Top 25·CVSS v4 기준으로 코드를 점검하는 보안 감사 에이전트 스킬. PHP·TYPO3 프로젝트를 80여 개 체크포인트로 스캔한다. ※ CC-BY-SA-4.0: 출처 표시·동일 조건 변경허락 의무.",
+      "tags": [
+        "Agent Skill",
+        "보안 감사",
+        "PHP",
+        "OWASP"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "licenseName": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "m8sec/CrossLinked",
+      "vendor": "m8sec",
+      "category": "tool",
+      "summary": "검색 엔진을 긁어 조직의 직원 이름과 표기 형식을 추려 주는 링크드인 OSINT 도구. API 키나 계정 없이 후보 이름 목록을 만든다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "링크드인",
+        "OSINT",
+        "이름 수집",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "m8sec/pymeta",
+      "vendor": "m8sec",
+      "category": "tool",
+      "summary": "도메인을 검색해 내려받은 문서(pdf·xls·doc 등)에서 작성자·소프트웨어 같은 메타데이터를 뽑아 CSV로 정리하는 OSINT 도구. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "메타데이터",
+        "문서",
+        "OSINT",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "maaaaz/webscreenshot",
+      "vendor": "maaaaz",
+      "category": "tool",
+      "summary": "웹사이트 목록을 한 번에 스크린샷으로 찍어 주는 스크립트. 쿠키·헤더를 지정하고 AJAX가 그려질 때까지 기다렸다가 저장한다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "스크린샷",
+        "웹",
+        "자동화",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mazen160/bfac",
+      "vendor": "mazen160",
+      "category": "tool",
+      "summary": "웹 앱의 백업 파일이 공개돼 소스 코드가 새는지 점검하는 자동 스캐너. 흔한 백업 이름을 대입해 노출 여부를 확인한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "백업 파일",
+        "웹 보안",
+        "점검",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "medialab/minet",
+      "vendor": "médialab",
+      "category": "tool",
+      "summary": "웹에서 데이터를 긁어 모으는 파이썬 CLI·라이브러리. 여러 온라인 소스의 수집을 한 명령으로 처리한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "웹 마이닝",
+        "CLI",
+        "Python",
+        "데이터 수집"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "megadose/holehe",
+      "vendor": "megadose",
+      "category": "tool",
+      "summary": "이메일 주소가 트위터·인스타그램 같은 사이트에 가입돼 있는지 확인하는 OSINT 도구. 비밀번호 찾기 기능을 이용해 가입 여부를 조회한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "이메일",
+        "계정 확인",
+        "OSINT",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mherrmann/fbs",
+      "vendor": "mherrmann",
+      "category": "tool",
+      "summary": "파이썬으로 Qt 데스크톱 앱을 몇 분 만에 만드는 GUI 프레임워크. 설치본·앱 아이콘·업데이터까지 한 흐름으로 묶는다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Qt",
+        "GUI",
+        "데스크톱 앱",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mifi/lossless-cut",
+      "vendor": "mifi",
+      "category": "tool",
+      "summary": "FFmpeg를 GUI로 다루는 무손실 영상·오디오 편집 도구. 재인코딩 없이 자르기·합치기·트랙 제거를 빠르게 처리한다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "영상 편집",
+        "FFmpeg",
+        "무손실",
+        "TypeScript"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mltframework/shotcut",
+      "vendor": "MLT Framework",
+      "category": "tool",
+      "summary": "Qt 기반 크로스 플랫폼 오픈소스 영상 편집기. MLT 프레임워크를 써서 타임라인 편집과 필터·전환을 제공한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "영상 편집",
+        "Qt",
+        "크로스 플랫폼",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mocnik-science/osm-python-tools",
+      "vendor": "mocnik-science",
+      "category": "backend",
+      "summary": "오픈스트리트맵의 Overpass·Nominatim·OSM API를 파이썬에서 쉽게 부르는 라이브러리. 지도 데이터를 질의하고 지오코딩한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "OpenStreetMap",
+        "Python 라이브러리",
+        "지리 정보",
+        "Overpass"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "MohammedRashad/Simplex",
+      "vendor": "MohammedRashad",
+      "category": "learn",
+      "summary": "Lisp에서 영감을 받아 만든 실험·교육용 프로그래밍 언어. 직접 문법과 인터프리터를 들여다보도록 C로 단순하게 구현했다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Lisp",
+        "프로그래밍 언어",
+        "교육",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "mxrch/GHunt",
+      "vendor": "mxrch",
+      "category": "tool",
+      "summary": "구글 계정의 공개 정보를 모아 주는 OSINT 프레임워크. 이메일·유튜브 채널·위치·기기 등 흩어진 흔적을 한 번에 조회한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "OSINT",
+        "구글 계정",
+        "보안",
+        "Python"
+      ],
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "my8100/scrapydweb",
+      "vendor": "my8100",
+      "category": "backend",
+      "summary": "Scrapyd 클러스터를 웹에서 관리하는 도구. 여러 노드의 스크래피 작업을 배포·모니터링하고 로그를 시각화한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Scrapy",
+        "Scrapyd",
+        "대시보드",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "MyNameIsMeerkat/pyREtic",
+      "vendor": "MyNameIsMeerkat",
+      "category": "tool",
+      "summary": "파이썬 2.x 바이트코드를 메모리에서 다루는 리버스 엔지니어링 프레임워크. 바이트코드 패치와 분석 확장을 붙일 수 있다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "리버스 엔지니어링",
+        "바이트코드",
+        "Python",
+        "프레임워크"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "NaiboWang/EasySpider",
+      "vendor": "NaiboWang",
+      "category": "tool",
+      "summary": "그래픽 화면에서 클릭하며 수집 흐름을 만드는 노코드 웹 크롤러·브라우저 자동화 도구. 페이지에서 원하는 요소를 고르면 스크래핑 작업을 설계·실행하고 명령줄로도 돌린다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "웹 크롤러",
+        "노코드",
+        "브라우저 자동화",
+        "JavaScript"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "nano-muse/nanoMuse",
+      "vendor": "nanoMuse",
+      "category": "ai",
+      "summary": "여러 기기에서 쓰는 오픈소스 개인 AI 에이전트. 앱이 꺼져 있어도 작업을 이어 하고 사용자를 기억하며 자기 이름과 모습을 가진다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "AI 에이전트",
+        "개인 비서",
+        "앱",
+        "Kotlin"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "nccgroup/GTFOBLookup",
+      "vendor": "nccgroup",
+      "category": "tool",
+      "summary": "GTFOBins·LOLBAS·WADComs 같은 권한 상승·실행 우회 명령을 오프라인에서 찾아 주는 CLI. 인터넷 없이 타깃 명령을 조회한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "GTFOBins",
+        "LOLBAS",
+        "오프라인",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "nccgroup/UPnP-Pentest-Toolkit",
+      "vendor": "nccgroup",
+      "category": "tool",
+      "summary": "윈도우용 UPnP 침투 테스트 툴킷. 공유기·사물인터넷 기기의 UPnP 포트 매핑을 조회하고 임의의 포트 포워딩을 만들 수 있는지 점검한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "UPnP",
+        "펜테스트",
+        "Windows",
+        "C#"
+      ],
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "nettitude/Prowl",
+      "vendor": "nettitude",
+      "category": "tool",
+      "summary": "야후 검색을 긁어 검색어와 관련된 링크드인 프로필과 직함을 찾아 주는 이메일 수집 도구. 조직의 현재 채용 공고도 함께 찾는다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "OSINT",
+        "이메일 수집",
+        "링크드인",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Nuitka/Nuitka",
+      "vendor": "Nuitka",
+      "category": "tool",
+      "summary": "파이썬 프로그램을 C로 컴파일해 독립 실행 파일로 만들어 주는 컴파일러. 파이썬 3.14까지 호환하고 앱과 확장 모듈을 네이티브 실행 파일로 뽑는다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "Python 컴파일러",
+        "배포",
+        "실행 파일",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "obsproject/obs-studio",
+      "vendor": "OBS Project",
+      "category": "tool",
+      "summary": "라이브 스트리밍과 화면 녹화를 위한 대표 오픈소스 프로그램. 장면·소스·필터를 조합해 원하는 화면을 방송으로 내보낸다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "방송",
+        "화면 녹화",
+        "스트리밍",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "olegiv/claude-code-support-tools",
+      "vendor": "olegiv",
+      "category": "tool",
+      "summary": "Claude Code에 붙이는 자율 에이전트·슬래시 명령·전역 설정·워크플로 모음. 보안 감사관 같은 역할 에이전트를 추가해 개발 작업을 돕는다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Claude Code",
+        "에이전트 스킬",
+        "슬래시 명령",
+        "Shell"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "openhackai/OpenHack",
+      "vendor": "OpenHack",
+      "category": "tool",
+      "summary": "소스 코드를 읽고 권한을 받은 웹 앱을 공격해 보는 로컬 AI 보안 스캐너. 발견한 취약점을 브라우저 대시보드나 터미널에서 검토한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "AI 보안",
+        "취약점 스캔",
+        "펜테스트",
+        "TypeScript"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "vendor": "OpenMontage",
+      "category": "ai",
+      "summary": "평문 프롬프트를 주면 기획·스크립트·애니메이션·편집까지 이어서 완성 영상을 만드는 오픈소스 에이전트 영상 제작 시스템. 스튜디오를 내려받거나 셀프호스팅해 파이프라인을 돌린다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "AI 영상",
+        "영상 제작",
+        "에이전트",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "openstreetmap-ng/openstreetmap-ng",
+      "vendor": "OpenStreetMap-NG",
+      "category": "backend",
+      "summary": "오픈스트리트맵을 파이썬으로 다시 구현한 비공식 차세대 포크. 지도 편집과 렌더링을 이어받아 빠른 공개 인스턴스를 제공한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "OpenStreetMap",
+        "지도",
+        "Python",
+        "지리 정보"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "opf/openproject",
+      "vendor": "OpenProject",
+      "category": "tool",
+      "summary": "팀과 조직을 위한 오픈소스 프로젝트 관리 소프트웨어. 프로젝트·포트폴리오·이슈·로드맵·애자일 계획을 셀프호스팅으로 운영한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "프로젝트 관리",
+        "이슈 트래커",
+        "지라 대체",
+        "Ruby"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "oraios/serena",
+      "vendor": "oraios",
+      "category": "ai",
+      "summary": "코딩 에이전트에 시맨틱 코드 검색과 편집을 붙이는 MCP 툴킷. IDE처럼 심볼을 찾고 고쳐 에이전트를 더 똑똑하게 만든다. ※ GPL-3.0 + MIT: 수정·배포 시 동일 라이선스 소스 공개 의무(SolidLSP 일부는 MIT).",
+      "tags": [
+        "MCP",
+        "코딩 에이전트",
+        "시맨틱 검색",
+        "Python"
+      ],
+      "license": "GPL-3.0 + MIT",
+      "licenseName": "GPL-3.0-or-later (SolidLSP 일부는 MIT)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "OWASP/CheatSheetSeries",
+      "vendor": "OWASP",
+      "category": "learn",
+      "summary": "OWASP가 정리한 애플리케이션 보안 치트시트 모음. 인증·입력 검증·암호화 같은 주제별로 실무자가 바로 쓰는 방어 지침을 압축했다. ※ CC-BY-SA-4.0: 출처 표시·동일 조건 변경허락 의무.",
+      "tags": [
+        "보안",
+        "치트시트",
+        "OWASP",
+        "애플리케이션 보안"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "OWASP/QRLJacking",
+      "vendor": "OWASP",
+      "category": "tool",
+      "summary": "QR 코드 로그인을 가로채는 공격 기법 QRLJacking의 개념 증명. 사용자가 QR을 찍길 기다리는 사이 공격자 세션으로 로그인시키는 흐름을 보여 준다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "QR 코드",
+        "피싱",
+        "인증 우회",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "PyGithub/PyGithub",
+      "vendor": "PyGithub",
+      "category": "backend",
+      "summary": "GitHub REST API v3를 타입이 있는 파이썬 객체로 다루는 라이브러리. 저장소·이슈·PR·릴리스 작업을 스크립트로 자동화한다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "GitHub API",
+        "Python 라이브러리",
+        "자동화",
+        "타입"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "pyinstaller/pyinstaller",
+      "vendor": "PyInstaller",
+      "category": "tool",
+      "summary": "파이썬 프로그램을 독립 실행 파일로 묶어 주는 도구. 윈도우·macOS·리눅스에서 파이썬 설치 없이 돌아가는 패키지를 만든다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무(부트로더 예외 조항).",
+      "tags": [
+        "패키징",
+        "실행 파일",
+        "배포",
+        "Python"
+      ],
+      "license": "GPL-2.0",
+      "licenseName": "GNU General Public License v2.0 or later (Bootloader Exception)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "QIN2DIM/hcaptcha-challenger",
+      "vendor": "QIN2DIM",
+      "category": "ai",
+      "summary": "멀티모달 LLM으로 hCaptcha 챌린지를 푸는 파이썬 도구. 서드파티 풀이 서비스나 템퍼몽키 없이 AI가 스스로 이미지를 읽고 클릭한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "캡차",
+        "hCaptcha",
+        "멀티모달 LLM",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Quantika14/email-prediction-asterisks",
+      "vendor": "Quantika14",
+      "category": "tool",
+      "summary": "가려진 이메일 주소에서 별표 뒤에 숨은 주소를 예측하는 OSINT 스크립트. 유출 데이터와 대조해 특정인의 이메일 후보를 찾고 정보를 CSV로 모은다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "OSINT",
+        "이메일",
+        "유출 데이터",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "r3nt0n/bopscrk",
+      "vendor": "r3nt0n",
+      "category": "tool",
+      "summary": "표적 공격에 쓰는 똑똑한 비밀번호 사전을 만드는 도구. 이름·취미 같은 개인 정보를 조합하고 변형 규칙을 적용한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "워드리스트",
+        "비밀번호",
+        "Python",
+        "공격"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Ray-lea/Argus",
+      "vendor": "Ray-lea",
+      "category": "tool",
+      "summary": "Rust와 GPUI로 새로 만든 Windows용 작업 관리자. 프로세스·CPU·메모리·네트워크 사용량을 빠르고 현대적인 화면으로 보여 준다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "Windows",
+        "작업 관리자",
+        "모니터링",
+        "Rust"
+      ],
+      "koreanDocs": true,
+      "addedAt": "2026-12-25",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "rbsec/sslscan",
+      "vendor": "rbsec",
+      "category": "tool",
+      "summary": "SSL/TLS 서비스가 지원하는 암호화 스위트와 프로토콜 버전을 점검하는 스캐너. 약한 알고리즘과 취약 설정을 강조해 보여 준다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "TLS",
+        "SSL",
+        "스캐너",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "realgam3/pymultitor",
+      "vendor": "realgam3",
+      "category": "tool",
+      "summary": "여러 Tor 회로를 동시에 돌려 요청마다 다른 IP로 나가게 하는 멀티스레드 프록시. 침투 테스트에서 IP 차단을 피하려고 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Tor",
+        "프록시",
+        "멀티스레드",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "RedSiege/WMImplant",
+      "vendor": "RedSiege",
+      "category": "tool",
+      "summary": "WMI를 통해 명령을 실행하는 PowerShell 기반 RAT. 셸처럼 보이지만 입력한 명령을 WMI 호출로 옮겨 레드팀 점검에 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "WMI",
+        "C2",
+        "PowerShell",
+        "레드팀"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "reek/anti-adblock-killer",
+      "vendor": "Reek",
+      "category": "tool",
+      "summary": "사이트가 광고 차단을 끄라고 요구할 때 광고 차단기를 계속 켜 두게 돕는 유저스크립트. 차단 탐지 스크립트를 넘기는 규칙을 제공한다. ※ CC-BY-SA-4.0: 출처 표시·동일 조건 변경허락 의무.",
+      "tags": [
+        "광고 차단",
+        "유저스크립트",
+        "브라우저 확장",
+        "JavaScript"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "licenseName": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "RoganDawes/P4wnP1",
+      "vendor": "Rogan Dawes",
+      "category": "tool",
+      "summary": "라즈베리 파이 제로로 만드는 커스터마이즈 USB 공격 플랫폼. 꽂으면 키보드·네트워크 장치로 동작해 자동 공격 흐름을 실행한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "USB 공격",
+        "라즈베리파이",
+        "HID",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ron190/jsql-injection",
+      "vendor": "ron190",
+      "category": "tool",
+      "summary": "서버의 데이터베이스 정보를 찾아내는 자바 SQL 인젝션 도구. 칼리 리눅스에 기본 포함된 크로스 플랫폼 GUI 애플리케이션이다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "SQL 인젝션",
+        "Java",
+        "펜테스트",
+        "GUI"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "RUB-NDS/CORStest",
+      "vendor": "RUB-NDS",
+      "category": "tool",
+      "summary": "웹 사이트의 CORS 설정이 잘못돼 있는지 스캔하는 간단한 도구. 허용 출처를 조작해 민감한 응답이 노출되는지 확인한다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "CORS",
+        "웹 보안",
+        "스캐너",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "rustdesk/rustdesk",
+      "vendor": "RustDesk",
+      "category": "tool",
+      "summary": "팀뷰어를 대신하는 오픈소스 원격 데스크톱. 중계·중개 서버를 직접 띄워 사내망이나 집 PC에 어디서든 붙을 수 있다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "원격 데스크톱",
+        "셀프호스팅",
+        "팀뷰어 대체",
+        "Rust"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0lst1c3/eaphammer",
+      "vendor": "s0lst1c3",
+      "category": "tool",
+      "summary": "WPA2-Enterprise 네트워크를 겨냥한 표적 악성 트윈 공격 도구. 악성 포털로 무선 피벗을 만들고 인증 정보를 받아 낸다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "WPA2-Enterprise",
+        "악성 AP",
+        "Wi-Fi",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0md3v/Arjun",
+      "vendor": "s0md3v",
+      "category": "tool",
+      "summary": "URL 끝에서 숨은 쿼리 파라미터를 찾아 주는 HTTP 파라미터 발견 도구. 단어 목록으로 요청을 보내 응답 차이를 비교해 감춰진 파라미터를 드러낸다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "HTTP 파라미터",
+        "버그바운티",
+        "퍼징",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0md3v/Corsy",
+      "vendor": "s0md3v",
+      "category": "tool",
+      "summary": "CORS 구현에서 알려진 설정 오류를 훑는 가벼운 스캐너. 파이썬 3과 requests만 있으면 돌아간다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "CORS",
+        "웹 보안",
+        "스캐너",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0md3v/dump",
+      "vendor": "s0md3v",
+      "category": "tool",
+      "summary": "작은 스크립트와 실험적인 보안 도구를 모아 둔 저장소. 비공개 깃 저장소 탐색기·JSON 경로 변환기·콜백 취약점 스캐너 같은 잡동사니를 담았다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "스크립트 모음",
+        "보안",
+        "도구",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0md3v/hardcodes",
+      "vendor": "s0md3v",
+      "category": "tool",
+      "summary": "프로그램 소스에 박혀 있는 하드코딩 문자열을 찾아 주는 유틸리티. 여러 언어의 주석과 문법을 견뎌 내는 토크나이저로 뽑아낸다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "소스 코드",
+        "문자열 추출",
+        "토크나이저",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0md3v/Parth",
+      "vendor": "s0md3v",
+      "category": "tool",
+      "summary": "취약점과 잘 엮이는 HTTP 파라미터 이름(url·redirect 등)을 찾아 주는 스캐너. Burp 기록이나 URL 목록에서 위험한 파라미터를 골라낸다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "HTTP 파라미터",
+        "취약점 스캔",
+        "Burp",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0md3v/Photon",
+      "vendor": "s0md3v",
+      "category": "tool",
+      "summary": "OSINT용으로 설계된 매우 빠른 크롤러. URL·이메일·소셜 계정·버킷·비밀 키·파일을 긁어 공격 표면을 정리한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "OSINT",
+        "크롤러",
+        "정보 수집",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "s0md3v/wappalyzer-next",
+      "vendor": "s0md3v",
+      "category": "tool",
+      "summary": "Wappalyzer 확장의 지문 데이터를 크로미움에서 돌려 사이트 기술 스택을 판별하는 CLI·파이썬 라이브러리. 동적 웹 앱에서도 더 정확하다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "기술 스택 탐지",
+        "Wappalyzer",
+        "Playwright",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "saifyxpro/HeadlessX",
+      "vendor": "saifyxpro",
+      "category": "tool",
+      "summary": "Camoufox 기반으로 봇 탐지를 피하는 셀프호스팅 브라우저 자동화 플랫폼. 대시보드·API·MCP로 웹 추출·검색·에이전트 작업을 돌린다. ※ AGPL-3.0 + MPL-2.0: 수정·네트워크 서비스 제공 시 소스 공개 의무(headfox-js는 MPL-2.0).",
+      "tags": [
+        "헤드리스 브라우저",
+        "자동화",
+        "Camoufox",
+        "TypeScript"
+      ],
+      "license": "AGPL-3.0 + MPL-2.0",
+      "licenseName": "AGPL-3.0-or-later (headfox-js는 MPL-2.0)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "samratashok/nishang",
+      "vendor": "samratashok",
+      "category": "tool",
+      "summary": "모의 침투와 레드팀에서 쓰는 공격용 PowerShell 스크립트 모음. 후속 제어·권한 상승·자격증명 수집 스크립트를 묶었다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "PowerShell",
+        "레드팀",
+        "펜테스트",
+        "공격"
+      ],
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0 or later",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "securisec/chepy",
+      "vendor": "securisec",
+      "category": "tool",
+      "summary": "CyberChef의 기능을 파이썬 라이브러리와 CLI로 옮긴 도구. 인코딩·해시·압축·포렌식 변환을 체인으로 이어 데이터를 다룬다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "CyberChef",
+        "인코딩",
+        "데이터 변환",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "seemoo-lab/nexmon",
+      "vendor": "seemoo-lab",
+      "category": "tool",
+      "summary": "브로드컴·사이프러스 Wi-Fi 칩 펌웨어를 고쳐 모니터 모드와 프레임 주입을 가능하게 하는 패치 프레임워크. 라즈베리 파이 같은 기기에서 무선 분석에 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Wi-Fi",
+        "펌웨어 패치",
+        "Broadcom",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "sensepost/mana",
+      "vendor": "SensePost",
+      "category": "tool",
+      "summary": "와이파이 악성 AP 공격과 중간자 공격을 위한 무선 툴킷. 여러 도구를 묶어 놓았고 현재는 사용이 권장되지 않는 상태다. ※ BSD + GPL-3.0 + CC-BY-SA-4.0: 도구마다 라이선스가 달라 수정·배포 시 각 조건 확인 필요.",
+      "tags": [
+        "악성 AP",
+        "MITM",
+        "Wi-Fi",
+        "툴킷"
+      ],
+      "license": "BSD + GPL-3.0 + CC-BY-SA-4.0",
+      "licenseName": "혼합: hostapd-mana(수정 BSD) + sslstrip(GPL-3.0) + SensePost 작성분(CC-BY-SA-4.0)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "shadps4-emu/shadPS4",
+      "vendor": "shadPS4",
+      "category": "tool",
+      "summary": "플레이스테이션 4 에뮬레이터. 윈도우·리눅스·macOS·FreeBSD에서 C++로 작성해 PS4 게임을 실행한다. ※ GPL-2.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "PS4",
+        "에뮬레이터",
+        "게임",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ShareX/ShareX",
+      "vendor": "ShareX",
+      "category": "tool",
+      "summary": "윈도우용 무료 화면 캡처·녹화·파일 공유 도구. 단축키 한 번으로 화면을 찍고 업로드·공유까지 자동화한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "스크린샷",
+        "화면 녹화",
+        "파일 공유",
+        "C#"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Sherif-Moheep/SharePointVideoDownloader",
+      "vendor": "Sherif-Moheep",
+      "category": "tool",
+      "summary": "마이크로소프트 SharePoint·Stream의 보기 전용 영상을 한 번에 내려받는 데스크톱 도구. 토큰을 직접 뜯지 않아도 클릭 한 번으로 저장한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "SharePoint",
+        "다운로더",
+        "Windows",
+        "Kotlin"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "skorov/ridrelay",
+      "vendor": "skorov",
+      "category": "tool",
+      "summary": "자격증명 없이 내부망에서 도메인 사용자 이름을 추려 주는 도구. SMB·HTTP 연결을 중계하고 RID 순환으로 계정 목록을 모은다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "SMB 중계",
+        "사용자 이름",
+        "내부망",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Skyvern-AI/skyvern",
+      "vendor": "Skyvern",
+      "category": "ai",
+      "summary": "LLM과 비전 모델로 실제 브라우저 화면을 보고 클릭·입력하게 하는 웹 워크플로 자동화 플랫폼. 폼 작성·로그인·데이터 추출 같은 반복 업무를 사람 대신 처리한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "브라우저 자동화",
+        "AI 에이전트",
+        "워크플로",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "SunshineStream/Sunshine",
+      "vendor": "Sunshine",
+      "category": "tool",
+      "summary": "Moonlight 클라이언트로 게임을 스트리밍하는 셀프호스팅 호스트. AMD·인텔·엔비디아 GPU 인코딩으로 지연이 낮은 클라우드 게이밍 서버를 만든다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "게임 스트리밍",
+        "Moonlight",
+        "셀프호스팅",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "superdesigndev/superdesign",
+      "vendor": "superdesigndev",
+      "category": "ai",
+      "summary": "AI 제품 디자인 에이전트 오픈소스 버전. 말로 설명하면 UI 시안과 디자인 코드를 만들고 다듬는다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무(일부 파일은 별도 상용 라이선스).",
+      "tags": [
+        "AI 디자인",
+        "UI 생성",
+        "에이전트",
+        "TypeScript"
+      ],
+      "license": "AGPL-3.0",
+      "licenseName": "AGPL-3.0 (일부 파일은 별도 상용 라이선스)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "tegal1337/CiLocks",
+      "vendor": "tegal1337",
+      "category": "tool",
+      "summary": "안드로이드·iOS 잠금 화면과 데이터를 건드리는 모바일 해킹 도구 모음. ADB 셸·스크린샷·저장소 복사 같은 점검 기능을 메뉴로 묶었다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Android",
+        "iOS",
+        "해킹 도구",
+        "잠금 화면"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "TheRook/subbrute",
+      "vendor": "TheRook",
+      "category": "tool",
+      "summary": "빠르고 정확한 서브도메인 열거를 목표로 하는 커뮤니티 프로젝트. 공개 리졸버를 프록시처럼 써서 DNS 속도 제한을 우회한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "서브도메인",
+        "DNS",
+        "무차별 대입",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "tiann/KernelSU",
+      "vendor": "tiann",
+      "category": "tool",
+      "summary": "안드로이드 커널 기반 루팅 솔루션. 커널에서 su 권한을 관리하고 메타모듈·앱 프로필로 시스템 수정을 통제한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Android",
+        "루팅",
+        "커널",
+        "Kotlin"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ticarpi/jwt_tool",
+      "vendor": "ticarpi",
+      "category": "tool",
+      "summary": "JSON 웹 토큰을 시험·변조·크랙하는 보안 툴킷. 서명 검증과 알고리즘 혼동 같은 JWT 취약점을 점검한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "JWT",
+        "인증",
+        "펜테스트",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "topjohnwu/Magisk",
+      "vendor": "topjohnwu",
+      "category": "tool",
+      "summary": "안드로이드 7.0 이상을 커스터마이즈하는 오픈소스 루팅 도구 모음. MagiskSU·모듈·부트 이미지 패치로 시스템 수정을 관리한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Android",
+        "루팅",
+        "부트 이미지",
+        "Kotlin"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "torproject/stem",
+      "vendor": "Tor Project",
+      "category": "backend",
+      "summary": "Tor 컨트롤러와 상호작용하는 파이썬 라이브러리. 회로·이벤트·상태를 파이썬 코드로 다뤄 Tor 기반 도구를 만든다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "Tor",
+        "Python 라이브러리",
+        "제어",
+        "프라이버시"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "trailofbits/algo",
+      "vendor": "Trail of Bits",
+      "category": "backend",
+      "summary": "맹점 없는 기본값으로 개인 WireGuard·IPsec VPN을 클라우드에 세워 주는 Ansible 스크립트. 주요 클라우드 제공자에서 한 번에 설치한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "VPN",
+        "WireGuard",
+        "Ansible",
+        "셀프호스팅"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "trailofbits/skills",
+      "vendor": "Trail of Bits",
+      "category": "tool",
+      "summary": "트레일 오브 비츠가 만든 AI 보조 보안 분석·테스트 스킬 마켓플레이스. Claude Code·Codex에 설치해 취약점 탐지와 감사 워크플로를 붙인다. ※ CC-BY-SA-4.0: 출처 표시·동일 조건 변경허락 의무.",
+      "tags": [
+        "Agent Skill",
+        "보안",
+        "AI 에이전트",
+        "Claude Code"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "trufflesecurity/trufflehog",
+      "vendor": "Truffle Security",
+      "category": "tool",
+      "summary": "Git·S3·파일시스템·CI 등에서 유출된 자격증명을 찾아 실제로 유효한지까지 검증하는 스캐너. API 키·토큰·비밀번호를 발견해 보고한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "시크릿 스캔",
+        "자격증명",
+        "보안",
+        "Go"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "turicas/rows",
+      "vendor": "turicas",
+      "category": "backend",
+      "summary": "어떤 형식의 표 데이터든 불러와 자동으로 타입을 잡아 주는 파이썬 라이브러리. CSV·XLS·SQL 등을 같은 객체로 다루고 로케일·유니코드를 알아서 처리한다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "표 형식 데이터",
+        "CSV",
+        "Python 라이브러리",
+        "변환"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "twelvesec/passcat",
+      "vendor": "TwelveSec",
+      "category": "tool",
+      "summary": "윈도우에 저장된 비밀번호를 로컬에서 뽑아 오는 C/C++ 도구. 파일질라·브라우저 등 여러 프로그램이 저장한 자격증명을 복구한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "비밀번호 복구",
+        "Windows",
+        "포렌식",
+        "C"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ultrafunkamsterdam/nodriver",
+      "vendor": "ultrafunkamsterdam",
+      "category": "tool",
+      "summary": "Undetected-Chromedriver의 공식 후속 비동기 파이썬 브라우저 자동화 라이브러리. 웹드라이버 없이 크롬 DevTools 프로토콜만으로 스크래핑·봇을 돌린다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "브라우저 자동화",
+        "스크래핑",
+        "Python",
+        "CDP"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "ultralytics/ultralytics",
+      "vendor": "Ultralytics",
+      "category": "ai",
+      "summary": "YOLO27·YOLO26·YOLO11·YOLOv8 등 최신 객체 탐지 모델을 제공하는 컴퓨터 비전 프레임워크. 탐지·분할·분류·자세 추정·추적을 한 API로 쓴다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "YOLO",
+        "객체 탐지",
+        "컴퓨터 비전",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "UnaPibaGeek/ctfr",
+      "vendor": "UnaPibaGeek",
+      "category": "tool",
+      "summary": "인증서 투명성 로그를 악용해 HTTPS 사이트의 서브도메인을 뽑아내는 도구. 무차별 대입 없이 공개 로그만으로 하위 도메인을 찾는다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "인증서 투명성",
+        "서브도메인",
+        "OSINT",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "UnkL4b/GitMiner",
+      "vendor": "UnkL4b",
+      "category": "tool",
+      "summary": "GitHub 콘텐츠를 깊이 검색해 민감 정보나 단서를 찾는 고급 마이닝 도구. 코드·커밋·사용자 정보를 정리해 OSINT 조사에 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "GitHub",
+        "OSINT",
+        "크롤링",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "vaguileradiaz/tinfoleak",
+      "vendor": "vaguileradiaz",
+      "category": "tool",
+      "summary": "트위터 계정의 트윗·팔로잉·키워드를 분석해 관계와 관심사를 한눈에 보여 주는 OSINT 도구. 수집한 데이터를 그래프와 통계로 요약한다. ※ CC-BY-SA-4.0: 출처 표시·동일 조건 변경허락 의무.",
+      "tags": [
+        "OSINT",
+        "트위터",
+        "네트워크 분석",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "vinyzu-archive/Botright",
+      "vendor": "Vinyzu",
+      "category": "tool",
+      "summary": "Playwright 위에 올린 봇 탐지 우회·지문 변경·캡차 해결 자동화 프레임워크. 사람처럼 보이게 만드는 확장을 갖춰 스크래핑과 자동화에 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "브라우저 자동화",
+        "Playwright",
+        "봇 우회",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Vinyzu/chrome-fingerprints",
+      "vendor": "Vinyzu",
+      "category": "tool",
+      "summary": "윈도우 크롬에서 수집한 브라우저 지문 1만 개 데이터셋. 압축 JSON과 간단한 API를 제공해 지문 위장 실험에 쓴다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "브라우저 지문",
+        "데이터셋",
+        "Chrome",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "Vinyzu/recognizer",
+      "vendor": "Vinyzu",
+      "category": "ai",
+      "summary": "ultralytics YOLOv8과 CLIP을 활용한 reCAPTCHA 해결 도구. Playwright나 API로 이미지를 넘겨 챌린지를 푼다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "reCAPTCHA",
+        "캡차",
+        "딥러닝",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "WangYihang/Platypus",
+      "vendor": "WangYihang",
+      "category": "tool",
+      "summary": "여러 호스트에 에이전트를 심어 관리하는 오픈소스 호스트 관리 도구. 브라우저에서 터미널·파일 전송·호스트 정보·알림을 다룬다. ※ LGPL-3.0: 동적 링크 등 조건부 사용, 수정분 소스 공개 의무.",
+      "tags": [
+        "서버 관리",
+        "C2",
+        "셸",
+        "Go"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "WiPi-Hunter/PiDense",
+      "vendor": "WiPi-Hunter",
+      "category": "tool",
+      "summary": "라즈베리 파이로 불법 무선 활동을 감시하는 Wi-Fi 위협 탐지기. 가짜 AP와 카르마 공격, 비슷한 SSID를 찾아 알려 준다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "Wi-Fi",
+        "무선 침입 탐지",
+        "라즈베리파이",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "WithSecureLabs/python-exe-unpacker",
+      "vendor": "WithSecureLabs",
+      "category": "tool",
+      "summary": "파이썬으로 만든 EXE를 풀어 바이트코드로 되돌리는 보조 스크립트. PyInstaller 실행 파일에서 원본 스크립트를 꺼내 분석한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "리버스 엔지니어링",
+        "PyInstaller",
+        "언패킹",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "x0rz/tweets_analyzer",
+      "vendor": "x0rz",
+      "category": "tool",
+      "summary": "트위터 프로필의 트윗을 분석해 활동 시간대·언어·사용 기기·위치를 추려 주는 스크립트. 계정의 생활 패턴을 정리한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "트위터",
+        "OSINT",
+        "프로필 분석",
+        "Python"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "xai-org/grok-prompts",
+      "vendor": "xAI",
+      "category": "ai",
+      "summary": "xAI가 공개한 Grok 채팅 어시스턴트와 X·grok.com 기능의 시스템 프롬프트 모음. 버전별 프롬프트를 Jinja 템플릿으로 확인한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "프롬프트",
+        "Grok",
+        "xAI",
+        "Jinja"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "xxmisaoxx/t-rex",
+      "vendor": "xxmisaoxx",
+      "category": "tool",
+      "summary": "코딩 에이전트가 프로그램 동작을 추적하고 근거를 정리하게 돕는 리버스 엔지니어링 스킬. 값·호출·초기화를 따라가며 소스와 바이트 근거로 보고서를 만든다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "리버스 엔지니어링",
+        "코딩 에이전트",
+        "디버깅",
+        "Agent Skill"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "zrax/pycdc",
+      "vendor": "zrax",
+      "category": "tool",
+      "summary": "컴파일된 파이썬 바이트코드를 원래 소스에 가깝게 되돌려 주는 디스어셈블러·디컴파일러. 여러 버전의 파이썬 바이트코드를 지원한다. ※ GPL-3.0: 수정·배포 시 동일 라이선스 소스 공개 의무.",
+      "tags": [
+        "파이썬",
+        "디컴파일러",
+        "바이트코드",
+        "C++"
+      ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
     }
   ]
 }

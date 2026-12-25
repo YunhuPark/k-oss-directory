@@ -113,6 +113,11 @@ export function isCommercialLicense(spdx) {
  * 상업 사용 자체는 되지만, 수정본을 배포하거나 네트워크 서비스로 제공하면
  * 소스 공개 의무가 붙는 카피레프트 라이선스. 상업 무료(조건 거의 없음)와
  * 섞어 보이지 않게 카드에 '소스 공개 조건'으로 따로 표시한다.
+ * - AGPL·GPL·LGPL: 수정본 배포·네트워크 제공 시 같은 라이선스로 소스 공개.
+ * - CC-BY-SA-4.0: 출처 표시 + 동일 조건(ShareAlike) 변경허락 의무.
+ * - 2026-12-25 별표 누락 감사 C3에서 LICENSE 원문으로 확인한 혼합 카피레프트:
+ *   `AGPL-3.0 + MIT`(Cap·HeadlessX 일부 MIT·MPL), `GPL-3.0 + MIT`(serena SolidLSP),
+ *   `BSD + GPL-3.0 + CC-BY-SA-4.0`(sensepost/mana), `GPL-2.0 / LGPL-2.1 / MPL-1.1`(tld 셋 중 선택).
  */
 export const CONDITIONAL_LICENSES = new Set([
   'AGPL-3.0',
@@ -120,11 +125,24 @@ export const CONDITIONAL_LICENSES = new Set([
   'GPL-3.0',
   'LGPL-2.1',
   'LGPL-3.0',
+  'CC-BY-SA-4.0',
+  'AGPL-3.0 + MIT',
+  'AGPL-3.0 + MPL-2.0',
+  'GPL-3.0 + MIT',
+  'BSD + GPL-3.0 + CC-BY-SA-4.0',
+  'GPL-2.0 / LGPL-2.1 / MPL-1.1',
 ]);
+
+// 카피레프트 계열은 버전 표기가 조금씩 달라도(AGPL-3.0-only, GPL-3.0-or-later 등) 조건부로 본다.
+const COPYLEFT_PART = /^(A?GPL|LGPL|CC-BY-SA)(-|$)/;
 
 export function isConditionalLicense(spdx) {
   if (!spdx || typeof spdx !== 'string') return false;
-  return CONDITIONAL_LICENSES.has(spdx);
+  if (CONDITIONAL_LICENSES.has(spdx)) return true;
+  // '+', '/', ',' 또는 AND·OR로 이은 혼합 표기도 한쪽에 카피레프트가 있으면 조건부로 본다.
+  return spdx
+    .split(/\s*(?:\+|\/|,|\bAND\b|\bOR\b)\s*/i)
+    .some((part) => COPYLEFT_PART.test(part.trim()));
 }
 
 export function countHangul(text) {

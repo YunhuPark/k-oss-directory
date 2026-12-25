@@ -73,7 +73,9 @@ test('카탈로그: 모든 항목이 상업 무료이거나 소스 공개 조건
   assert.ok(conditional.length > 0, '조건부 항목 없음');
   for (const repo of conditional) {
     assert.equal(repo.commercialUse, false, `${repo.repo} 조건부인데 상업 무료로 표시`);
-    assert.match(repo.license, /^(A?GPL|LGPL)-/, `${repo.repo} 조건부 라이선스 ${repo.license}`);
+    // 2026-12-25 C3 카피레프트 168개: AGPL·GPL·LGPL 외에 CC-BY-SA-4.0(출처 표시·동일 조건)과
+    // 혼합 카피레프트(`BSD + GPL-3.0 + CC-BY-SA-4.0` 등)도 소스 공개 조건으로 표시한다.
+    assert.match(repo.license, /^(A?GPL|LGPL|CC-BY-SA)-|^BSD \+/, `${repo.repo} 조건부 라이선스 ${repo.license}`);
   }
   // 처음부터 큐레이션해 둔 항목 중에는 보관된 저장소도 있다(카드에 '보관됨' 배지로 표시).
   // 2026-12-22 동기화로 mandiant/commando-vm, 2026-12-24 동기화로 phishai/idn_generator가
@@ -104,12 +106,13 @@ test('카탈로그: 모든 항목에 한국어 한 줄 소개·분류·태그가
   }
 });
 
-test('카탈로그: 별표 873개와 커뮤니티 수집분이 모두 실려 있다', () => {
+test('카탈로그: 별표 1,038개와 커뮤니티 수집분이 모두 실려 있다', () => {
   const via = (name) => curated.repos.filter((repo) => repo.addedVia === name).length;
   // 2026-12-25 별표 누락 감사 C1(표준 라이선스 54개)을 더해 764 → 818개,
   // 이어서 C2(조건부·자체 무료 32개 중 별표 31개)를 더해 818 → 849개,
-  // 이어서 C4(README에만 자유 라이선스 표기 25개 중 24개)를 더해 849 → 873개
-  assert.equal(via('starred'), 873);
+  // 이어서 C4(README에만 자유 라이선스 표기 25개 중 24개)를 더해 849 → 873개,
+  // 이어서 C3(카피레프트 168개 중 별표 165개, Trending 3개)를 더해 873 → 1,038개
+  assert.equal(via('starred'), 1038);
   assert.ok(via('show_hn') + via('lobsters') >= 300, `커뮤니티 ${via('show_hn') + via('lobsters')}개`);
   const inCatalog = new Set(catalog.repos.map((repo) => repo.repo.toLowerCase()));
   const missing = curated.repos.filter((repo) => !inCatalog.has(repo.repo.toLowerCase()));

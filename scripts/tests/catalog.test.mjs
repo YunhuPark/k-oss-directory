@@ -71,6 +71,38 @@ test('isConditionalLicense: AGPL·GPL은 상업 무료가 아니라 소스 공�
   assert.equal(entry.conditionalLicense, true);
 });
 
+test('isConditionalLicense: CC-BY-SA와 혼합 카피레프트도 소스 공개 조건', () => {
+  // 2026-12-25 별표 누락 감사 C3 카피레프트 168개 — AGPL·GPL·LGPL 외에
+  // CC-BY-SA-4.0(출처 표시·동일 조건)과 LICENSE 원문으로 확인한 혼합 카피레프트도 조건부다.
+  for (const license of [
+    'GPL-2.0',
+    'LGPL-2.1',
+    'LGPL-3.0',
+    'CC-BY-SA-4.0',
+    'AGPL-3.0 + MIT',
+    'AGPL-3.0 + MPL-2.0',
+    'GPL-3.0 + MIT',
+    'BSD + GPL-3.0 + CC-BY-SA-4.0',
+    'GPL-2.0 / LGPL-2.1 / MPL-1.1',
+  ]) {
+    assert.equal(isConditionalLicense(license), true, license);
+    assert.equal(isCommercialLicense(license), false, license);
+  }
+  // 상업 무료 라이선스는 조건부로 분류하지 않는다.
+  for (const license of ['MIT', 'Apache-2.0', 'MPL-2.0', 'CC-BY-4.0']) {
+    assert.equal(isConditionalLicense(license), false, license);
+  }
+  const entry = buildEntry({
+    curated: { ...curated, repo: 'jwasham/coding-interview-university', category: 'learn' },
+    repo: { ...repoJson, name: 'coding-interview-university', license: { spdx_id: 'CC-BY-SA-4.0', name: 'Creative Commons Attribution Share Alike 4.0 International' } },
+    readmeText: 'english',
+    rootNames: ['README.md'],
+    now,
+  });
+  assert.equal(entry.commercialUse, false);
+  assert.equal(entry.conditionalLicense, true);
+});
+
 test('isCommercialLicense: OFL-1.1 폰트, CC-BY-4.0, 조건부·자체·모델 라이선스도 상업 무료', () => {
   // Pretendard·D2 Coding처럼 앱·웹에 임베드해 배포해도 되는 글꼴 라이선스
   assert.equal(isCommercialLicense('OFL-1.1'), true);
