@@ -18032,6 +18032,22 @@
         "CLI"
       ],
       "addedAt": "2026-12-25"
+    },
+    {
+      "repo": "lsszz2100/skilltrigger",
+      "vendor": "lsszz2100",
+      "category": "tool",
+      "summary": "Agent Skill(SKILL.md)이 실제로 호출되는지 측정하는 무의존성 Python CLI. 라벨 붙인 질의를 에이전트에 돌려 트리거율·PASS/FAIL·미발동·오발동 목록을 보여 주고, --split·--fail-under·--json으로 CI에 붙인다. 모델 호출 없이 리포트를 미리 보는 오프라인 데모 에이전트도 있다.",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "CLI",
+        "평가",
+        "Claude Code"
+      ],
+      "koreanDocs": true,
+      "addedAt": "2026-12-25",
+      "addedVia": "issue"
     }
   ]
 }

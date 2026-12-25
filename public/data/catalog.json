@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-24T15:40:05.940Z",
   "recentSince": "2026-09-24T15:40:05.940Z",
   "source": "github-api",
-  "count": 1393,
+  "count": 1394,
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -62860,6 +62860,52 @@
       "docker": false,
       "dockerSource": "none",
       "url": "https://github.com/getagentseal/codeburn",
+      "recent": true,
+      "stale": false
+    },
+    {
+      "repo": "lsszz2100/skilltrigger",
+      "name": "skilltrigger",
+      "owner": "lsszz2100",
+      "vendor": "lsszz2100",
+      "category": "tool",
+      "summary": "Agent Skill(SKILL.md)이 실제로 호출되는지 측정하는 무의존성 Python CLI. 라벨 붙인 질의를 에이전트에 돌려 트리거율·PASS/FAIL·미발동·오발동 목록을 보여 주고, --split·--fail-under·--json으로 CI에 붙인다. 모델 호출 없이 리포트를 미리 보는 오프라인 데모 에이전트도 있다.",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "CLI",
+        "평가",
+        "Claude Code"
+      ],
+      "description": "Measure whether an Agent Skill actually triggers: run labelled eval queries through your agent, get trigger rates, PASS/FAIL and false-negative/false-positive lists. Zero dependencies.",
+      "stars": 1,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "Python",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "licenseSource": "github",
+      "commercialUse": true,
+      "conditionalLicense": false,
+      "homepage": null,
+      "pushedAt": "2026-12-24T03:01:58Z",
+      "updatedAt": "2026-12-24T17:40:43Z",
+      "createdAt": "2026-12-23T11:36:09Z",
+      "archived": false,
+      "defaultBranch": "main",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "evals",
+        "prompt-engineering",
+        "skills"
+      ],
+      "koreanDocs": true,
+      "koreanDocsSource": "curated",
+      "docker": false,
+      "dockerSource": "none",
+      "url": "https://github.com/lsszz2100/skilltrigger",
       "recent": true,
       "stale": false
     }

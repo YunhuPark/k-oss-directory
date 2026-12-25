@@ -44,14 +44,16 @@ test('카탈로그: 모든 항목이 상업 무료이거나 소스 공개 조건
     assert.match(repo.license, /^(A?GPL|LGPL)-/, `${repo.repo} 조건부 라이선스 ${repo.license}`);
   }
   // 처음부터 큐레이션해 둔 항목 중에는 보관된 저장소도 있다(카드에 '보관됨' 배지로 표시).
-  // 2026-12-22 동기화로 mandiant/commando-vm이 보관됨으로 바뀌어 6개가 됐다.
-  assert.ok(catalog.repos.filter((repo) => repo.archived).length <= 6, `보관됨 ${catalog.repos.filter((repo) => repo.archived).length}개`);
+  // 2026-12-22 동기화로 mandiant/commando-vm, 2026-12-24 동기화로 phishai/idn_generator가
+  // 보관됨으로 바뀌어 7개가 됐다.
+  assert.ok(catalog.repos.filter((repo) => repo.archived).length <= 7, `보관됨 ${catalog.repos.filter((repo) => repo.archived).length}개`);
   const added = new Set(
     curated.repos.filter((repo) => repo.addedVia).map((repo) => repo.repo.toLowerCase()),
   );
-  // 별표 저장소는 넣을 때 비보관이었어도 상류에서 나중에 보관될 수 있다(2026-12-22 mandiant/commando-vm).
+  // 별표 저장소는 넣을 때 비보관이었어도 상류에서 나중에 보관될 수 있다
+  // (2026-12-22 mandiant/commando-vm, 2026-12-24 phishai/idn_generator).
   // 그런 항목은 카드에 '보관됨' 배지로 표시하고, 제보·커뮤니티 수집분은 새로 넣은 뒤 보관되면 안 된다.
-  const upstreamArchived = new Set(['mandiant/commando-vm']);
+  const upstreamArchived = new Set(['mandiant/commando-vm', 'phishai/idn_generator']);
   const archivedAdded = catalog.repos.filter(
     (repo) => added.has(repo.repo.toLowerCase()) && repo.archived && !upstreamArchived.has(repo.repo.toLowerCase()),
   );
