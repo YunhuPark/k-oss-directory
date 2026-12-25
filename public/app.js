@@ -485,7 +485,7 @@ function judgment(repo) {
       : repo.licenseSource === 'github'
         ? 'GitHub API로 라이선스 실측'
         : repo.licenseSource === 'curated'
-          ? 'LICENSE 원문을 직접 확인한 값'
+          ? 'LICENSE 또는 README 원문을 직접 확인한 값'
           : '라이선스 정보 없음';
 
   const koreanTitle = !repo.koreanDocs

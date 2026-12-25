@@ -11309,20 +11309,6 @@
       "addedVia": "starred"
     },
     {
-      "repo": "techinz/browsers-benchmark",
-      "vendor": "techinz",
-      "category": "tool",
-      "summary": "브라우저 자동화 엔진의 우회율과 성능을 비교하는 벤치마크.",
-      "tags": [
-        "Python",
-        "anti-detect",
-        "antidetect-browser",
-        "automation"
-      ],
-      "addedAt": "2026-11-26",
-      "addedVia": "starred"
-    },
-    {
       "repo": "zhuyifei1999/guppy3",
       "vendor": "zhuyifei1999",
       "category": "tool",
@@ -22504,6 +22490,23 @@
         "바이트코드",
         "C++"
       ],
+      "addedAt": "2026-12-25",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "OlivierLaflamme/Cheatsheet-God",
+      "vendor": "OlivierLaflamme",
+      "category": "learn",
+      "summary": "OSCP·침투 테스트 대비용 치트시트와 참고 링크를 한데 모은 저장소. 권한 상승·익스플로잇 개발·메타스플로이트·모바일 앱 점검 같은 주제를 Cheatsheet 텍스트 파일로 나눠 정리했다. ※ 루트 LICENSE 파일 없음, README 배지에 CC-BY-SA-4.0 표기(출처 표시·동일 조건 변경허락 의무).",
+      "tags": [
+        "보안",
+        "치트시트",
+        "OSCP",
+        "침투 테스트"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "licenseName": "Creative Commons Attribution-ShareAlike 4.0 International (README 배지 표기, LICENSE 파일 없음)",
+      "licenseSource": "curated",
       "addedAt": "2026-12-25",
       "addedVia": "starred"
     }
