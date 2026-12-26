@@ -1,0 +1,70 @@
+name: 스폰서 · 제휴 문의 (AD)
+description: K-OSS Directory 사이트·뉴스레터 슬롯 스폰서, 호스팅 제휴, 기타 협업 문의를 받습니다.
+title: "[문의] "
+labels: ["문의"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        문의 감사합니다. 이 이슈는 공개로 남습니다. 개인 이메일·전화번호·결제 정보는 적지 마세요.
+
+        - 광고·스폰서 문구는 **`AD · 광고`** 표시와 함께, 검색·순위·판정과 무관하게 **별도 슬롯에만** 게재합니다.
+        - 수록·판정(상업 무료·소스 공개 조건·한국어 문서·Docker·MCP·스킬)·정렬은 광고비와 무관합니다.
+        - 외부 링크에는 `rel="sponsored nofollow noopener"`를 붙입니다.
+        - **현재 월 실사용 방문자는 매우 적고**(Cloudflare Web Analytics 2026-12-26 기준, 자동 점검 트래픽 제외 시 사실상 0), 첫 게재는 "얼리 스폰서(무료)"로 시작할 수 있습니다.
+        - 자세한 원칙: [SPONSOR.md](https://github.com/YunhuPark/k-oss-directory/blob/main/SPONSOR.md)
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 문의 유형
+      options:
+        - 스폰서 슬롯 (사이트)
+        - 뉴스레터 스폰서 ("매주 월요일 상업 무료 오픈소스 5선")
+        - 호스팅 제휴 (제휴 링크 제안)
+        - 저장소 도입 사례·기타 협업
+        - 그 외 문의
+    validations:
+      required: true
+
+  - type: input
+    id: who
+    attributes:
+      label: 회사 · 제품 · 채널 이름
+      placeholder: 예) ○○ Cloud / ○○ 오픈소스 팀
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: 대표 링크 (홈페이지·제품 페이지)
+      placeholder: https://
+    validations:
+      required: true
+
+  - type: textarea
+    id: offer
+    attributes:
+      label: 제안 내용
+      description: 어떤 것을 알리고 싶은지, 타깃 사용자는 누구인지 두세 줄로 적어 주세요.
+      placeholder: 예) Docker로 셀프호스팅하는 팀을 타깃으로 한 클라우드 호스팅. 첫 달 무료 크레딧 제공.
+    validations:
+      required: true
+
+  - type: input
+    id: budget
+    attributes:
+      label: 예산 범위 · 기간 (선택)
+      description: 공개 단가가 아직 없어, 예산 범위를 알려 주시면 가능한 조건으로 회신드립니다.
+      placeholder: 예) 월 10만 원 × 1개월 / 무료 얼리 스폰서 가능
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 확인
+      options:
+        - label: 위 표기 원칙(`AD · 광고` 표시, 순위·판정 무왜곡, `rel="sponsored"`)에 동의합니다.
+          required: true
+        - label: 이 문의는 공개 이슈로 남는 것에 동의합니다.
+          required: true
