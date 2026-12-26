@@ -22562,6 +22562,61 @@
       "homepage": "https://healthvietnam.com",
       "addedAt": "2026-12-26",
       "addedVia": "issue"
+    },
+    {
+      "repo": "legalize-kr/legalize-kr",
+      "vendor": "Legalize-KR",
+      "category": "learn",
+      "summary": "대한민국 법령을 Markdown 파일로 정리하고, 개정마다 실제 공포일자를 단 Git commit 이력으로 관리하는 저장소. 민법 조문을 `cat`으로 읽고 `git log`·`git diff`로 개정 이력과 시행령을 비교할 수 있다. ※ 루트 LICENSE 파일 없음. README에 법령 원문은 대한민국 정부 공공저작물, 저장소 구조·메타데이터는 MIT 표기.",
+      "tags": [
+        "법령",
+        "Markdown",
+        "Git",
+        "공공데이터",
+        "한국어"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT (저장소 구조·메타데이터), 법령 원문은 대한민국 정부 공공저작물 (README 표기, LICENSE 파일 없음)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-26",
+      "addedVia": "request"
+    },
+    {
+      "repo": "legalize-kr/admrule-kr",
+      "vendor": "Legalize-KR",
+      "category": "learn",
+      "summary": "대한민국 행정규칙(고시·훈령·예규 등)을 Markdown 파일과 발령일자별 Git commit 이력으로 관리하는 저장소. 공정거래위원회 소비자분쟁해결기준·계속거래 등의 해지·해제 위약금 산정기준처럼 부처별 고시 원문과 개정 이력을 기관 경로별로 찾아볼 수 있다. ※ 루트 LICENSE 파일 없음. README에 행정규칙 원문은 대한민국 정부 공공저작물, 저장소 구조·메타데이터는 MIT 표기.",
+      "tags": [
+        "행정규칙",
+        "고시",
+        "Markdown",
+        "Git",
+        "공공데이터"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT (저장소 구조·메타데이터), 행정규칙 원문은 대한민국 정부 공공저작물 (README 표기, LICENSE 파일 없음)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-26",
+      "addedVia": "request"
+    },
+    {
+      "repo": "legalize-kr/cli-tools",
+      "vendor": "Legalize-KR",
+      "category": "tool",
+      "summary": "한국 법령·판례·행정규칙·자치법규를 GitHub REST API나 로컬 Git 저장소에서 조회하는 Python CLI(legalize)와 MCP 서버(legalize-mcp). 시점을 지정해 조문을 읽고 두 날짜의 개정을 비교하며, --json 출력으로 LLM·에이전트가 바로 쓴다. MIT 또는 Apache-2.0 듀얼 라이선스다.",
+      "tags": [
+        "Python",
+        "CLI",
+        "MCP",
+        "법령",
+        "판례",
+        "행정규칙"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT OR Apache-2.0 (LICENSE-MIT·LICENSE-APACHE 듀얼, pyproject 표기)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-26",
+      "addedVia": "request"
     }
   ]
 }
