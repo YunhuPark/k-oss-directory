@@ -107,9 +107,23 @@ export const SYNONYM_GROUPS = [
   ['벡터', 'vector', '벡터', 'embedding', '임베딩', 'similarity', '유사도'],
 ];
 
+/**
+ * find.mjs 전용 확장 유의어 — 사이트 검색(public/lib/filter.mjs)은 건드리지 않는다.
+ * SYNONYM_GROUPS는 filter.mjs와 똑같아야 정합성 테스트가 통과하므로 여기 따로 둔다.
+ * - 레이트리밋/속도 제한: 한국어 개발 외래어로 자주 묻지만 사이트 사전에 없어 0건이 났다
+ * - 웹훅/webhook, 캐싱/caching, 로깅/logging: 사이트 사전에 빠진 흔한 한국어 개발 외래어
+ *   (인증/auth는 SYNONYM_GROUPS의 '보안' 묶음에 이미 있어 넣지 않는다)
+ */
+export const EXTRA_SYNONYM_GROUPS = [
+  ['레이트리밋', 'rate-limit', 'rate limit', 'ratelimit', 'rate-limiting', 'rate limiting', 'throttle', 'throttling', 'throttler', '속도제한', '속도 제한'],
+  ['웹훅', 'webhook', 'webhooks'],
+  ['캐싱', 'caching', 'cache'],
+  ['로깅', 'logging'],
+];
+
 /** 낱말 → 같은 묶음의 다른 낱말 목록 */
 const SYNONYM_INDEX = new Map();
-for (const group of SYNONYM_GROUPS) {
+for (const group of [...SYNONYM_GROUPS, ...EXTRA_SYNONYM_GROUPS]) {
   for (const term of group) {
     const key = normalize(term);
     const bucket = SYNONYM_INDEX.get(key) ?? new Set();
@@ -966,8 +980,10 @@ function scanExtensions(dir) {
 function readReadme(dir) {
   const candidates = ['README.md', 'README.ko.md', 'README.ko-KR.md', 'Readme.md', 'readme.md', 'README.MD', 'README.txt', 'README'];
   for (const name of candidates) {
+    // 앞부분 12,000자만 읽으면 라이선스 메모 같은 노이즈 섹션이 예산을 다 써 버리므로 40,000자까지 읽고,
+    // 키워드 추출 때 정제한 산문을 다시 12,000자로 자른다.
     const text = readTextIfFile(path.join(dir, name));
-    if (text !== null) return { name, text: text.slice(0, 12_000) };
+    if (text !== null) return { name, text: text.slice(0, 40_000) };
   }
   return null;
 }
@@ -987,6 +1003,80 @@ function extractReadmeLead(text) {
     if (clean.length >= 12) return clip(clean, 180);
   }
   return null;
+}
+
+/** README에서 키워드를 뽑기 전에 걷어내는 노이즈 구간 제목(라이선스 메모·수록 현황·판정 기준·검증 목록·로드맵 등) */
+const NOISE_SECTION_RE = /(라이선스|license|수록|판정|검증|어디서\s*모았나|모은\s*곳|로드맵|roadmap|changelog|변경\s*이력|릴리스|release\s*note|감사|제외\s*목록|뺀\s*것|기여자|contributors|sponsor|후원)/i;
+
+/** 키워드로 세지 않을 흔한 문구 — 낱말 하나가 문맥과 상관없이 기능으로 잡히는 것을 막는다 */
+const KEYWORD_NOISE_PHRASES = [
+  /결제\s*금액/g, // '결제 금액'은 돈을 낸 금액이라는 뜻의 명사구 — PG 기능이 아니다
+  /결제액/g,
+  /한\s*줄\s*요약/g, // 화면 UI 문구
+  /요약\s*(?:칩|카드|표)/g,
+  /요약에\s*(?:표기|적)/g, // '요약에 표기' 같은 안내 문구
+  /문서\s*길이/g, // BM25 설명의 '문서 길이'
+  /한국어\s*문서/g, // 카탈로그가 판정하는 항목 이름
+  /docker\s*판정/gi, // 카탈로그 판정 항목 설명
+  /로그인\s*상태/g, // 'gh 로그인 상태에서' 같은 명령 안내
+  /run\s+workflow/gi, // Actions UI 버튼 이름
+];
+
+/**
+ * README 원문에서 키워드 추출에 쓸 산문만 남긴다.
+ * 코드 블록·인라인 코드·표·URL·경로·저장소명(owner/repo)·파일 이름·접힌 <details>·
+ * 라이선스 메모/수록 현황 같은 노이즈 섹션을 걷어내, 남의 저장소 이름이나 명령어가
+ * 이 프로젝트의 기능 키워드로 되지 않게 한다.
+ */
+export function sanitizeReadmeForKeywords(text) {
+  if (!text) return '';
+  let cleaned = String(text).replace(/\r\n?/g, '\n');
+  // 접힌 <details>…</details> 덩어리(스크린샷 표·수록 목록 등)는 통째로 버린다
+  cleaned = cleaned.replace(/<details\b[\s\S]*?<\/details>/gi, ' ');
+  cleaned = cleaned.replace(/<details\b[\s\S]*$/i, ' ');
+
+  const lines = cleaned.split('\n');
+  const out = [];
+  let fence = null; // { marker, size } — ``` 또는 ~~~
+  let skipping = null; // { level } — 노이즈 섹션 제목의 # 개수
+  for (const line of lines) {
+    if (fence) {
+      const close = line.match(/^\s*(`{3,}|~{3,})\s*$/);
+      if (close && close[1][0] === fence.marker && close[1].length >= fence.size) fence = null;
+      continue;
+    }
+    const open = line.match(/^\s*(`{3,}|~{3,})/);
+    if (open) {
+      fence = { marker: open[1][0], size: open[1].length };
+      continue;
+    }
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (heading) {
+      const level = heading[1].length;
+      if (skipping && level <= skipping.level) skipping = null;
+      if (!skipping && NOISE_SECTION_RE.test(heading[2])) {
+        skipping = { level };
+        continue;
+      }
+    }
+    if (skipping) continue;
+    out.push(line);
+  }
+  cleaned = out.join('\n');
+
+  cleaned = cleaned.replace(/<!--[\s\S]*?-->/g, ' '); // HTML 주석
+  cleaned = cleaned.replace(/<[^>]+>/g, ' '); // 남은 HTML 태그
+  cleaned = cleaned.replace(/^\s*\|.*\|\s*$/gm, ' '); // 마크다운 표 라인
+  cleaned = cleaned.replace(/(`+)([^`\n]*?)\1/g, ' '); // 인라인 코드
+  cleaned = cleaned.replace(/!\[[^\]]*\]\([^)]*\)/g, ' '); // 이미지
+  cleaned = cleaned.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'); // 링크 → 글자만
+  cleaned = cleaned.replace(/\bhttps?:\/\/[^\s)\]}>"'`]+/gi, ' '); // URL
+  // 경로·저장소명: 슬래시로 이어진 ASCII 조각(/api/health, ./foo, soxoj/tiktok-scraper, docs/screenshots/x.png)
+  cleaned = cleaned.replace(/(?:[A-Za-z0-9._-]+\/)+[A-Za-z0-9._-]+/g, ' ');
+  // 확장자가 붙은 파일 이름(API-SPEC-FOR-FRONTEND.md, wrangler.toml …)
+  cleaned = cleaned.replace(/\b[A-Za-z0-9][A-Za-z0-9._-]*\.(?:mjs|cjs|js|jsx|ts|tsx|json|jsonc|md|mdx|toml|ya?ml|py|rs|go|sh|bash|ps1|txt|html?|css|scss|png|jpe?g|gif|svg|webp|ico|sql|lock|log|env|xml|ipynb)\b/gi, ' ');
+  for (const phrase of KEYWORD_NOISE_PHRASES) cleaned = cleaned.replace(phrase, ' ');
+  return cleaned.replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
 }
 
 /** README·설명에서 프로젝트 목적 낱말을 뽑는다(정해진 낱말 사전에 나오는 것만) */
@@ -1011,7 +1101,7 @@ const KEYWORD_VOCAB = {
   ],
 };
 
-function extractKeywords(text) {
+function keywordsInText(text) {
   const lower = String(text ?? '').toLowerCase();
   if (!lower.trim()) return [];
   const found = [];
@@ -1022,6 +1112,15 @@ function extractKeywords(text) {
   for (const word of KEYWORD_VOCAB.ko) {
     if (lower.includes(word)) found.push(word);
   }
+  return found;
+}
+
+/**
+ * 설명(package.json description 등)에서 뽑은 키워드를 먼저, README 산문에서 뽑은 키워드를 뒤에 채운다.
+ * 믿을 수 있는 출처(설명)를 우선하고, 최대 12개로 자른다.
+ */
+function extractKeywords(text, priorityText = '') {
+  const found = [...keywordsInText(priorityText), ...keywordsInText(text)];
   return [...new Set(found)].slice(0, 12);
 }
 
@@ -1209,7 +1308,10 @@ export function analyzeProject(projectDir) {
     if (!description) description = extractReadmeLead(readme.text);
   }
 
-  const keywords = extractKeywords([description ?? '', ...readmeTexts].join('\n'));
+  const keywords = extractKeywords(
+    [description ?? '', ...readmeTexts.map((text) => sanitizeReadmeForKeywords(text).slice(0, 12_000))].join('\n'),
+    [description ?? '', path.basename(dir)].join('\n'),
+  );
 
   const languages = [...languagePoints.entries()]
     .filter(([, points]) => points >= 1.5)
@@ -1291,6 +1393,16 @@ export const SCORE_BONUS = {
 
 /** 검색어 점수와 프로젝트 신호 점수를 합치는 비율 */
 export const PROJECT_BLEND = 0.65;
+
+/** 프레임워크·의존성 신호가 하나도 없을 때 내는 저신뢰 경고 */
+export const LOW_CONFIDENCE_WARNING =
+  '⚠️ 의존성·프레임워크가 없는 프로젝트라 스택만으로 정확도가 낮습니다. --query로 원하는 기능을 지정해 주세요';
+
+/** 저신뢰(키워드만 있는) 프로젝트 검색에서 후보로 남기려면 필요한 서로 다른 키워드 신호 개수 */
+export const MIN_PROJECT_KEYWORD_HITS = 2;
+
+/** 저신뢰 모드에서 한 번에 보여 주는 최대 결과 수 — 5개를 억지로 채우지 않는다 */
+export const LOW_CONFIDENCE_MAX_RESULTS = 3;
 
 function repoLanguageMatches(repoLanguage, wanted) {
   if (!repoLanguage || !wanted) return false;
@@ -1453,8 +1565,11 @@ export function findRepos(repos, options = {}) {
   const qTokens = queryTokens(query);
   const limit = Math.max(1, Math.min(50, Math.floor(Number(top) || 5)));
   const pool = repos.filter((repo) => passesBaseFilters(repo, { category, lang, korean, commercialOnly, includeArchived }));
-  const base = { poolSize: pool.length, candidateCount: 0, matchedCount: 0, results: [] };
-  if (pool.length === 0) return { ...base, mode: qTokens.length > 0 ? 'query' : 'project' };
+  // 프레임워크·의존성 신호가 0개면 언어·README 키워드만으로 순위가 정해져 정확도가 낮다(저신뢰).
+  const hasStackSignal = signals.some((signal) => signal.kind === 'framework' || signal.kind === 'dependency');
+  const lowConfidence = Boolean(project) && qTokens.length === 0 && signals.length > 0 && !hasStackSignal;
+  const base = { poolSize: pool.length, candidateCount: 0, matchedCount: 0, results: [], lowConfidence };
+  if (pool.length === 0) return { ...base, lowConfidence: false, mode: qTokens.length > 0 ? 'query' : 'project' };
 
   // 검색어도 프로젝트 신호도 없으면 스타 순으로 보여 준다(라이브러리 호출용).
   if (qTokens.length === 0 && signals.length === 0) {
@@ -1462,12 +1577,17 @@ export function findRepos(repos, options = {}) {
       .sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1) || String(a.name).localeCompare(String(b.name), 'ko'))
       .slice(0, limit)
       .map((repo) => toResult({ repo, score: Math.log10((repo.stars ?? 0) + 10), signalHits: [], affinity: { kind: 'none' } }, { qTokens, project, includeCopyleft }));
-    return { mode: 'browse', poolSize: pool.length, candidateCount: pool.length, matchedCount: pool.length, results };
+    return { mode: 'browse', poolSize: pool.length, candidateCount: pool.length, matchedCount: pool.length, results, lowConfidence: false };
   }
 
   const index = indexOf(pool);
   const queryExpanded = qTokens.length > 0 ? expandTokens(query) : [];
-  const signalExpanded = signals.map((signal) => ({ ...signal, expanded: expandTokens(signal.term) }));
+  // README에서 주운 키워드 신호는 유의어로 넓히지 않는다 — 'image'→'canvas', 'scraper'→'봇'처럼
+  // 한 낱말이 유의어로 번져 무관한 저장소를 끌어왔다. 검색어(--query)와 프레임워크·의존성 신호만 유의어 확장을 쓴다.
+  const signalExpanded = signals.map((signal) => ({
+    ...signal,
+    expanded: signal.kind === 'keyword' ? [{ term: normalize(signal.term), weight: 1 }] : expandTokens(signal.term),
+  }));
 
   // 프로젝트 신호는 (신호 가중치 × 확장 가중치)의 최댓값으로 낱말마다 한 번만 센다.
   // flutter_riverpod·flutter_map 처럼 flutter_* 의존성이 여럿이면 'flutter' 유의어가 여러 번 더해져
@@ -1541,6 +1661,13 @@ export function findRepos(repos, options = {}) {
       if (contribution > 0) signalHits.push({ term: signal.term, kind: signal.kind, contribution });
     }
 
+    // 저신뢰 모드: 키워드 하나가 우연히 스친 저장소(image→canvas, scraper→'봇')가 1위로 올라오지 못하게
+    // 서로 다른 키워드 신호를 MIN_PROJECT_KEYWORD_HITS개 이상 맞힌 항목만 남긴다.
+    if (lowConfidence) {
+      const keywordHits = signalHits.filter((hit) => hit.kind === 'keyword').length;
+      if (keywordHits < MIN_PROJECT_KEYWORD_HITS) continue;
+    }
+
     const raw = queryScore + blend * projectRaw;
     const affinity = languageAffinity(project?.languages ?? [], repo.language);
     const alreadyUsed = isAlreadyUsed(repo, project);
@@ -1566,12 +1693,14 @@ export function findRepos(repos, options = {}) {
   );
 
   const context = { qTokens, project, includeCopyleft };
+  const shownLimit = lowConfidence ? Math.min(limit, LOW_CONFIDENCE_MAX_RESULTS) : limit;
   return {
     mode,
     poolSize: pool.length,
     candidateCount: candidateIndexes.length,
     matchedCount: scored.length,
-    results: scored.slice(0, limit).map((hit) => toResult(hit, context)),
+    results: scored.slice(0, shownLimit).map((hit) => toResult(hit, context)),
+    lowConfidence,
   };
 }
 
@@ -1657,10 +1786,28 @@ export function formatText(payload) {
           ? ' · 스타 순'
           : '';
   lines.push(`   조건 통과 ${payload.poolSize}개 · 후보 ${payload.candidateCount}개 중 ${payload.results.length}개 표시${modeNote}`);
+  if (payload.lowConfidence) {
+    lines.push(LOW_CONFIDENCE_WARNING);
+    lines.push(
+      `   프레임워크·의존성 신호가 없어 프로젝트 키워드 ${MIN_PROJECT_KEYWORD_HITS}개 이상 일치하는 항목만 최대 ${LOW_CONFIDENCE_MAX_RESULTS}개까지 참고 후보로 표시합니다.`,
+    );
+  }
   lines.push('');
 
   if (payload.results.length === 0) {
-    lines.push('결과가 없습니다. --korean·--category·--lang 필터를 빼거나 --include-copyleft·--include-archived, 더 짧은 --query를 시도해 보세요.');
+    lines.push('결과가 없습니다.');
+    if (payload.poolSize === 0) {
+      lines.push('현재 필터 조건에 맞는 저장소가 카탈로그에 없습니다 — --korean·--category·--lang 필터를 빼 보세요.');
+    } else if (payload.lowConfidence) {
+      lines.push(`카탈로그에 프로젝트 키워드 ${MIN_PROJECT_KEYWORD_HITS}개 이상 일치하는 저장소가 없습니다 — 영문 키워드나 상위 개념으로 --query를 바꿔 보세요.`);
+    } else {
+      lines.push('카탈로그에 해당 어휘로 일치하는 저장소가 없습니다 — 영문 키워드나 상위 개념으로 --query를 바꿔 보세요.');
+    }
+    const suggestions = (payload.project?.keywords ?? []).slice(0, 3);
+    if (suggestions.length > 0) {
+      lines.push(`프로젝트 스택 참고 제안: ${suggestions.map((word) => `--query "${word}"`).join(' · ')}`);
+    }
+    lines.push('필터 완화: --korean·--category·--lang 빼기 · --include-copyleft · --include-archived · 더 짧은 --query');
     return `${lines.join('\n')}\n`;
   }
 
@@ -1871,6 +2018,7 @@ export async function run(argv = [], { stdout = process.stdout, stderr = process
     poolSize: found.poolSize,
     candidateCount: found.candidateCount,
     matchedCount: found.matchedCount,
+    lowConfidence: Boolean(found.lowConfidence),
     warnings: loaded.warnings,
     results: found.results,
   };

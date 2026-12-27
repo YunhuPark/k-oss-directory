@@ -9,6 +9,10 @@ import { fileURLToPath } from 'node:url';
 
 import {
   DEFAULT_CATALOG_URL,
+  EXTRA_SYNONYM_GROUPS,
+  LOW_CONFIDENCE_MAX_RESULTS,
+  LOW_CONFIDENCE_WARNING,
+  MIN_PROJECT_KEYWORD_HITS,
   SCORE_BONUS,
   SYNONYM_GROUPS,
   SYNONYM_WEIGHT,
@@ -26,6 +30,7 @@ import {
   projectSignals,
   queryTokens,
   run,
+  sanitizeReadmeForKeywords,
   scoreRepo,
   synonymsOf,
   validateCatalog,
@@ -450,6 +455,122 @@ test('projectSignals: 프레임워크 > 의존성 > 키워드 가중치, 같은 
   assert.equal(signals.filter((signal) => signal.term === 'fastapi').length, 1);
 });
 
+test('README 정제: 코드 블록·인라인 코드·표·URL·경로·owner/repo·라이선스 메모가 키워드로 새지 않는다', (t) => {
+  const readme = [
+    '# Demo App',
+    '',
+    '다회권 환급액을 계산해 주는 웹 앱입니다.',
+    '',
+    '## 엔드포인트',
+    '',
+    '| 메서드 | 경로 |',
+    '|---|---|',
+    '| `GET /api/health` | 상태 확인 |',
+    '',
+    '- 확인: `GET /api/health` · `npx wrangler login` · `image=masked.jpg`',
+    '- URL: https://example.com/api/health · https://github.com/soxoj/tiktok-scraper',
+    '',
+    '```bash',
+    'npx wrangler login',
+    'curl https://example.com/api/health',
+    'docker run image',
+    '```',
+    '',
+    '## 라이선스 메모',
+    '',
+    '`Stirling-Tools/Stirling-PDF`·`MoonshotAI/Kimi-Audio`·`soxoj/tiktok-scraper`를 비교했다.',
+    '결제 흐름과 medical health, PDF OCR, docker, mobile 앱을 봤다.',
+    '',
+    '## 폴더 구조',
+    '',
+    '```',
+    'src/ratelimit.js',
+    'public/sw.js',
+    '```',
+    '',
+    '이 서비스는 결제 금액과 받은 횟수를 넣으면 기준 금액을 알려 줍니다.',
+  ].join('\n');
+  const cleaned = sanitizeReadmeForKeywords(readme);
+  assert.match(cleaned, /다회권 환급액/, '산문은 남는다');
+  assert.ok(!/wrangler|curl|docker run/.test(cleaned), '코드 블록 내용은 사라진다');
+  assert.ok(!/api\/health|https?:\/\//.test(cleaned), '경로·URL은 사라진다');
+  assert.ok(!/tiktok-scraper|Stirling-PDF|Kimi-Audio/.test(cleaned), 'owner/repo는 사라진다');
+  assert.ok(!/Stirling|Kimi|mobile|PDF|OCR|medical|health/.test(cleaned), '라이선스 메모 섹션은 통째로 빠진다');
+  assert.ok(!/결제\s*금액/.test(cleaned), "'결제 금액' 명사구는 지운다");
+
+  const dir = tempDir(t);
+  writeFixture(dir, {
+    'package.json': JSON.stringify({ name: 'demo-app', description: '피부 다회권 환급 계산을 돕는 모바일 웹 앱', dependencies: {} }),
+    'README.md': readme,
+  });
+  const project = analyzeProject(dir);
+  assert.equal(project.keywords[0], '모바일', 'description에서 뽑은 키워드를 먼저 둔다');
+  for (const bad of ['health', 'login', 'image', 'pdf', 'ocr', 'audio', 'docker', 'medical', 'mobile', '결제']) {
+    assert.ok(!project.keywords.includes(bad), `${bad}가 키워드로 새면 안 된다: ${project.keywords.join(',')}`);
+  }
+  assert.deepEqual(project.keywords, ['모바일']);
+});
+
+test('find 전용 확장 유의어: 레이트리밋 ↔ rate limit·ratelimit·throttle·속도 제한, 웹훅·캐싱은 사이트 사전과 분리한다', () => {
+  // 의도: SYNONYM_GROUPS는 public/lib/filter.mjs와 똑같이 두고(정합성 테스트), find.mjs만의 확장은 EXTRA_SYNONYM_GROUPS에 둔다.
+  assert.ok(!SYNONYM_GROUPS.some((group) => group.includes('레이트리밋')), '사이트 사전은 건드리지 않는다');
+  assert.ok(EXTRA_SYNONYM_GROUPS.some((group) => group.includes('레이트리밋')));
+  const rate = synonymsOf('레이트리밋');
+  for (const term of ['rate limit', 'rate-limit', 'ratelimit', 'throttle', '속도 제한']) assert.ok(rate.includes(term), term);
+  assert.ok(synonymsOf('웹훅').includes('webhook'));
+  assert.ok(synonymsOf('캐싱').includes('cache'));
+  assert.ok(synonymsOf('인증').includes('auth'), '인증/auth는 이미 사이트 사전에 있다');
+
+  const rateLimited = repo({ repo: 'ex/rate-limit-tool', name: 'rate-limit-tool', summary: 'API rate limit middleware', tags: ['rate-limit'], description: 'rate limit middleware' });
+  const throttled = repo({ repo: 'ex/throttle-tool', name: 'throttle-tool', summary: '요청 throttle 처리 라이브러리', tags: ['throttle'] });
+  const unrelated = repo({ repo: 'ex/photo-tool', name: 'photo-tool', summary: '사진 편집 도구', tags: ['photo'] });
+  const found = findRepos([rateLimited, throttled, unrelated], { query: '레이트리밋', top: 5 });
+  assert.deepEqual(new Set(found.results.map((r) => r.repo)), new Set(['ex/rate-limit-tool', 'ex/throttle-tool']));
+  assert.ok(found.results.every((r) => r.matchedReason.includes("'레이트리밋'→")), found.results.map((r) => r.matchedReason).join(' | '));
+
+  const webhook = repo({ repo: 'ex/webhook-kit', name: 'webhook-kit', summary: '웹훅 수신 서버 도구', tags: ['webhook'] });
+  const foundWebhook = findRepos([webhook, unrelated], { query: '웹훅', top: 5 });
+  assert.deepEqual(foundWebhook.results.map((r) => r.repo), ['ex/webhook-kit']);
+});
+
+test('저신뢰 경고: 의존성·프레임워크가 없는 프로젝트는 키워드 2개 이상 일치 항목만 최대 3개 보여 준다', () => {
+  const noStackProject = {
+    dir: '/virtual/no-deps',
+    languages: ['JavaScript'],
+    frameworks: [],
+    frameworkTerms: [],
+    frameworkDeps: [],
+    dependencies: [],
+    keywords: ['image', 'pdf'],
+    description: '의존성 없는 정적 도구',
+    files: ['package.json', 'README.md'],
+  };
+  const oneKeyword = repo({ repo: 'ex/image-only', name: 'image-only', summary: '이미지 도구', tags: ['image'], description: 'image tool' });
+  const twoKeywords = repo({ repo: 'ex/pdf-image-tool', name: 'pdf-image-tool', summary: 'PDF·이미지 변환', tags: ['pdf', 'image'], description: 'pdf image tool' });
+  const found = findRepos([oneKeyword, twoKeywords], { project: noStackProject, top: 5 });
+  assert.equal(found.lowConfidence, true);
+  assert.deepEqual(found.results.map((r) => r.repo), ['ex/pdf-image-tool'], '키워드 1개만 우연히 맞은 저장소는 뺀다');
+  assert.ok(found.results.length <= LOW_CONFIDENCE_MAX_RESULTS);
+
+  const many = Array.from({ length: 5 }, (_, i) => repo({ repo: `ex/both-${i}`, name: `both-${i}`, summary: 'PDF 이미지 둘 다', tags: ['pdf', 'image'], stars: 100 + i }));
+  const capped = findRepos(many, { project: noStackProject, top: 5 });
+  assert.equal(capped.lowConfidence, true);
+  assert.equal(capped.results.length, LOW_CONFIDENCE_MAX_RESULTS, '저신뢰 모드에서는 최대 3개까지만 표시');
+  assert.ok(capped.results.every((r) => r.matchedReason.includes('프로젝트 신호:')));
+  assert.ok(MIN_PROJECT_KEYWORD_HITS >= 2);
+
+  // 의존성 신호가 하나라도 있으면 저신뢰가 아니다(예: devDependency wrangler)
+  const withDep = { ...noStackProject, dependencies: ['wrangler'] };
+  const depFound = findRepos([oneKeyword, twoKeywords], { project: withDep, top: 5 });
+  assert.equal(depFound.lowConfidence, false);
+  const depSingle = findRepos([oneKeyword], { project: withDep, top: 5 });
+  assert.ok(depSingle.results.some((r) => r.repo === 'ex/image-only'), '스택 신호가 있으면 키워드 1개 일치도 후보');
+
+  // 검색어가 있으면 저신뢰 모드가 아니다
+  const withQuery = findRepos([oneKeyword], { project: noStackProject, query: 'image', top: 5 });
+  assert.equal(withQuery.lowConfidence, false);
+});
+
 /* ════════════════════════════════════════════════════════════════════
  * 3. 순위 매기기 (findRepos)
  * ════════════════════════════════════════════════════════════════════ */
@@ -841,8 +962,55 @@ test('formatText: 결과 0개면 완화 옵션을 안내한다', () => {
     results: [],
   });
   assert.match(text, /결과가 없습니다/);
+  assert.match(text, /카탈로그에 해당 어휘로 일치하는 저장소가 없습니다 — 영문 키워드나 상위 개념으로 --query를 바꿔 보세요/);
   assert.match(text, /--include-copyleft/);
   assert.match(text, /캐시/);
+
+  // 저신뢰 프로젝트에서 0건이면 필터를 빼라는 말만 하지 않고 키워드 기준 미달을 짚어 준다
+  const lowText = formatText({
+    mode: 'project',
+    lowConfidence: true,
+    project: { dir: '/virtual/x', languages: ['JavaScript'], frameworks: [], dependencies: [], keywords: ['pdf', '이미지'], description: null, files: ['README.md'] },
+    query: null,
+    filters: { top: 5, category: null, lang: null, korean: false, commercialOnly: false, includeCopyleft: false, includeArchived: false },
+    catalog: { source: 'cache', url: null, generatedAt: null, count: 8 },
+    poolSize: 3,
+    candidateCount: 3,
+    matchedCount: 0,
+    results: [],
+  });
+  assert.ok(lowText.includes(LOW_CONFIDENCE_WARNING), lowText);
+  assert.match(lowText, /프로젝트 키워드 2개 이상 일치하는 저장소가 없습니다/);
+  assert.match(lowText, /프로젝트 스택 참고 제안: --query "pdf" · --query "이미지"/);
+});
+
+test('run(): 의존성 없는 프로젝트는 저신뢰 경고를 출력하고, 검색어 0건이면 어휘 불일치 안내와 스택 제안을 보여 준다', async (t) => {
+  const dir = tempDir(t);
+  const catalogPath = path.join(dir, 'catalog.json');
+  const pdfImage = repo({ repo: 'ex/pdf-image-tool', name: 'pdf-image-tool', summary: 'PDF·이미지 변환', tags: ['pdf', 'image'] });
+  const imageOnly = repo({ repo: 'ex/image-only', name: 'image-only', summary: '이미지 도구', tags: ['image'] });
+  writeFileSync(catalogPath, JSON.stringify(makeCatalog([pdfImage, imageOnly])));
+  const projectDir = path.join(dir, 'pdf-doc-demo');
+  writeFixture(projectDir, {
+    'package.json': JSON.stringify({ name: 'demo', description: '의존성 없는 작은 도구' }),
+    'README.md': '# Demo\n\nPDF와 이미지를 바꿔 주는 도구입니다.\n',
+  });
+  const low = await execCli(['--project', projectDir, '--catalog', catalogPath, '--top', '5']);
+  assert.equal(low.code, 0, low.err);
+  assert.ok(low.out.includes(LOW_CONFIDENCE_WARNING), low.out);
+  assert.match(low.out, /^1\. ex\/pdf-image-tool/m);
+  assert.ok(!low.out.includes('ex/image-only'), '키워드 1개 우연 일치는 저신뢰 모드에서 뺀다');
+
+  const lowJson = await execCli(['--project', projectDir, '--catalog', catalogPath, '--json']);
+  assert.equal(lowJson.code, 0, lowJson.err);
+  assert.equal(JSON.parse(lowJson.out).lowConfidence, true);
+
+  const zero = await execCli(['--project', projectDir, '--query', '없는낱말xyz', '--catalog', catalogPath]);
+  assert.equal(zero.code, 0, zero.err);
+  assert.match(zero.out, /결과가 없습니다/);
+  assert.match(zero.out, /카탈로그에 해당 어휘로 일치하는 저장소가 없습니다 — 영문 키워드나 상위 개념으로 --query를 바꿔 보세요/);
+  assert.match(zero.out, /프로젝트 스택 참고 제안: --query "pdf" · --query "이미지"/);
+  assert.match(zero.out, /--include-copyleft/);
 });
 
 test('실제 프로세스 실행: JSON 출력은 stdout만으로 파싱되고, 도움말·오류의 종료 코드가 맞다', (t) => {
