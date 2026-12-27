@@ -6,6 +6,8 @@ on:
     - cron: '17 21 * * *'
   workflow_dispatch:
   push:
+    # main에서만. 제한이 없으면 검토 전 브랜치를 올리는 것만으로 라이브 사이트에 배포된다.
+    branches: [main]
     paths:
       - 'data/repos.json'
       - 'public/**'

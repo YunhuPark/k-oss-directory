@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -11194,18 +11194,21 @@
       "addedVia": "starred"
     },
     {
-      "repo": "niivue/niivue",
-      "vendor": "niivue",
+      "repo": "niivue/mono",
+      "vendor": "NiiVue",
       "category": "frontend",
-      "summary": "의료 영상(NIfTI)을 웹에서 보는 뷰어.",
+      "summary": "의료 영상(NIfTI 등)을 브라우저에서 보는 뷰어. WebGPU로 그리고 안 되면 WebGL2로 바꾼다. 기존 niivue/niivue는 2027-01-15에 보관되고 개발은 이 저장소에서 이어진다.",
       "tags": [
         "TypeScript",
-        "image",
-        "nifti",
-        "niivue"
+        "의료 영상",
+        "NIfTI",
+        "WebGPU"
       ],
       "addedAt": "2026-11-26",
-      "addedVia": "starred"
+      "addedVia": "starred",
+      "license": "BSD-2-Clause",
+      "licenseName": "BSD 2-Clause \"Simplified\" License",
+      "licenseSource": "curated"
     },
     {
       "repo": "kazhala/InquirerPy",
@@ -22615,6 +22618,92 @@
       "licenseName": "MIT OR Apache-2.0 (LICENSE-MIT·LICENSE-APACHE 듀얼, pyproject 표기)",
       "licenseSource": "curated",
       "addedAt": "2026-12-26",
+      "addedVia": "request"
+    },
+    {
+      "repo": "fleaflet/flutter_map",
+      "vendor": "fleaflet",
+      "category": "frontend",
+      "summary": "플러터 앱에 지도를 넣는 라이브러리. 특정 지도 업체에 묶이지 않아 OpenStreetMap 등 원하는 타일을 골라 쓰고, 모바일·웹·데스크톱에서 같은 코드로 돈다.",
+      "tags": [
+        "Flutter",
+        "지도",
+        "OpenStreetMap",
+        "Dart"
+      ],
+      "license": "BSD-3-Clause",
+      "licenseName": "BSD 3-Clause License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-27",
+      "addedVia": "request"
+    },
+    {
+      "repo": "note11g/flutter_naver_map",
+      "vendor": "note11g",
+      "category": "frontend",
+      "summary": "네이버 지도를 플러터 앱에 넣는 플러그인. 마커·카메라·현재 위치를 Dart 코드로 다룬다. 네이버 클라우드 플랫폼의 지도 인증 키가 필요하다.",
+      "tags": [
+        "Flutter",
+        "지도",
+        "네이버 지도",
+        "Dart"
+      ],
+      "license": "BSD-3-Clause",
+      "licenseName": "BSD 3-Clause (LICENSE 원문 확인)",
+      "licenseSource": "curated",
+      "koreanDocs": true,
+      "addedAt": "2026-12-27",
+      "addedVia": "request"
+    },
+    {
+      "repo": "snakers4/silero-vad",
+      "vendor": "Silero",
+      "category": "ai",
+      "summary": "소리에서 사람이 말하는 구간만 찾아내는 작은 음성 구간 감지(VAD) 모델. 배경 소음이 있는 녹음에서 무음 자르기나 음성 인식 전처리에 쓴다.",
+      "tags": [
+        "Python",
+        "VAD",
+        "음성 구간 감지",
+        "음성"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-27",
+      "addedVia": "request"
+    },
+    {
+      "repo": "pyannote/pyannote-audio",
+      "vendor": "pyannote",
+      "category": "ai",
+      "summary": "누가 언제 말했는지 나눠 주는 화자 분리 파이썬 도구. ※ 코드는 MIT, 사전 학습 모델은 Hugging Face에서 이용 조건 동의와 토큰이 필요하다.",
+      "tags": [
+        "Python",
+        "화자 분리",
+        "음성",
+        "PyTorch"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-27",
+      "addedVia": "request"
+    },
+    {
+      "repo": "EmergeTools/Pow",
+      "vendor": "Emerge Tools",
+      "category": "frontend",
+      "summary": "SwiftUI 앱에 전환·변화 효과를 더하는 라이브러리. 화면이 나타나고 값이 바뀔 때의 움직임을 한 줄로 붙인다.",
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "애니메이션",
+        "iOS"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-27",
       "addedVia": "request"
     }
   ]
