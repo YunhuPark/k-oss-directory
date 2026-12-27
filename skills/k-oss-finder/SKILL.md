@@ -26,6 +26,7 @@ skills/k-oss-finder/
 3. 스크립트 결과에 없는 오픈소스를 덧붙이고 싶으면 "K-OSS 카탈로그에는 없음"이라고 밝히고, 별도로 웹에서 확인하지 않은 것은 추천 목록에 넣지 않는다.
 4. 결과의 `summary` 끝에 `※ ...` 주의 문구가 있으면(조건부 라이선스·출처 표시 조건 등) 추천 문장에 그대로 옮긴다.
 5. 사용자 프로젝트 폴더가 분명하지 않으면 한 번만 묻는다. 대화 중인 프로젝트가 있으면 그 폴더를 `--project`로 넘긴다.
+6. **의존성이 거의 없거나 출력에 저신뢰 경고(`⚠️ 의존성·프레임워크가 없는 프로젝트라 스택만으로 정확도가 낮습니다...`)가 뜨면, 그 결과를 그대로 추천하지 말고 반드시 사용자 목적을 반영한 `--query`로 다시 검색한다.** 저신뢰 모드의 결과는 프로젝트 키워드 2개 이상이 우연히 맞은 '참고 후보'일 뿐이다.
 
 ## 워크플로 (4단계)
 
@@ -38,6 +39,8 @@ node ~/.claude/skills/k-oss-finder/scripts/find.mjs --project . --top 5
 ```
 
 출력 맨 위의 `📦 프로젝트:`(언어 · 프레임워크·라이브러리 · 의존성 · 키워드 · 설명)가 감지 결과다. 사용자에게 이 요약을 한두 줄로 보여 주고 이어 간다.
+
+키워드는 README 산문에서만 뽑는다 — 코드 블록·인라인 코드·표·URL·경로·`owner/repo`·파일 이름·접힌 `<details>`·라이선스 메모/수록 현황 섹션은 걷어내고, `package.json`의 `description`에서 나온 키워드를 먼저 둔다. 그래도 README 문장에서 나온 일반 낱말이 섞일 수 있으므로, `⚠️ 의존성·프레임워크가 없는 프로젝트라...` 경고가 보이면 그 프로젝트는 프레임워크·의존성 신호가 없다는 뜻이다 — 스택만의 결과는 믿지 말고 2단계에서 사용자 목적을 `--query`에 꼭 넣는다.
 
 ### 2단계 — 사용자 요구와 결합해 검색
 
@@ -62,9 +65,9 @@ node ~/.claude/skills/k-oss-finder/scripts/find.mjs --project . --query "문서 
 | `--catalog <path>` | 로컬 `catalog.json` 사용(오프라인) |
 | `--json` | 아래 필드를 담은 JSON을 출력(결과를 기계적으로 다시 다룰 때) |
 
-`--json` 결과의 각 항목: `repo`, `name`, `url`, `stars`, `language`, `license`, `commercialUse`, `conditionalLicense`, `koreanDocs`, `recent`, `pushedAt`, `summary`, `category`, `score`, `alreadyUsed`, `matchedReason`.
+`--json` 결과의 최상위에는 `lowConfidence`(저신뢰 경고 대상이면 `true`)와 `warnings`가 있다. 각 항목: `repo`, `name`, `url`, `stars`, `language`, `license`, `commercialUse`, `conditionalLicense`, `koreanDocs`, `recent`, `pushedAt`, `summary`, `category`, `score`, `alreadyUsed`, `matchedReason`.
 
-결과가 비거나 부족하면: `--korean`·`--category`·`--lang` 필터를 빼고, `--include-copyleft`를 붙이고, `--query`를 더 짧게 바꿔 다시 돌린다. 그래도 없으면 카탈로그에 없다고 솔직히 말한다.
+결과가 0개이면: `카탈로그에 해당 어휘로 일치하는 저장소가 없습니다 — 영문 키워드나 상위 개념으로 --query를 바꿔 보세요` 안내와 `프로젝트 스택 참고 제안: --query "..."`을 그대로 보여 주고, 제안된 키워드나 영문 표기로 다시 검색한다. 그래도 비거나 부족하면 `--korean`·`--category`·`--lang` 필터를 빼고, `--include-copyleft`를 붙이고, `--query`를 더 짧게 바꿔 다시 돌린다. 그래도 없으면 카탈로그에 없다고 솔직히 말한다.
 
 ### 3단계 — 추천 전에 확인
 
@@ -97,7 +100,8 @@ node ~/.claude/skills/k-oss-finder/scripts/find.mjs --project . --query "문서 
 
 - "왜 맞나"는 `matchedReason`을 줄여 쓰고, 사용자의 요구(`--query`)와 어떻게 이어지는지 한 줄 덧붙인다.
 - 소스 공개 조건 저장소는 `**AGPL-3.0 — 소스 공개 조건(네트워크 서비스로 제공 시 소스 공개)**`처럼 정확한 라이선스명과 조건을 적는다.
-- 결과가 0개이면 "K-OSS Directory에서 조건에 맞는 것을 찾지 못했다"고 말하고 어떤 필터를 뺐을 때 무엇이 나오는지 제안한다.
+- 결과가 0개이면 "K-OSS Directory에서 조건에 맞는 것을 찾지 못했다"고 말하고, 출력의 어휘 불일치 안내·프로젝트 스택 참고 제안·필터 완화 방법을 그대로 전한다.
+- 저신뢰 경고가 뜬 결과를 굳이 보여 줄 때는 "의존성·프레임워크 신호가 없어 키워드만으로 고른 참고 후보"라고 밝히고 최대 3개만 다룬다. 그런데도 사용자 목적과 맞아 보이면 `--query`로 다시 검색해 확인한다.
 
 ## 실제 실행 예시
 
@@ -130,12 +134,18 @@ $ node ~/.claude/skills/k-oss-finder/scripts/find.mjs --project ./doc-bot --quer
 | 증상 | 대처 |
 |---|---|
 | `--project`가 아무것도 못 찾음 | 매니페스트(`package.json` 등)나 README가 없는 폴더다. `--query`만으로 검색하라고 안내한다 |
-| 결과 0개 | 필터(`--korean`·`--category`·`--lang`)를 빼고, `--include-copyleft`·`--include-archived`, 더 짧은 `--query`로 재시도 |
+| `⚠️ 의존성·프레임워크가 없는 프로젝트라...` 저신뢰 경고 | 의존성·프레임워크 신호가 0개다. 결과를 그대로 추천하지 말고 사용자 목적을 `--query`에 넣어 반드시 다시 검색한다 |
+| 결과 0개 | 출력의 "카탈로그에 해당 어휘로 일치하는 저장소가 없습니다" 안내를 따져, `프로젝트 스택 참고 제안`의 키워드·영문 키워드·상위 개념으로 `--query`를 바꾼다. 그래도 없으면 필터(`--korean`·`--category`·`--lang`)를 빼고, `--include-copyleft`·`--include-archived`, 더 짧은 `--query`로 재시도 |
 | 라이브 카탈로그 실패 | 6시간 캐시나 오래된 캐시로 계속 동작한다(경고가 stderr에 찍힘). 캐시도 없으면 `--catalog`로 로컬 `catalog.json` 경로를 준다 |
 | Node가 없다 | Node 20 이상이 필요하다고 알려 준다. `find.mjs`는 다른 패키지를 쓰지 않는다 |
 
 ## 검색 규칙 메모
 
 - `public/lib/filter.mjs`(사이트 검색)와 같은 유의어 사전(58묶음)·토큰화(하이픈·밑줄·슬래시·공백 분리)·BM25 필드 가중치(이름 10 > 저장소 8 > 태그 5 > 분류 4 > 토픽·만든 곳·소개 3 > 원문 설명 2 > 언어 1.5)를 쓴다.
-- `find.mjs`만의 보정: 영문 3글자 이하 낱말(`rag`·`mcp`·`pdf`·`map` 등)은 이름·저장소 경로에서만 부분 일치를 보고(`fastmcp`⊃`mcp`), 요약·설명·태그에서는 낱말 경계에서만 맞춘다(`rag`⊃`storage` 방지).
+- `find.mjs`만의 보정:
+  - **확장 유의어(`EXTRA_SYNONYM_GROUPS`)** — 사이트 사전은 그대로 두고 find.mjs에만 4묶음을 더한다: `레이트리밋`↔`rate limit`·`ratelimit`·`rate-limit`·`throttle`·`속도 제한`, `웹훅`↔`webhook`, `캐싱`↔`cache`, `로깅`↔`logging`. (`인증`↔`auth`는 사이트 사전에 이미 있다.)
+  - 영문 3글자 이하 낱말(`rag`·`mcp`·`pdf`·`map` 등)은 이름·저장소 경로에서만 부분 일치를 보고(`fastmcp`⊃`mcp`), 요약·설명·태그에서는 낱말 경계에서만 맞춘다(`rag`⊃`storage` 방지).
+  - **README 키워드 정제** — 코드 블록·인라인 코드·표·URL·경로·`owner/repo`·파일 이름·`<details>`·라이선스 메모/수록 현황/판정 기준/검증/로드맵 섹션을 걷어낸 산문에서만 키워드를 뽑고, `description`·폴더 이름 키워드를 먼저 둔다. `결제 금액`·`문서 길이` 같은 명사구도 키워드로 세지 않는다.
+  - 프로젝트 키워드 신호는 유의어로 넓히지 않는다(`image`→`canvas`, `scraper`→`봇` 같은 번짐 방지). 검색어(`--query`)와 프레임워크·의존성 신호만 유의어 확장을 쓴다.
+  - **저신뢰 모드** — `--query` 없이 프레임워크·의존성 신호가 0개면 경고를 내고, 서로 다른 키워드 신호 2개 이상을 맞힌 항목만 최대 3개까지 참고 후보로 표시한다.
 - 배율: 언어 일치 ×1.20(유사 ×1.10), 최근 3개월 푸시 ×1.10, 상업 무료 ×1.15, 소스 공개 조건 ×0.80(`--include-copyleft`면 없음), 보관됨 ×0.50, 이미 의존성에 있는 라이브러리 ×0.50.
