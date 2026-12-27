@@ -5,7 +5,7 @@
   "description": "글로벌 인디 개발자·한국 팀이 만든 실무 오픈소스를 한 화면에서 비교하는 큐레이션 디렉토리",
   "type": "module",
   "scripts": {
-    "test": "node --test scripts/tests/*.test.mjs",
+    "test": "node --test scripts/tests/*.test.mjs skills/k-oss-finder/scripts/*.test.mjs",
     "sync": "node scripts/sync_repos.mjs",
     "seed": "node scripts/seed_from_gh.mjs",
     "serve": "node scripts/serve.mjs"
