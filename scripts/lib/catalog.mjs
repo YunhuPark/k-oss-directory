@@ -208,6 +208,19 @@ function ownerOf(fullName = '') {
   return { owner, name };
 }
 
+/**
+ * 태그·토픽 정리: 빈 값과 앞뒤가 하이픈으로 잘린 값은 버린다.
+ * ayghri/i-have-adhd의 원본 GitHub 토픽 'claude-'처럼 토픽을 잘라 붙인 값이 카탈로그
+ * 태그·토픽으로 들어와 검색에 찌꺼기로 남지 않게 한다. 'claude-code-plugin'·'c++'처럼
+ * 안쪽에 하이픈·기호가 있는 정상 값은 그대로 둔다.
+ */
+export function sanitizeTags(values) {
+  if (!Array.isArray(values)) return [];
+  return values
+    .map((value) => (typeof value === 'string' ? value.trim() : ''))
+    .filter((value) => value.length > 0 && !value.startsWith('-') && !value.endsWith('-'));
+}
+
 /** 조회에 실패한 저장소: 큐레이션 정보만으로 최소 항목을 만든다(사이트에서 사라지지 않게). */
 export function buildStaleEntry(curated, now) {
   const { owner, name } = ownerOf(curated.repo);
@@ -218,7 +231,7 @@ export function buildStaleEntry(curated, now) {
     vendor: curated.vendor,
     category: curated.category,
     summary: curated.summary,
-    tags: curated.tags ?? [],
+    tags: sanitizeTags(curated.tags ?? []),
     description: '',
     stars: null,
     forks: null,
@@ -250,7 +263,8 @@ export function buildStaleEntry(curated, now) {
 export function buildEntry({ curated, repo, readmeText, rootNames, now, previous = null }) {
   const { owner, name } = ownerOf(curated.repo);
   // GraphQL 일괄 조회는 토픽을 가져오지 않는다(노드 수 절약). 이전 값이 있으면 재사용한다.
-  const topics = Array.isArray(repo.topics) ? repo.topics : (previous?.topics ?? []);
+  // 원본 GitHub 토픽에 섞인 잘린 값('claude-' 등)은 어느 경로로 들어오든 거른다.
+  const topics = sanitizeTags(Array.isArray(repo.topics) ? repo.topics : (previous?.topics ?? []));
   // 이전 카탈로그가 있으면 한국어 문서·Docker 판정을 재사용한다. README와 루트 목록을
   // 저장소마다 다시 받으면 Actions 토큰 한도(시간당 1,000회)를 넘기기 때문이다.
   // 큐레이션 수동 값이 있으면 그쪽이 우선하고, 신규 저장소는 readmeText로 새로 판정한다.
@@ -278,7 +292,7 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now, previous
     vendor: curated.vendor,
     category: curated.category,
     summary: curated.summary,
-    tags: curated.tags ?? [],
+    tags: sanitizeTags(curated.tags ?? []),
     description: repo.description ?? '',
     stars: Number.isFinite(repo.stargazers_count) ? repo.stargazers_count : null,
     forks: Number.isFinite(repo.forks_count) ? repo.forks_count : null,

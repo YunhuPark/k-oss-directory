@@ -136,6 +136,22 @@ test('카탈로그: 모든 항목에 한국어 한 줄 소개·분류·태그가
   }
 });
 
+test('카탈로그: 태그·토픽에 빈 값이나 앞뒤가 하이픈으로 잘린 값(claude- 등)이 없다', () => {
+  // ayghri/i-have-adhd의 원본 GitHub 토픽 'claude-'처럼 잘린 값이 태그·토픽에 남지 않게 한다.
+  const malformed = (value) =>
+    typeof value !== 'string' || value.trim() !== value || value === '' || value.startsWith('-') || value.endsWith('-');
+  const badCatalog = catalog.repos.flatMap((repo) =>
+    [...(repo.tags ?? []), ...(repo.topics ?? [])]
+      .filter(malformed)
+      .map((value) => `${repo.repo}: ${JSON.stringify(value)}`),
+  );
+  assert.deepEqual(badCatalog, []);
+  const badCurated = curated.repos.flatMap((repo) =>
+    (repo.tags ?? []).filter(malformed).map((value) => `${repo.repo}: ${JSON.stringify(value)}`),
+  );
+  assert.deepEqual(badCurated, []);
+});
+
 test('카탈로그: 별표 1,038개와 커뮤니티 수집분이 모두 실려 있다', () => {
   const via = (name) => curated.repos.filter((repo) => repo.addedVia === name).length;
   // 2026-12-25 별표 누락 감사 C1(표준 라이선스 54개)을 더해 764 → 818개,
