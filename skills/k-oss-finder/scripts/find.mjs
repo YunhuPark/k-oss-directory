@@ -552,7 +552,7 @@ export async function loadCatalog({
       warnings.push(`캐시 파일을 무시합니다: ${error.message}`);
     }
   }
-  const cacheFresh = cached !== null && cacheMtime !== null && now() - cacheMtime < ttlMs;
+  const cacheFresh = cached !== null && cacheMtime !== null && ttlMs > 0 && now() - cacheMtime < ttlMs; // 파일 시각이 now()보다 조금 앞설 수 있어 TTL 0을 따로 본다
 
   if (!refresh && cacheFresh) {
     return { catalog: cached, source: 'cache', path: cachePath, url, fetchedAt: new Date(cacheMtime).toISOString(), warnings };

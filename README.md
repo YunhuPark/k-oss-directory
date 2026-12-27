@@ -32,11 +32,11 @@ https://github.com/user-attachments/assets/16a8df87-aa09-4ad4-adfe-f3b13acfa962
 
 ## 수록 현황
 
-**1,692개 저장소** — 상업 무료 1,520개(조건부·자체·모델 라이선스 32개와 README에만 자유 라이선스를 표기한 24개 포함, 요약에 `※` 주의 문구) · 소스 공개 조건 172개(AGPL·GPL·LGPL·CC-BY-SA-4.0·혼합 카피레프트, 169개 전부 요약에 `※` 주의 문구)입니다. 한국어 문서 110 · Docker 276 · 최근 3개월 푸시 1,137 · MCP·스킬 264 · 보관됨 7 (2026-12-25 별표 누락 감사 C3 카피레프트 168개 추가, 2026-12-26 마무리 정비로 404 `techinz/browsers-benchmark` 제거·`OlivierLaflamme/Cheatsheet-God` 소스 공개 조건 수록, 2026-12-26 이슈 #14·#15·#16 제보 3건 수록, 2026-12-26 `legalize-kr` 3종 수록, 메타데이터는 2026-12-26 동기화 기준).
+**1,697개 저장소** — 상업 무료 1,525개(조건부·자체·모델 라이선스 32개와 README에만 자유 라이선스를 표기한 24개 포함, 요약에 `※` 주의 문구) · 소스 공개 조건 172개(AGPL·GPL·LGPL·CC-BY-SA-4.0·혼합 카피레프트, 169개 전부 요약에 `※` 주의 문구)입니다. 한국어 문서 111 · Docker 276 · 최근 3개월 푸시 1,137 · MCP·스킬 264 · 보관됨 7 (2026-12-25 별표 누락 감사 C3 카피레프트 168개 추가, 2026-12-26 마무리 정비로 404 `techinz/browsers-benchmark` 제거·`OlivierLaflamme/Cheatsheet-God` 소스 공개 조건 수록, 2026-12-26 이슈 #14·#15·#16 제보 3건 수록, 2026-12-26 `legalize-kr` 3종 수록, 2026-12-27 `niivue/niivue` → `niivue/mono` 교체와 지도·음성·SwiftUI 5개 수록, 메타데이터는 2026-12-26 동기화 기준).
 
 | 분류 | 프론트엔드 | AI·데이터 | 백엔드·인프라 | 개발 도구 | 학습·자료 | 합계 |
 |---|---|---|---|---|---|---|
-| 저장소 | 145 | 344 | 160 | 930 | 113 | 1,692 |
+| 저장소 | 148 | 346 | 160 | 930 | 113 | 1,697 |
 
 ### 어디서 모았나
 
@@ -282,6 +282,7 @@ Pages 프로젝트 `k-oss-directory`는 Git 연결이 아닌 **직접 업로드*
 - [x] 마무리 정비: GitHub 조회 404가 된 `techinz/browsers-benchmark` 제거(별표 목록에서도 사라짐) · `OlivierLaflamme/Cheatsheet-God`(README 배지 CC-BY-SA-4.0)를 `소스 공개 조건`으로 수록 · 보관됨 검증을 숫자 상한(`<= 7`)에서 이름 목록(7개) 기반으로 개편(상류에서 새로 보관된 항목은 실패 대신 경고로 알림) → 1,686개(상업 무료 1,514 · 소스 공개 조건 172), 한국어 문서 104, Docker 276, 최근 3개월 푸시 1,131, `MCP · 스킬` 261개, 보관됨 7 (2026-12-26)
 - [x] 이슈 #14·#15·#16 제보 3건 검증 후 수록: `lsszz2100/grok-builders-kit`(MIT·한국어 README·stdio MCP 서버, AI·데이터) · `lsszz2100/barohae`(MIT·한국어 README·Windows 데스크톱 AI 위젯, AI·데이터) · `healthvietnam/healthvietnam.com`(CC-BY-4.0·한국어 포함 15개 언어 건강 디렉터리·5개 SKILL.md·Remote MCP 12개 도구, 학습·자료) → 1,689개(상업 무료 1,514 → 1,517 · 소스 공개 조건 172), 한국어 문서 104 → 107, Docker 276, 최근 3개월 푸시 1,131 → 1,134, `MCP · 스킬` 261 → 263개, 보관됨 7 (2026-12-26)
 - [x] 사용자 승인한 `legalize-kr` 3종 검증 후 수록: `legalize-kr/legalize-kr`(대한민국 법령 Markdown·공포일자별 Git 이력, ★1,651, README에 원문 공공저작물·구조 MIT 표기 → `curated`, 학습·자료) · `legalize-kr/admrule-kr`(행정규칙 Markdown·발령일자별 Git 이력, ★78, 같은 라이선스 표기 → `curated`, 학습·자료) · `legalize-kr/cli-tools`(법령·판례·행정규칙·자치법규 조회 Python CLI·MCP 서버 `legalize-mcp`, ★16, LICENSE-MIT·LICENSE-APACHE 듀얼(README는 MIT, pyproject는 MIT OR Apache-2.0) → `curated`, 개발 도구) → 1,692개(상업 무료 1,517 → 1,520 · 소스 공개 조건 172), 한국어 문서 107 → 110, Docker 276, 최근 3개월 푸시 1,134 → 1,137, `MCP · 스킬` 263 → 264개, 보관됨 7 (2026-12-26)
+- [x] 내 프로젝트 전수 대조(2026-12-27)에서 비어 있던 분야 보강: `fleaflet/flutter_map`·`note11g/flutter_naver_map`(플러터 지도) · `snakers4/silero-vad`(음성 구간 감지) · `pyannote/pyannote-audio`(화자 분리) · `EmergeTools/Pow`(SwiftUI 효과). 라이선스는 각 LICENSE 원문 확인, 별표 등 수치는 다음 동기화가 채움
 - [ ] 태그 클릭 탐색, 상세 정적 페이지(`/r/{owner}/{repo}`), OG 이미지
 - [ ] 주간 인기순 (스타 증가량 스냅샷)
 
