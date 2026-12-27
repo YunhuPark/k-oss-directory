@@ -66,6 +66,8 @@ const el = {
   stats: document.getElementById('catalog-stats'),
   detail: document.getElementById('detail'),
   detailInner: document.getElementById('detail-inner'),
+  aiUseOpen: document.getElementById('ai-use-open'),
+  aiModal: document.getElementById('ai-use'),
   reportLink: document.getElementById('report-link'),
   themeToggle: document.getElementById('theme-toggle'),
   themeLabel: document.getElementById('theme-label'),
@@ -604,7 +606,12 @@ function openDetail(repoName) {
 }
 
 async function copyCommand(button) {
-  const command = button.dataset.copy ?? '';
+  // 상세 모달의 '빠른 시작'은 data-copy를 쓰고, 'AI로 쓰기' 모달은 같은 단계 안에 보이는 <code> 글자를 그대로 복사한다.
+  const command =
+    button.dataset.copy ??
+    (button.closest('section, .copy-row')?.querySelector('code')?.textContent.trim() ?? '');
+  const label = button.dataset.label || '복사';
+  const copiedLabel = button.dataset.copiedLabel || '복사됨';
   const legacyCopy = () => {
     const area = document.createElement('textarea');
     area.value = command;
@@ -631,15 +638,15 @@ async function copyCommand(button) {
     }
     if (!done && !legacyCopy()) throw new Error('clipboard unavailable');
     button.dataset.copied = 'true';
-    button.textContent = '복사됨';
+    button.textContent = copiedLabel;
     setTimeout(() => {
       button.dataset.copied = 'false';
-      button.textContent = '복사';
+      button.textContent = label;
     }, 1600);
   } catch (error) {
     button.textContent = '복사 실패';
     setTimeout(() => {
-      button.textContent = '복사';
+      button.textContent = label;
     }, 1600);
   }
 }
@@ -780,6 +787,29 @@ function bindEvents() {
 
   el.detail.addEventListener('close', () => {
     el.detailInner.innerHTML = '';
+  });
+
+  el.aiUseOpen.addEventListener('click', () => {
+    if (el.aiModal.open) return;
+    // 지난번에 내려 둔 스크롤 위치가 남지 않게 맨 위(1번 항목)부터 보여 준다.
+    el.aiModal.querySelector('.detail-body').scrollTop = 0;
+    el.aiModal.showModal();
+    el.aiModal.querySelector('[data-close]')?.focus();
+  });
+
+  el.aiModal.addEventListener('click', (event) => {
+    if (event.target === el.aiModal) el.aiModal.close();
+    if (event.target.closest('[data-close]')) el.aiModal.close();
+    const copyButton = event.target.closest('.copy-button');
+    if (copyButton) copyCommand(copyButton);
+  });
+
+  // 잠시 뒤 글자가 돌아오기 전에 모달을 닫아도 '복사됨 ✓'가 남지 않게 한다.
+  el.aiModal.addEventListener('close', () => {
+    for (const button of el.aiModal.querySelectorAll('.copy-button')) {
+      button.dataset.copied = 'false';
+      button.textContent = button.dataset.label || '복사';
+    }
   });
 
   window.addEventListener('hashchange', () => {

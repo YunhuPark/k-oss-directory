@@ -320,7 +320,7 @@ a:hover {
 
 .search-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 6px;
   align-items: stretch;
 }
@@ -440,7 +440,8 @@ a:hover {
 .sort-menu {
   position: absolute;
   top: calc(100% + 6px);
-  right: 0;
+  /* 모바일에서는 정렬 버튼이 목록 왼쪽 끝이라 메뉴도 왼쪽 기준으로 펼친다(음수 left 로 화면 밖으로 나가지 않게). */
+  left: 0;
   z-index: 30;
   width: max-content;
   min-width: max(100%, 172px);
@@ -1547,6 +1548,128 @@ a:hover {
   opacity: 0.9;
 }
 
+/* ── AI로 쓰기: 복사 모달 ─────────────────
+   검색창·정렬·필터와 같은 높이·모서리로 맞춰 첫 화면에 한 줄로 선다.
+   눈에 띄어야 하는 CTA라서 파랑(accent) 계열만 입힌다. */
+.ai-use-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.ai-use-button:hover {
+  border-color: var(--accent);
+}
+
+.ai-use-icon {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+}
+
+.ai-modal {
+  width: min(640px, calc(100vw - 24px));
+  max-width: min(640px, calc(100vw - 24px));
+}
+
+.ai-modal-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ai-modal-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ai-step + .ai-step {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ai-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ai-step-title {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.ai-copy {
+  flex: 0 0 auto;
+  min-width: 66px;
+}
+
+.ai-step-num {
+  color: var(--accent);
+}
+
+.ai-step-tag {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ai-step-desc {
+  margin: 4px 0 9px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.ai-step-desc strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ai-asterisk {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ai-modal-note {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 11px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
 /* ── 560px 이상 ───────────────────────── */
 @media (min-width: 560px) {
   .search-row {
@@ -1573,6 +1696,12 @@ a:hover {
   .sort {
     flex: 0 0 auto;
     min-width: 152px;
+  }
+
+  /* 한 줄로 놓인 뒤에는 정렬 버튼 오른쪽 끝에 메뉴를 맞춘다. */
+  .sort-menu {
+    left: auto;
+    right: 0;
   }
 
   .sort-trigger {
@@ -1603,6 +1732,16 @@ a:hover {
 
   .detail-actions {
     padding: 13px 20px calc(13px + env(safe-area-inset-bottom));
+  }
+
+  .ai-use-button {
+    height: 46px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .ai-modal-note {
+    padding: 12px 20px calc(13px + env(safe-area-inset-bottom));
   }
 }
 
