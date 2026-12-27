@@ -157,6 +157,18 @@
               <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
             </svg>
           </button>
+          <button
+            class="ai-use-button"
+            id="ai-use-open"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="ai-use"
+          >
+            <svg class="ai-use-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M8 1.5l1.5 5 5 1.5-5 1.5L8 14.5l-1.5-5-5-1.5 5-1.5z" fill="currentColor" />
+            </svg>
+            <span>AI로 쓰기</span>
+          </button>
         </div>
 
         <p class="field-label tabs-label" aria-hidden="true">CATEGORY</p>
@@ -226,6 +238,84 @@
 
     <dialog id="detail" class="detail" aria-labelledby="detail-title">
       <div class="detail-shell" id="detail-inner"></div>
+    </dialog>
+
+    <dialog id="ai-use" class="detail ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-use-title">
+      <div class="detail-shell">
+        <div class="detail-head">
+          <span class="ai-modal-mark" aria-hidden="true">
+            <svg viewBox="0 0 16 16" focusable="false">
+              <path d="M8 1.5l1.5 5 5 1.5-5 1.5L8 14.5l-1.5-5-5-1.5 5-1.5z" fill="currentColor" />
+            </svg>
+          </span>
+          <div class="detail-heading">
+            <p class="detail-vendor">클릭 한 번으로 복사</p>
+            <h2 class="detail-title" id="ai-use-title">AI로 쓰기</h2>
+          </div>
+          <button class="detail-close" type="button" data-close aria-label="닫기">✕</button>
+        </div>
+        <div class="detail-body">
+          <section class="ai-step" aria-labelledby="ai-step-web">
+            <div class="ai-step-head">
+              <h3 class="ai-step-title" id="ai-step-web">
+                <span class="ai-step-num" aria-hidden="true">①</span> 웹·코드창 대화창
+                <span class="ai-step-tag">설치 없이 바로</span>
+              </h3>
+              <button class="copy-button ai-copy" type="button" data-copied-label="복사됨 ✓">복사</button>
+            </div>
+            <p class="ai-step-desc">
+              클로드·챗GPT 웹은 물론 Claude Code·Cursor·Codex 코드창에서도 가볍게 1~2번 쓸 때 그대로 붙여넣으세요.
+              <strong>내 프로젝트</strong>만 한 줄로 바꾸면 됩니다.
+            </p>
+            <div class="copy-row">
+              <code>아래 K-OSS Directory 카탈로그를 참고해서 내 프로젝트에 맞는 오픈소스 3~5개를 추천해 줘.
+카탈로그: https://k-oss-directory.pages.dev/data/catalog.json
+내 프로젝트: [여기에 무엇을 만들고 있는지, 쓰는 기술을 한 줄로 적어 주세요]
+조건: 상업 무료 우선, 보관됨 제외, 라이선스·별표·최근 푸시·GitHub 링크는 카탈로그 값 그대로 적어 줘.</code>
+            </div>
+          </section>
+
+          <section class="ai-step" aria-labelledby="ai-step-chat">
+            <div class="ai-step-head">
+              <h3 class="ai-step-title" id="ai-step-chat">
+                <span class="ai-step-num" aria-hidden="true">②</span> 클로드코드 대화창
+                <span class="ai-step-tag">터미널 안 열고 설치</span>
+              </h3>
+              <button class="copy-button ai-copy" type="button" data-copied-label="복사됨 ✓">복사</button>
+            </div>
+            <p class="ai-step-desc">
+              터미널 없이 대화창에 한 문장만 붙여넣으면 스킬이 설치됩니다. 매번 자주 쓸 땐 스킬 설치가 훨씬 빠르고
+              토큰을 아끼며, 5단계(코드 파악→축 분해→재질의→<span class="ai-asterisk">※</span> 라이선스 검증)가 같은
+              품질로 돌아갑니다.
+            </p>
+            <div class="copy-row">
+              <code>https://github.com/YunhuPark/k-oss-directory 에서 k-oss-finder 스킬 전역 설치해 줘</code>
+            </div>
+          </section>
+
+          <section class="ai-step" aria-labelledby="ai-step-term">
+            <div class="ai-step-head">
+              <h3 class="ai-step-title" id="ai-step-term">
+                <span class="ai-step-num" aria-hidden="true">③</span> 개발자 터미널
+                <span class="ai-step-tag">한 줄 설치</span>
+              </h3>
+              <button class="copy-button ai-copy" type="button" data-copied-label="복사됨 ✓">복사</button>
+            </div>
+            <p class="ai-step-desc">
+              터미널이 익숙하면 이 한 줄로 스킬을 설치합니다(②와 같은 스킬). 자주 쓸 땐 훨씬 빠르고 토큰을 아끼며,
+              5단계(코드 파악→축 분해→재질의→<span class="ai-asterisk">※</span> 라이선스 검증)가 같은 품질로
+              돌아갑니다.
+            </p>
+            <div class="copy-row">
+              <code>npx -y skills add YunhuPark/k-oss-directory -g -a claude-code -y</code>
+            </div>
+          </section>
+        </div>
+        <p class="ai-modal-note">
+          가볍게 1~2번은 1번(URL 복붙), 자주 쓸 땐 2번(스킬 설치)이 빠르고 토큰을 아껴요. 카탈로그는 매일 자동 갱신되며
+          도입 전 라이선스 주의(※)를 확인하세요.
+        </p>
+      </div>
     </dialog>
 
     <script type="module" src="./app.js"></script>
