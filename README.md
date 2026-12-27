@@ -109,6 +109,7 @@ scripts/
   serve.mjs                  # 로컬 미리보기 서버
   ui_check.mjs               # 360/1280 헤드리스 브라우저 검증 + 스크린샷
   tests/                     # node --test 단위 테스트
+skills/k-oss-finder/         # AI 에이전트 스킬 — 프로젝트를 읽고 맞는 오픈소스를 찾는 CLI (SKILL.md · scripts/find.mjs · find.test.mjs)
 docs/workflows/sync.yml      # 일일 동기화 워크플로 (.github/workflows로 옮기면 활성화)
 .github/ISSUE_TEMPLATE/submit-repo.yml   # 저장소 제보 폼
 PRD.md                       # 기획서 (화면·데이터 모델·아키텍처·로드맵)
@@ -130,6 +131,41 @@ node --test scripts/tests/*.test.mjs    # 단위 테스트
 ```bash
 node scripts/seed_from_gh.mjs
 ```
+
+## AI 에이전트에서 쓰기 · k-oss-finder 스킬
+
+Claude Code 같은 코딩 에이전트에게 "내 프로젝트에 맞는 오픈소스 찾아줘"라고 하면, 현재 프로젝트(`package.json`·`pyproject.toml`·`requirements.txt`·`Cargo.toml`·`go.mod`·`pubspec.yaml`·`README.md`)를 먼저 읽고 이 카탈로그(1,692개)에서 상업 무료·최근 3개월 푸시·언어 일치까지 따져 상위 3~5개를 근거와 함께 골라 주는 스킬입니다(`skills/k-oss-finder/`). Node 20 이상이면 되고 설치할 패키지는 없습니다.
+
+**스킬로 설치 — `npx skills add`**
+
+```bash
+npx skills add YunhuPark/k-oss-directory
+```
+
+**직접 설치 — `~/.claude/skills/k-oss-finder` (Claude Code 전역)**
+
+```bash
+git clone --depth 1 https://github.com/YunhuPark/k-oss-directory.git /tmp/k-oss-directory
+mkdir -p ~/.claude/skills
+cp -r /tmp/k-oss-directory/skills/k-oss-finder ~/.claude/skills/k-oss-finder
+```
+
+Windows PowerShell:
+
+```powershell
+git clone --depth 1 https://github.com/YunhuPark/k-oss-directory.git "$env:TEMP\k-oss-directory"
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force "$env:TEMP\k-oss-directory\skills\k-oss-finder" "$env:USERPROFILE\.claude\skills\k-oss-finder"
+```
+
+**설치 없이 바로 실행**
+
+```bash
+node skills/k-oss-finder/scripts/find.mjs --project . --query "MCP 서버" --top 5
+node skills/k-oss-finder/scripts/find.mjs --project . --top 5 --json
+```
+
+카탈로그는 `https://k-oss-directory.pages.dev/data/catalog.json`을 OS 임시 폴더에 6시간 캐시합니다(`--refresh`로 강제 갱신, `--catalog <path>`로 로컬 파일 사용). 옵션 전체와 추천 형식은 [`skills/k-oss-finder/SKILL.md`](skills/k-oss-finder/SKILL.md)에 있습니다.
 
 ## 저장소 추가·수정
 
@@ -198,7 +234,7 @@ node scripts/seed_from_gh.mjs
 
 ## 검증
 
-- **단위 테스트 73개** (`scripts/tests/`) — 라이선스 판정(OFL-1.1·CC-BY-4.0·조건부·자체·모델 라이선스, CC-BY-SA-4.0·혼합 카피레프트 소스 공개 조건 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 1,038개 포함)**, **보관됨 이름 목록(알던 보관됨 7개는 그대로 보관 상태인지 실패로 확인하고, 목록에 없는 새 보관 항목은 실패 대신 경고 목록으로 알림)**
+- **단위 테스트 109개** (`scripts/tests/` 73개 + `skills/k-oss-finder/scripts/find.test.mjs` 36개 — k-oss-finder: filter.mjs 정합성(유의어 사전·토큰화·확장·BM25 점수·AND 매칭), 프로젝트 분석(package.json·pyproject.toml·requirements.txt·Cargo.toml·go.mod·pubspec.yaml·README), 검색어 AND·부분 일치 확대, 3글자 이하 영문 경계 보정, 보관됨 제외/감점, 상업 무료 우선·`--commercial-only`·`--include-copyleft`, 언어 일치·유사 가산, 최근 푸시 가산, 이미 의존성에 있는 라이브러리 감점, 카탈로그 라이브/6시간 캐시/`--refresh`/오래된 캐시 폴백, CLI 종료 코드 0·1·2, 실제 프로세스 실행) — 기존 73개: 라이선스 판정(OFL-1.1·CC-BY-4.0·조건부·자체·모델 라이선스, CC-BY-SA-4.0·혼합 카피레프트 소스 공개 조건 포함), 한국어/Docker 판정, 말일 보정, 실패 시 직전 값 유지, 스키마 검증, **유의어 검색(`화면` → UI·프론트엔드)**, **BM25 필드 가중치·관련도 정렬**, 토큰 검색(`k-ui-ux` → `k-style-ui-ux`), 24개 페이지 나누기, 검색·필터·정렬, **MCP·스킬 판별(토픽·이름·소개 문구, 일반 플러그인 프레임워크 제외, `mcpSkill` 수동 값 우선)**, **수록 데이터 불변식(1,300개 이상·중복 0·상업 무료 또는 소스 공개 조건 표시·별표 1,038개 포함)**, **보관됨 이름 목록(알던 보관됨 7개는 그대로 보관 상태인지 실패로 확인하고, 목록에 없는 새 보관 항목은 실패 대신 경고 목록으로 알림)**
 - **헤드리스 브라우저 180개 항목** — 360px·1280px, 라이트·다크에서 첫 화면 구성(제목 → 검색 → 정렬·필터 → 카테고리 → 카드), **첫 화면 24개 렌더 · `더 보기` 1회 48개 · 끝까지 눌러 전체 1,692개 · 버튼 숨김**, **첫 화면·스크롤한 카드의 GitHub 아바타 실제 로드(`img.complete && naturalWidth > 0`)**, **1,692개를 펼쳐도 이미지 요청 실패 0**, **`화면` 검색이 UI·프론트엔드 항목을 관련도 순으로 표시**, **`k-ui-ux` 검색이 `k-style-ui-ux`를 표시**, **`MCP · 스킬` 칩(264개 중 24개·카드 배지·`#f=mcp` 해시 복원·`한국어 문서`와 AND)**, **정렬 커스텀 드롭다운(열기·선택·화살표/Escape/바깥 클릭·해시 복원)**, **글자에 맞춘 칩 폭과 카드 높이 균일**, **상세 모달(README 한 줄·OPEN ISSUES 천 단위 쉼표·`MCP · 스킬` 배지·공식 사이트/README 버튼·모바일에서 `GitHub 열기` 고정)**, 푸터 수록 현황 한 줄, 세부 필터 접힘/펼침, 카테고리 필 칩, 가로 넘침 0, 검색·필터 AND·정렬, 테마 토글·저장, 대비 4.5:1, 해시 복원, 키보드 조작, 콘솔 오류 0, 접근성 이름·터치 타깃
 
 ```bash
