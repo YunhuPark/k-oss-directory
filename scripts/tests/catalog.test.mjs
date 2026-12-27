@@ -13,6 +13,7 @@ import {
   isConditionalLicense,
   isRecent,
   monthsAgo,
+  sanitizeTags,
 } from '../lib/catalog.mjs';
 
 const curated = {
@@ -512,4 +513,42 @@ test('buildEntry: GitHub이 NOASSERTION으로 읽으면 이전 라이선스를 �
   });
   assert.equal(entry.license, 'MIT');
   assert.equal(entry.commercialUse, true);
+});
+
+test('sanitizeTags: 빈 값과 앞뒤가 하이픈으로 잘린 태그·토픽만 빼고 정상 값은 그대로 둔다', () => {
+  assert.deepEqual(sanitizeTags(['Python', 'adhd', 'claude-', '-broken', ' ', '', null]), ['Python', 'adhd']);
+  // 안쪽 하이픈·기호가 있는 정상 태그는 건드리지 않는다.
+  assert.deepEqual(sanitizeTags(['claude-code-plugin', 'c++', '.net', '한국어 태그']), [
+    'claude-code-plugin',
+    'c++',
+    '.net',
+    '한국어 태그',
+  ]);
+  assert.deepEqual(sanitizeTags(undefined), []);
+});
+
+test('buildEntry: 원본 GitHub 토픽·큐레이션 태그에 섞인 잘린 값(claude-)은 카탈로그에서 뺀다', () => {
+  // ayghri/i-have-adhd의 원본 GitHub 토픽에 'claude-'가 실제로 있어 자동 동기화로 들어온다.
+  const entry = buildEntry({
+    curated: { ...curated, tags: ['Python', 'adhd', 'claude-', 'claude-code-plugin'] },
+    repo: { ...repoJson, topics: ['adhd', 'claude-', 'claude-code-plugin'] },
+    readmeText: '',
+    rootNames: [],
+    now,
+  });
+  assert.deepEqual(entry.tags, ['Python', 'adhd', 'claude-code-plugin']);
+  assert.deepEqual(entry.topics, ['adhd', 'claude-code-plugin']);
+});
+
+test('buildEntry: 이전 카탈로그에서 재사용하는 토픽도 잘린 값은 거른다', () => {
+  const previous = { license: 'MIT', licenseName: 'MIT License', licenseSource: 'github', topics: ['adhd', 'claude-', 'claude-skills'] };
+  const entry = buildEntry({
+    curated,
+    repo: { ...repoJson, topics: undefined },
+    readmeText: undefined,
+    rootNames: undefined,
+    now,
+    previous,
+  });
+  assert.deepEqual(entry.topics, ['adhd', 'claude-skills']);
 });

@@ -15586,7 +15586,6 @@
       "tags": [
         "Python",
         "adhd",
-        "claude-",
         "claude-code-plugin"
       ],
       "description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
@@ -15607,7 +15606,6 @@
       "defaultBranch": "main",
       "topics": [
         "adhd",
-        "claude-",
         "claude-code-plugin",
         "claude-skills",
         "developer-tools",
