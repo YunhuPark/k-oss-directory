@@ -145,6 +145,33 @@ export function isConditionalLicense(spdx) {
     .some((part) => COPYLEFT_PART.test(part.trim()));
 }
 
+/**
+ * 비영리·연구 전용(상업 사용 금지) 라이선스. 2026-12-28 사용자 승인으로 수록하되
+ * 상업 무료(commercialUse)로는 절대 분류하지 않는다. 화면에는 기존 조건 배지
+ * (`소스 공개 조건` 자리)로 표시하고, 요약 끝에 '※ 비상업 전용' 주의 문구를 적는다.
+ * - CC-BY-NC-4.0·CC-BY-NC-SA-3.0·CC-BY-NC-3.0: 출처 표시·비상업 조건, 상업 이용 금지.
+ * - NPOSL-3.0: 비영리 오픈소스 라이선스(비영리 목적만 허용).
+ * - Qwen Research License: 연구·평가 목적만 무료, 상업 사용은 별도 라이선스.
+ * - MiniMax Non-Commercial: 비상업 무료, 상업 사용은 사전 서면 허락.
+ * - DrissionPage Non-Commercial: 개인·비영리 학습 목적만 허용.
+ * - Custom NC License: 비상업 목적만 허용.
+ */
+export const NON_COMMERCIAL_LICENSES = new Set([
+  'CC-BY-NC-4.0',
+  'CC-BY-NC-SA-3.0',
+  'CC-BY-NC-3.0',
+  'NPOSL-3.0',
+  'Qwen Research License',
+  'MiniMax Non-Commercial',
+  'DrissionPage Non-Commercial',
+  'Custom NC License',
+]);
+
+export function isNonCommercialLicense(spdx) {
+  if (!spdx || typeof spdx !== 'string') return false;
+  return NON_COMMERCIAL_LICENSES.has(spdx);
+}
+
 export function countHangul(text) {
   if (!text) return 0;
   const matches = String(text).match(/[\uAC00-\uD7A3]/g);
@@ -241,7 +268,8 @@ export function buildStaleEntry(curated, now) {
     licenseName: null,
     licenseSource: curated.license ? 'curated' : 'none',
     commercialUse: isCommercialLicense(curated.license),
-    conditionalLicense: isConditionalLicense(curated.license),
+    conditionalLicense: isConditionalLicense(curated.license) || isNonCommercialLicense(curated.license),
+    ...(isNonCommercialLicense(curated.license) ? { nonCommercial: true } : {}),
     homepage: safeHttpUrl(curated.homepage),
     pushedAt: null,
     updatedAt: null,
@@ -312,7 +340,9 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now, previous
           ? 'github'
           : 'none',
     commercialUse: isCommercialLicense(license),
-    conditionalLicense: isConditionalLicense(license),
+    conditionalLicense: isConditionalLicense(license) || isNonCommercialLicense(license),
+    // 비영리·연구 전용 라이선스만 표시한다(상업 무료 판정과 섞이지 않게 별도 표시).
+    ...(isNonCommercialLicense(license) ? { nonCommercial: true } : {}),
     // 한국어 프로젝트 페이지처럼 사람이 확인한 공식 사이트가 있으면 GitHub 홈페이지보다 우선한다.
     homepage: safeHttpUrl(curated.homepage) ?? safeHttpUrl(repo.homepage),
     pushedAt: repo.pushed_at ?? null,

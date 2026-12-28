@@ -11,6 +11,7 @@ import {
   hasKoreanReadmeFile,
   isCommercialLicense,
   isConditionalLicense,
+  isNonCommercialLicense,
   isRecent,
   monthsAgo,
   sanitizeTags,
@@ -102,6 +103,47 @@ test('isConditionalLicense: CC-BY-SA와 혼합 카피레프트도 소스 공개 
   });
   assert.equal(entry.commercialUse, false);
   assert.equal(entry.conditionalLicense, true);
+});
+
+test('isNonCommercialLicense: 비영리·연구 전용 라이선스는 상업 무료가 아니라 상업 이용 불가로 분류', () => {
+  // 2026-12-28 사용자 승인으로 수록한 9개의 비영리·연구 전용 라이선스.
+  for (const license of [
+    'CC-BY-NC-4.0',
+    'CC-BY-NC-SA-3.0',
+    'CC-BY-NC-3.0',
+    'NPOSL-3.0',
+    'Qwen Research License',
+    'MiniMax Non-Commercial',
+    'DrissionPage Non-Commercial',
+    'Custom NC License',
+  ]) {
+    assert.equal(isNonCommercialLicense(license), true, license);
+    assert.equal(isCommercialLicense(license), false, license);
+    assert.equal(isConditionalLicense(license), false, license);
+  }
+  for (const license of ['MIT', 'Apache-2.0', 'CC-BY-4.0', 'AGPL-3.0', 'CC-BY-SA-4.0']) {
+    assert.equal(isNonCommercialLicense(license), false, license);
+  }
+  const entry = buildEntry({
+    curated: {
+      ...curated,
+      repo: 'facebookresearch/co-tracker',
+      category: 'ai',
+      license: 'CC-BY-NC-4.0',
+      licenseName: 'Creative Commons Attribution-NonCommercial 4.0 International',
+    },
+    repo: { ...repoJson, name: 'co-tracker', license: { spdx_id: 'NOASSERTION', name: 'Other' } },
+    readmeText: 'English readme',
+    rootNames: ['LICENSE.md'],
+    now,
+  });
+  assert.equal(entry.commercialUse, false);
+  assert.equal(entry.conditionalLicense, true);
+  assert.equal(entry.nonCommercial, true);
+  // 일반 항목에는 nonCommercial 필드가 붙지 않는다.
+  const normal = buildEntry({ curated, repo: repoJson, readmeText: 'English readme', rootNames: ['LICENSE'], now });
+  assert.equal('nonCommercial' in normal, false);
+  assert.equal(normal.nonCommercial, undefined);
 });
 
 test('isCommercialLicense: OFL-1.1 폰트, CC-BY-4.0, 조건부·자체·모델 라이선스도 상업 무료', () => {

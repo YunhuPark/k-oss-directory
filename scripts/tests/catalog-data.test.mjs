@@ -71,13 +71,47 @@ test('카탈로그: 모든 항목이 상업 무료이거나 소스 공개 조건
   assert.deepEqual(bad.map((repo) => repo.repo), []);
   const conditional = catalog.repos.filter((repo) => repo.conditionalLicense);
   assert.ok(conditional.length > 0, '조건부 항목 없음');
+  // 2026-12-25 C3 카피레프트 168개: AGPL·GPL·LGPL 외에 CC-BY-SA-4.0(출처 표시·동일 조건)과
+  // 혼합 카피레프트(`BSD + GPL-3.0 + CC-BY-SA-4.0` 등)도 소스 공개 조건으로 표시한다.
+  // 2026-12-26 OlivierLaflamme/Cheatsheet-God(README 배지 CC-BY-SA-4.0)도 소스 공개 조건으로 들어왔다.
+  const COPYLEFT = /^(A?GPL|LGPL|CC-BY-SA)-|^BSD \+/;
+  // 2026-12-28 사용자 승인으로 수록한 비영리·연구 전용 9개. 소스 공개 의무가 아니라
+  // 상업 이용 자체가 금지라 commercialUse: false·nonCommercial: true로 따로 표시한다.
+  const NON_COMMERCIAL = /^(CC-BY-NC|NPOSL)-|^(Qwen Research License|MiniMax Non-Commercial|DrissionPage Non-Commercial|Custom NC License)$/;
   for (const repo of conditional) {
     assert.equal(repo.commercialUse, false, `${repo.repo} 조건부인데 상업 무료로 표시`);
-    // 2026-12-25 C3 카피레프트 168개: AGPL·GPL·LGPL 외에 CC-BY-SA-4.0(출처 표시·동일 조건)과
-    // 혼합 카피레프트(`BSD + GPL-3.0 + CC-BY-SA-4.0` 등)도 소스 공개 조건으로 표시한다.
-    // 2026-12-26 OlivierLaflamme/Cheatsheet-God(README 배지 CC-BY-SA-4.0)도 소스 공개 조건으로 들어왔다.
-    assert.match(repo.license, /^(A?GPL|LGPL|CC-BY-SA)-|^BSD \+/, `${repo.repo} 조건부 라이선스 ${repo.license}`);
+    if (repo.nonCommercial === true) {
+      assert.match(repo.license, NON_COMMERCIAL, `${repo.repo} 비상업 전용 라이선스 ${repo.license}`);
+      assert.match(repo.summary, /※ 비상업 전용/, `${repo.repo} 비상업 전용 주의 문구 없음`);
+    } else {
+      assert.match(repo.license, COPYLEFT, `${repo.repo} 조건부 라이선스 ${repo.license}`);
+    }
   }
+});
+
+test('카탈로그: 비영리·연구 전용 9개는 비상업 전용으로 표시하고 상업 무료에서 뺀다', () => {
+  const expected = [
+    'NirDiamant/RAG_Techniques',
+    'realpython/python-guide',
+    'NirDiamant/agents-towards-production',
+    'g1879/DrissionPage',
+    'facebookresearch/co-tracker',
+    'QwenLM/Qwen-Image-2.1',
+    'darklow/django-suit',
+    'scrapfly/Antibot-Detector',
+    'MiniMax-AI/MiniMax-M2.7',
+  ];
+  const byRepo = new Map(catalog.repos.map((repo) => [repo.repo.toLowerCase(), repo]));
+  for (const name of expected) {
+    const repo = byRepo.get(name.toLowerCase());
+    assert.ok(repo, `${name} 없음`);
+    assert.equal(repo.commercialUse, false, `${name} 상업 무료로 표시`);
+    assert.equal(repo.conditionalLicense, true, `${name} 조건 배지 없음`);
+    assert.equal(repo.nonCommercial, true, `${name} nonCommercial 아님`);
+    assert.equal(repo.licenseSource, 'curated', `${name} 라이선스 출처`);
+    assert.match(repo.summary, /※ 비상업 전용/, `${name} 비상업 전용 주의 문구 없음`);
+  }
+  assert.equal(catalog.repos.filter((repo) => repo.nonCommercial === true).length, expected.length);
 });
 
 // 보관(archived)된 저장소는 숫자 상한(`보관됨 <= 7`)이 아니라 이름 목록으로 관리한다.
@@ -152,14 +186,15 @@ test('카탈로그: 태그·토픽에 빈 값이나 앞뒤가 하이픈으로 �
   assert.deepEqual(badCurated, []);
 });
 
-test('카탈로그: 별표 1,038개와 커뮤니티 수집분이 모두 실려 있다', () => {
+test('카탈로그: 별표 1,047개와 커뮤니티 수집분이 모두 실려 있다', () => {
   const via = (name) => curated.repos.filter((repo) => repo.addedVia === name).length;
   // 2026-12-25 별표 누락 감사 C1(표준 라이선스 54개)을 더해 764 → 818개,
   // 이어서 C2(조건부·자체 무료 32개 중 별표 31개)를 더해 818 → 849개,
   // 이어서 C4(README에만 자유 라이선스 표기 25개 중 24개)를 더해 849 → 873개,
   // 이어서 C3(카피레프트 168개 중 별표 165개, Trending 3개)를 더해 873 → 1,038개,
   // 2026-12-26 마무리 정비: 404 techinz/browsers-benchmark(-1) 제거 · OlivierLaflamme/Cheatsheet-God(+1) 수록 → 1,038개 그대로
-  assert.equal(via('starred'), 1038);
+  // 2026-12-28 비영리·연구 전용 C5 9개(별표)를 비상업 전용 표시로 수록 → 1,038 → 1,047개
+  assert.equal(via('starred'), 1047);
   assert.ok(via('show_hn') + via('lobsters') >= 300, `커뮤니티 ${via('show_hn') + via('lobsters')}개`);
   const inCatalog = new Set(catalog.repos.map((repo) => repo.repo.toLowerCase()));
   const missing = curated.repos.filter((repo) => !inCatalog.has(repo.repo.toLowerCase()));
