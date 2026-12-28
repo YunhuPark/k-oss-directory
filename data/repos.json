@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -22705,6 +22705,328 @@
       "licenseSource": "curated",
       "addedAt": "2026-12-27",
       "addedVia": "request"
+    },
+    {
+      "repo": "Thysrael/Horizon",
+      "vendor": "Thysrael",
+      "category": "ai",
+      "summary": "RSS·Hacker News·Reddit·X·GitHub 등 여러 출처를 모아 AI로 골라 매일 아침 뉴스 브리핑(영어·중국어)을 만들어 주는 개인용 뉴스 레이더. 프로필별 점수 기준으로 요약하고 Markdown·GitHub Pages·이메일·웹훅·위챗으로 보낸다. 브리핑을 만들려면 LLM API 키가 필요하다.",
+      "tags": [
+        "Python",
+        "뉴스 레이더",
+        "LLM",
+        "RSS",
+        "MCP"
+      ],
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "google/or-tools",
+      "vendor": "구글",
+      "category": "backend",
+      "summary": "구글의 조합 최적화 오픈소스 스위트. CP-SAT·선형 계획(Glop·PDLP)·차량 경로·빈 패킹·최단 경로·최대 흐름 알고리즘을 C++로 구현하고 Python·C#·Java 래퍼를 제공한다. ※ 선택적 외부 상용·오픈소스 솔버 래퍼(MPSolver·MathOpt)를 포함하지만 본체 소스는 Apache-2.0이다.",
+      "tags": [
+        "C++",
+        "조합 최적화",
+        "CP-SAT",
+        "차량 경로",
+        "Python"
+      ],
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "HeyPuter/everything",
+      "vendor": "Puter",
+      "category": "frontend",
+      "summary": "Puter가 엑셀·워드·포토샵·오토캐드 같은 독점 소프트웨어를 처음부터 다시 만들어 오픈소스로 공개하는 프로젝트. 스프레드시트·문서·화이트보드·디자인·CAD·회의·메일·개발 도구·게임까지 웹 앱 52개를 한 모노레포에 담았다. ※ 별도 표기가 없는 한 MIT이며, 하위 앱·포함된 서드파티 라이브러리는 각 라이선스를 확인해야 한다.",
+      "tags": [
+        "JavaScript",
+        "웹 앱",
+        "오픈소스 대체",
+        "모노레포",
+        "오피스"
+      ],
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "google-gemini/demolab",
+      "vendor": "Google Gemini",
+      "category": "tool",
+      "summary": "Gemini 팀이 공개한 에이전트 스킬 모음. 병렬 서브에이전트로 조사해 출처를 단 보고서를 쓰는 deep-research, 웹·앱 디자인용 gemini-frontend-design, 스크롤 패럴랙스 nano-banana-parallax, 차트·다이어그램 research-visuals 4종을 Claude Code·Codex·Cursor 등에서 쓴다. ※ 구글이 공식 지원하는 제품은 아니라고 README에 밝힌다.",
+      "tags": [
+        "agent-skills",
+        "Gemini",
+        "프론트엔드 디자인",
+        "딥 리서치",
+        "Claude Code"
+      ],
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "agegr/pi-web",
+      "vendor": "agegr",
+      "category": "tool",
+      "summary": "pi 코딩 에이전트를 브라우저에서 쓰는 로컬 웹 UI. pi와 같은 세션 파일을 읽어 대화 이어가기·분기·내보내기, 프로젝트 파일·Git diff 미리보기, 모델·API 키·스킬 설정을 한 화면에서 다룬다. UI는 한국어를 포함한 여러 언어를 지원하지만 README는 영문이다.",
+      "tags": [
+        "TypeScript",
+        "pi",
+        "코딩 에이전트",
+        "웹 UI",
+        "LLM"
+      ],
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "0x0funky/agent-sprite-forge",
+      "vendor": "0x0funky",
+      "category": "tool",
+      "summary": "요청 한 줄로 2D 게임 캐릭터와 동작·맵·브라우저에서 노는 게임까지 만드는 에이전트 스킬 모음. Claude Code·Codex·Grok·Antigravity에서 쓰고 하나의 AI 구독만 있으면 API 키 없이도 된다. ※ 생성한 AI 그림·영상은 이 저장소의 MIT가 아니라 해당 모델 제공자의 약관을 따른다.",
+      "tags": [
+        "agent-skills",
+        "2D 게임",
+        "픽셀 아트",
+        "스프라이트",
+        "Claude Code"
+      ],
+      "koreanDocs": true,
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "sergebulaev/linkedin-skills",
+      "vendor": "sergebulaev",
+      "category": "tool",
+      "summary": "LinkedIn 글·댓글·답글을 내 말투로 쓰게 돕는 Claude Code·Codex 스킬 12종. AI 티를 걷어내고 게시 전 승인을 받으며, Apify로 피드·댓글을 읽고 Publora로 바로 게시하는 선택 연동도 있다. ※ claude.ai의 스킬·플러그인 실행에는 유료 Claude 플랜(Pro·Max·Team·Enterprise)이 필요하다.",
+      "tags": [
+        "LinkedIn",
+        "agent-skills",
+        "Claude Code",
+        "콘텐츠 마케팅",
+        "Python"
+      ],
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "yushui2022/Moltskin-Browser",
+      "vendor": "Moltskin",
+      "category": "tool",
+      "summary": "패치한 크로미움으로 창마다 지문·프로필·프록시를 격리하는 오픈소스 안티디텍트 브라우저. 계정 여러 개를 관리하거나 AI 에이전트(Claude Code·Codex·Cursor·Playwright)에 격리된 브라우저를 붙일 때 쓰며, 로컬 MCP 서버와 CLI도 제공한다. ※ 코드는 MIT지만 TRADEMARK.md에 따라 상업 재배포 시 이름·아이콘을 바꿔야 하고 공식 빌드처럼 표시할 수 없다.",
+      "tags": [
+        "Python",
+        "anti-detect",
+        "브라우저 자동화",
+        "MCP",
+        "멀티 프로필"
+      ],
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "lusor-ai/lusor",
+      "vendor": "Lusor",
+      "category": "tool",
+      "summary": "클로드·챗GPT·커서·코덱스 같은 AI 에이전트가 진짜 아이폰·안드로이드 앱을 조작하게 해 주는 모바일 자동화 도구. 로컬 CLI(npx lusor-ai)·SDK·MCP 서버·클라우드 폰을 제공한다. ※ AGPL-3.0 + MIT: apps/android-engine·apps/android-app은 AGPL-3.0-only(수정·네트워크 서비스 제공 시 소스 공개 의무), 루트·packages·crates는 MIT, apps/ios-wda는 BSD-3-Clause.",
+      "tags": [
+        "TypeScript",
+        "모바일 자동화",
+        "AI 에이전트",
+        "SDK",
+        "Android",
+        "iOS"
+      ],
+      "license": "AGPL-3.0 + MIT",
+      "licenseName": "AGPL-3.0-only (apps/android-engine·apps/android-app), MIT (루트·packages·crates 등), BSD-3-Clause (apps/ios-wda)",
+      "licenseSource": "curated",
+      "koreanDocs": true,
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "immich-app/immich",
+      "vendor": "Immich",
+      "category": "tool",
+      "summary": "구글 포토를 대신하는 셀프호스팅 사진·동영상 관리 서비스. 휴대폰 자동 백업, 앨범·공유, RAW·Live Photo, EXIF 지도, 얼굴·사물·CLIP 검색을 웹과 모바일 앱으로 제공한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무.",
+      "tags": [
+        "TypeScript",
+        "사진 관리",
+        "셀프호스팅",
+        "백업",
+        "Docker"
+      ],
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "licenseSource": "curated",
+      "koreanDocs": true,
+      "docker": true,
+      "addedAt": "2026-12-28",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "NirDiamant/RAG_Techniques",
+      "vendor": "NirDiamant",
+      "category": "ai",
+      "summary": "RAG(검색 증강 생성) 기법 42개 이상을 실행 가능한 Jupyter 노트북으로 정리한 모음. 기본 검색부터 그래프·에이전트 RAG까지 개념 설명·코드·참고 자료를 함께 제공한다. ※ 비상업 전용: 개인·학습·연구만 무료, 상업 이용은 별도 서면 허락 필요.",
+      "tags": [
+        "RAG",
+        "Jupyter Notebook",
+        "LLM",
+        "검색 증강 생성",
+        "튜토리얼"
+      ],
+      "license": "Custom NC License",
+      "licenseName": "Custom License Agreement (Nir Diamant) — 비상업 목적만 허용 (LICENSE 원문 확인)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "realpython/python-guide",
+      "vendor": "Real Python",
+      "category": "learn",
+      "summary": "‘Hitchhiker's Guide to Python’으로 알려진 파이썬 모범 사례 안내서. 파이썬 설치와 가상 환경, 프로젝트 구조, 코드 스타일, 테스트, 패키징·배포, 상황별 라이브러리 선택을 다룬다. ※ 비상업 전용(CC-BY-NC-SA 3.0): 개인·학습·연구만 무료, 상업 이용 불가(별도 허락 필요).",
+      "tags": [
+        "Python",
+        "가이드",
+        "모범 사례",
+        "문서",
+        "학습"
+      ],
+      "license": "CC-BY-NC-SA-3.0",
+      "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "NirDiamant/agents-towards-production",
+      "vendor": "NirDiamant",
+      "category": "ai",
+      "summary": "프로토타입을 실제 서비스로 옮기는 과정을 다룬 생성형 AI 에이전트 튜토리얼 28편. 상태 저장 워크플로, 벡터 메모리, 보안 가드레일, 도커 배포, GPU 확장, 멀티 에이전트, 관찰성을 코드 중심으로 설명한다. ※ 비상업 전용: 개인·학습·연구만 무료, 상업 이용은 별도 서면 허락 필요.",
+      "tags": [
+        "AI 에이전트",
+        "튜토리얼",
+        "Jupyter Notebook",
+        "LLM",
+        "프로덕션"
+      ],
+      "license": "Custom NC License",
+      "licenseName": "Custom License Agreement (Nir Diamant) — 비상업 목적만 허용 (LICENSE 원문 확인)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "g1879/DrissionPage",
+      "vendor": "g1879",
+      "category": "tool",
+      "summary": "브라우저 조작과 패킷 송수신을 한 라이브러리로 합친 파이썬 웹 자동화 도구. WebDriver 없이 크롬을 직접 제어해 드라이버 없이 iframe·여러 탭·캐시·전체 페이지 스크린샷을 다룬다. ※ 비상업 전용: 개인·비영리 학습·합법 목적만 허용, 상업 이용 금지(별도 허락 필요).",
+      "tags": [
+        "Python",
+        "웹 자동화",
+        "브라우저 자동화",
+        "크롤링"
+      ],
+      "license": "DrissionPage Non-Commercial",
+      "licenseName": "DrissionPage License (개인·비영리 학습만 허용, 상업 사용 금지 — 중국어·영어 원문 확인)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "facebookresearch/co-tracker",
+      "vendor": "메타",
+      "category": "ai",
+      "summary": "영상 속 아무 점(픽셀)이나 골라 끝까지 따라가는 Meta AI·옥스퍼드의 포인트 추적 모델 CoTracker3. 격자·수동 지정 점을 한꺼번에 추적하고 온라인·오프라인 모드를 지원하며 Colab·Hugging Face 데모도 제공한다. ※ 비상업 전용(CC-BY-NC-4.0): 개인·학습·연구만 무료, 상업 이용 불가(별도 허락 필요).",
+      "tags": [
+        "PyTorch",
+        "포인트 추적",
+        "컴퓨터 비전",
+        "영상",
+        "Meta"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "licenseName": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "QwenLM/Qwen-Image-2.1",
+      "vendor": "알리바바 Qwen",
+      "category": "ai",
+      "summary": "알리바바 Qwen 팀의 이미지 생성·편집 통합 모델. 7B 시각 생성부로 텍스트→이미지, 투명(RGBA) 이미지, 최대 10장 참조 이미지 편집을 다루고 8스텝 Turbo 체크포인트도 공개했다. ※ 비상업 전용(Qwen Research License): 연구·평가만 무료, 상업 이용은 별도 상업 라이선스 필요.",
+      "tags": [
+        "이미지 생성",
+        "이미지 편집",
+        "확산 모델",
+        "Qwen",
+        "Python"
+      ],
+      "license": "Qwen Research License",
+      "licenseName": "Qwen Research License Agreement (연구·비상업 전용, 상업 사용은 별도 라이선스)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "darklow/django-suit",
+      "vendor": "darklow",
+      "category": "frontend",
+      "summary": "장고 관리자 화면을 현대적인 테마로 바꿔 주는 스킨·확장. 레이아웃·위젯·메뉴를 새로 입히지만 README에는 v2가 아직 알파로 개발 중이라고 적혀 있다. ※ 비상업 전용(CC-BY-NC-3.0): 개인·학습·연구만 무료, 상업 이용 불가(별도 허락 필요).",
+      "tags": [
+        "Django",
+        "관리자 테마",
+        "SCSS",
+        "UI"
+      ],
+      "license": "CC-BY-NC-3.0",
+      "licenseName": "Creative Commons Attribution-NonCommercial 3.0 Unported",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "scrapfly/Antibot-Detector",
+      "vendor": "Scrapfly",
+      "category": "tool",
+      "summary": "웹사이트가 어떤 안티봇·CAPTCHA·핑거프린팅으로 자동 접근을 막는지 알려 주는 크롬 확장. 94가지 기술을 JSON 탐지 규칙으로 확인하고 신뢰도·난이도와 단서를 보여 준다. ※ 비상업 전용(NPOSL-3.0): 비영리 목적만 허용, 상업 이용 불가(별도 허락 필요).",
+      "tags": [
+        "Chrome 확장",
+        "안티봇 탐지",
+        "CAPTCHA",
+        "핑거프린팅",
+        "JavaScript"
+      ],
+      "license": "NPOSL-3.0",
+      "licenseName": "Non-Profit Open Software License 3.0 (NPOSL-3.0)",
+      "licenseSource": "curated",
+      "koreanDocs": true,
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
+    },
+    {
+      "repo": "MiniMax-AI/MiniMax-M2.7",
+      "vendor": "MiniMax",
+      "category": "ai",
+      "summary": "미니맥스의 에이전트·코딩·업무 작업에 특화된 대형 언어 모델 M2.7. 자기 진화 루프와 에이전트 팀, 긴 도구 호출을 내세우고 가중치는 Hugging Face·ModelScope에서 받아 vLLM·SGLang·Transformers로 로컬 서빙한다. ※ 비상업 전용: 개인·비영리·연구만 무료, 상업 이용은 사전 서면 허락 필요.",
+      "tags": [
+        "LLM",
+        "에이전트",
+        "코딩",
+        "MiniMax",
+        "오픈 웨이트"
+      ],
+      "license": "MiniMax Non-Commercial",
+      "licenseName": "MiniMax-M2.7 Non-Commercial License (비상업 무료, 상업 사용은 사전 서면 허락)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-28",
+      "addedVia": "starred"
     }
   ]
 }
