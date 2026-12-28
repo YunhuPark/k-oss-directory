@@ -431,7 +431,9 @@ test('buildCatalog: 일부 실패하면 직전 카탈로그 값을 유지하고 
   assert.equal(errors.length, 2);
   assert.equal(catalog.repos[0].stars, 11399); // 새로 갱신
   assert.equal(catalog.repos[1].stars, 10000); // 직전 값 유지
-  assert.equal(catalog.repos[1].stale, false);
+  assert.equal(catalog.repos[0].stale, false);
+  assert.equal(catalog.repos[1].stale, true);
+  assert.equal(previous[0].stale, false); // 입력 카탈로그는 변경하지 않는다
   assert.equal(catalog.repos[2].stale, true); // 직전 값도 없으면 최소 항목
 });
 

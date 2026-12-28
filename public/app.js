@@ -294,6 +294,7 @@ function cardBadges(repo) {
         : badge('라이선스 미지정', null, 'question');
 
   return [
+    repo.stale ? badge('최신 정보 미확인', null, 'question') : '',
     commercial,
     repo.koreanDocs ? badge('한국어 문서', 'korean', repo.koreanDocsSource === 'curated' ? 'question' : 'verified') : '',
     repo.docker ? badge('Docker', 'docker', repo.dockerSource === 'curated' ? 'question' : 'verified') : '',
