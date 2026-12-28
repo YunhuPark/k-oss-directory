@@ -70,6 +70,8 @@ export function hasMcpSkill(repo) {
 export const FILTERS = [
   { key: 'korean', label: '한국어 문서', test: (repo) => repo.koreanDocs === true },
   { key: 'commercial', label: '상업 무료', test: (repo) => repo.commercialUse === true },
+  // 비영리·연구 전용(상업 이용 금지)은 상업 무료·소스 공개 조건과 따로 거른다.
+  { key: 'noncommercial', label: '비상업 전용', test: (repo) => repo.nonCommercial === true },
   { key: 'docker', label: 'Docker', test: (repo) => repo.docker === true },
   { key: 'recent', label: '최근 3개월', test: (repo) => repo.recent === true },
   // 데이터에 직접 적은 값(mcpSkill)이 있으면 그것을 따르고, 없으면 태그·토픽·이름·소개로 판별한다.

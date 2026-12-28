@@ -162,6 +162,17 @@ const TWIN_COPYLEFT = repo({
   commercialUse: false,
   conditionalLicense: true,
 });
+const TWIN_NONCOMMERCIAL = repo({
+  repo: 'ex/twin-nc',
+  name: 'twin-nc',
+  summary: 'mcp 서버 툴',
+  tags: ['MCP'],
+  stars: 100,
+  license: 'CC-BY-NC-4.0',
+  commercialUse: false,
+  conditionalLicense: false,
+  nonCommercial: true,
+});
 const TWIN_TS = repo({ repo: 'ex/twin-ts', name: 'twin-ts', summary: 'mcp 서버 툴', tags: ['MCP'], language: 'TypeScript', stars: 100 });
 const TWIN_PY = repo({ repo: 'ex/twin-py', name: 'twin-py', summary: 'mcp 서버 툴', tags: ['MCP'], language: 'Python', stars: 100 });
 const TWIN_JS = repo({ repo: 'ex/twin-js', name: 'twin-js', summary: 'mcp 서버 툴', tags: ['MCP'], language: 'JavaScript', stars: 100 });
@@ -631,6 +642,24 @@ test('--commercial-only는 소스 공개 조건 항목을 엄격히 뺀다', () 
   assert.ok(!strict.results.some((r) => r.repo === 'ex/agpl-mcp'));
 });
 
+test('비상업 전용: 상업 무료·소스 공개 조건으로 잘못 추천하지 않고 감점한다', () => {
+  const found = findRepos([TWIN_NONCOMMERCIAL, TWIN_COMMERCIAL, TWIN_COPYLEFT], { query: 'mcp 서버', top: 5 });
+  assert.deepEqual(found.results.map((r) => r.repo), ['ex/twin-a', 'ex/twin-b', 'ex/twin-nc']);
+  const nc = found.results[2];
+  assert.equal(nc.commercialUse, false);
+  assert.equal(nc.conditionalLicense, false);
+  assert.equal(nc.nonCommercial, true);
+  assert.match(nc.matchedReason, /비상업 전용\(CC-BY-NC-4\.0\)·감점/);
+  assert.ok(!nc.matchedReason.includes('소스 공개 조건'));
+  // --include-copyleft여도 비상업 전용은 감점을 유지한다.
+  const relaxed = findRepos([TWIN_NONCOMMERCIAL, TWIN_COMMERCIAL], { query: 'mcp 서버', top: 5, includeCopyleft: true });
+  assert.deepEqual(relaxed.results.map((r) => r.repo), ['ex/twin-a', 'ex/twin-nc']);
+  assert.match(relaxed.results[1].matchedReason, /비상업 전용\(CC-BY-NC-4\.0\)·감점/);
+  // --commercial-only는 비상업 전용을 뺀다.
+  const strict = findRepos([TWIN_NONCOMMERCIAL, TWIN_COMMERCIAL], { query: 'mcp 서버', top: 5, commercialOnly: true });
+  assert.deepEqual(strict.results.map((r) => r.repo), ['ex/twin-a']);
+});
+
 test('--include-copyleft는 소스 공개 조건 감점을 없앤다(동점이면 스타·이름 순)', () => {
   const found = findRepos([TWIN_COMMERCIAL, TWIN_COPYLEFT], { query: 'mcp 서버', top: 5, includeCopyleft: true });
   assert.deepEqual(found.results.map((r) => r.repo), ['ex/twin-a', 'ex/twin-b']);
@@ -715,7 +744,7 @@ test('프로젝트만으로 찾기: --project 신호로 관련도 순 결과를 
 test('결과 항목은 정해진 필드를 모두 갖고, 수치·URL은 카탈로그 값 그대로다', () => {
   const found = findRepos(CORPUS, { query: 'UI 컴포넌트', top: 5 });
   for (const r of found.results) {
-    for (const key of ['repo', 'name', 'url', 'stars', 'language', 'license', 'commercialUse', 'conditionalLicense', 'koreanDocs', 'recent', 'pushedAt', 'summary', 'category', 'score', 'alreadyUsed', 'matchedReason']) {
+    for (const key of ['repo', 'name', 'url', 'stars', 'language', 'license', 'commercialUse', 'conditionalLicense', 'nonCommercial', 'koreanDocs', 'recent', 'pushedAt', 'summary', 'category', 'score', 'alreadyUsed', 'matchedReason']) {
       assert.ok(Object.hasOwn(r, key), `${r.repo}에 ${key}가 없다`);
     }
     const source = CORPUS.find((item) => item.repo === r.repo);

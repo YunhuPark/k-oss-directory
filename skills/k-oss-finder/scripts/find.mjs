@@ -1387,6 +1387,7 @@ export const SCORE_BONUS = {
   recent: 0.1, // 최근 3개월 푸시(recent=true) ×1.10
   commercial: 0.15, // 상업 무료(commercialUse=true) ×1.15
   copyleftPenalty: 0.2, // 소스 공개 조건(conditionalLicense) ×0.80 (--include-copyleft면 없음)
+  nonCommercialPenalty: 0.2, // 비상업 전용(nonCommercial) ×0.80 — 상업 이용 금지라 항상 감점
   archivedPenalty: 0.5, // 보관됨(--include-archived로 포함했을 때만) ×0.50
   alreadyUsedPenalty: 0.5, // 이미 package.json·requirements.txt 등에 있는 라이브러리 ×0.50
 };
@@ -1509,6 +1510,7 @@ function buildReason(hit, { qTokens, project, includeCopyleft }) {
   else parts.push(`최근 3개월 밖 푸시(${formatDate(repo.pushedAt)})`);
 
   if (repo.commercialUse === true) parts.push('상업 무료');
+  else if (repo.nonCommercial === true) parts.push(`비상업 전용(${repo.license})·감점`);
   else if (repo.conditionalLicense === true) {
     parts.push(includeCopyleft ? `소스 공개 조건(${repo.license})` : `소스 공개 조건(${repo.license})·감점`);
   } else parts.push(`비상업 라이선스(${repo.license ?? '없음'})`);
@@ -1530,6 +1532,7 @@ function toResult(hit, context) {
     license: repo.license ?? null,
     commercialUse: Boolean(repo.commercialUse),
     conditionalLicense: Boolean(repo.conditionalLicense),
+    nonCommercial: Boolean(repo.nonCommercial),
     koreanDocs: Boolean(repo.koreanDocs),
     recent: Boolean(repo.recent),
     pushedAt: repo.pushedAt ?? null,
@@ -1676,6 +1679,7 @@ export function findRepos(repos, options = {}) {
     else if (affinity.kind === 'related') factor *= 1 + SCORE_BONUS.languageRelated;
     if (repo.recent === true) factor *= 1 + SCORE_BONUS.recent;
     if (repo.commercialUse === true) factor *= 1 + SCORE_BONUS.commercial;
+    else if (repo.nonCommercial === true) factor *= 1 - SCORE_BONUS.nonCommercialPenalty;
     else if (repo.conditionalLicense === true && !includeCopyleft) factor *= 1 - SCORE_BONUS.copyleftPenalty;
     if (repo.archived === true) factor *= 1 - SCORE_BONUS.archivedPenalty;
     if (alreadyUsed) factor *= 1 - SCORE_BONUS.alreadyUsedPenalty;
@@ -1814,13 +1818,15 @@ export function formatText(payload) {
   payload.results.forEach((r, index) => {
     const licenseLabel = r.commercialUse
       ? `${r.license ?? '라이선스 미상'} · 상업 무료`
-      : r.conditionalLicense
-        ? `${r.license ?? '라이선스 미상'} · 소스 공개 조건`
-        : `${r.license ?? '라이선스 미상'} · 비상업`;
+      : r.nonCommercial
+        ? `${r.license ?? '라이선스 미상'} · 비상업 전용`
+        : r.conditionalLicense
+          ? `${r.license ?? '라이선스 미상'} · 소스 공개 조건`
+          : `${r.license ?? '라이선스 미상'} · 비상업`;
     lines.push(`${index + 1}. ${r.repo} — ★ ${formatStars(r.stars)} · ${r.language ?? '언어 미상'} · ${licenseLabel}${r.koreanDocs ? ' · 한국어 문서' : ''}`);
     lines.push(`   요약: ${r.summary}`);
     lines.push(`   왜: ${r.matchedReason}`);
-    lines.push(`   최근 푸시: ${formatDate(r.pushedAt)} (recent=${r.recent}) · commercialUse=${r.commercialUse} · conditionalLicense=${r.conditionalLicense}`);
+    lines.push(`   최근 푸시: ${formatDate(r.pushedAt)} (recent=${r.recent}) · commercialUse=${r.commercialUse} · conditionalLicense=${r.conditionalLicense} · nonCommercial=${r.nonCommercial}`);
     lines.push(`   ${r.url}`);
     if (index < payload.results.length - 1) lines.push('');
   });
@@ -1844,7 +1850,7 @@ export const USAGE = `k-oss-finder — 내 프로젝트에 맞는 오픈소스�
   --category <name>      frontend | ai | backend | tool | learn
   --lang <lang>          저장소 주요 언어 필터 (예: Python, TypeScript, Go)
   --korean               한국어 문서가 있는 저장소만
-  --commercial-only      상업 무료(commercialUse=true) 저장소만 (소스 공개 조건 제외)
+  --commercial-only      상업 무료(commercialUse=true) 저장소만 (소스 공개 조건·비상업 전용 제외)
   --include-copyleft     소스 공개 조건(AGPL·GPL 등) 저장소를 감점 없이 동등하게 후보로
   --include-archived     보관(archived)된 저장소도 포함 (기본 제외, 포함 시 감점)
   --refresh              라이브 카탈로그를 강제로 새로 받음 (기본 6시간 캐시)

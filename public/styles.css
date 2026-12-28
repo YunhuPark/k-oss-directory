@@ -24,6 +24,9 @@
   --orange-text: #9a3412;
   --teal-bg: #ecfeff;
   --teal-text: #0e7490;
+  /* 비상업 전용: 상업 이용 금지 — 소스 공개 조건(orange)과 구분되는 차분한 장밋빛 */
+  --rose-bg: #fdf2f3;
+  --rose-text: #9f1239;
   --gray-bg: #f3f4f6;
   --gray-text: #374151;
 
@@ -71,6 +74,8 @@
   --orange-text: #fdba74;
   --teal-bg: #0d2b33;
   --teal-text: #67e8f9;
+  --rose-bg: #2f161c;
+  --rose-text: #f7a8b8;
   --gray-bg: #23272e;
   --gray-text: #d1d5db;
 
@@ -1016,6 +1021,11 @@ a:hover {
   color: var(--orange-text);
 }
 
+.badge-noncommercial {
+  background: var(--rose-bg);
+  color: var(--rose-text);
+}
+
 .badge-archived {
   background: var(--orange-bg);
   color: var(--orange-text);
@@ -1363,6 +1373,12 @@ a:hover {
   border-color: transparent;
   background: var(--orange-bg);
   color: var(--orange-text);
+}
+
+.judgment[data-kind="noncommercial"][data-state="on"] {
+  border-color: transparent;
+  background: var(--rose-bg);
+  color: var(--rose-text);
 }
 
 .judgment[data-kind="archived"] {
