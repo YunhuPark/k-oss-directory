@@ -138,7 +138,8 @@ test('isNonCommercialLicense: 비영리·연구 전용 라이선스는 상업 �
     now,
   });
   assert.equal(entry.commercialUse, false);
-  assert.equal(entry.conditionalLicense, true);
+  // 비상업 전용은 소스 공개 조건(conditionalLicense)과 따로 분류한다.
+  assert.equal(entry.conditionalLicense, false);
   assert.equal(entry.nonCommercial, true);
   // 일반 항목에는 nonCommercial 필드가 붙지 않는다.
   const normal = buildEntry({ curated, repo: repoJson, readmeText: 'English readme', rootNames: ['LICENSE'], now });
@@ -492,6 +493,15 @@ test('assertCatalog: 깨진 데이터는 거부한다', () => {
     /stars 형식/,
   );
   assert.throws(() => assertCatalog({ repos: good.repos }), /generatedAt/);
+  // 비상업 전용과 소스 공개 조건이 함께 true면 거부한다.
+  assert.throws(
+    () => assertCatalog({ generatedAt: now.toISOString(), repos: [{ ...good.repos[0], conditionalLicense: true, nonCommercial: true }] }),
+    /함께 true/,
+  );
+  assert.throws(
+    () => assertCatalog({ generatedAt: now.toISOString(), repos: [{ ...good.repos[0], nonCommercial: 'yes' }] }),
+    /nonCommercial 형식/,
+  );
 });
 
 import { mapGraphqlRepo } from '../lib/github.mjs';

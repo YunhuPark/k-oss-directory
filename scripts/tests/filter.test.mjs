@@ -80,10 +80,24 @@ const repos = [
   },
 ];
 
-test('FILTER_KEYS: 칩 5종', () => {
-  assert.deepEqual(FILTER_KEYS, ['korean', 'commercial', 'docker', 'recent', 'mcp']);
-  assert.equal(FILTERS.length, 5);
+test('FILTER_KEYS: 칩 6종', () => {
+  assert.deepEqual(FILTER_KEYS, ['korean', 'commercial', 'noncommercial', 'docker', 'recent', 'mcp']);
+  assert.equal(FILTERS.length, 6);
+  assert.equal(FILTERS.find((filter) => filter.key === 'noncommercial').label, '비상업 전용');
   assert.equal(FILTERS.at(-1).label, 'MCP · 스킬');
+});
+
+test('비상업 전용 필터: nonCommercial 항목만 상업 무료·소스 공개 조건과 따로 거른다', () => {
+  const nc = { ...base, repo: 'fb/co-tracker', name: 'co-tracker', commercialUse: false, conditionalLicense: false, nonCommercial: true };
+  const copyleft = { ...base, repo: 'x/agpl', name: 'agpl', commercialUse: false, conditionalLicense: true };
+  assert.equal(passesFilters(nc, ['noncommercial']), true);
+  assert.equal(passesFilters(base, ['noncommercial']), false);
+  assert.equal(passesFilters(copyleft, ['noncommercial']), false);
+  assert.equal(passesFilters(nc, ['commercial']), false);
+  assert.deepEqual(
+    selectRepos([base, copyleft, nc], { filters: ['noncommercial'], sort: 'stars' }).map((repo) => repo.name),
+    ['co-tracker'],
+  );
 });
 
 test('isMcpOrSkill: MCP 서버·클라이언트를 토픽·이름으로 찾는다', () => {

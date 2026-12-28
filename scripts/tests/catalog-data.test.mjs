@@ -64,9 +64,9 @@ test('카탈로그: 1,300개 이상, 중복 없음', () => {
   assert.equal(new Set(keys).size, keys.length);
 });
 
-test('카탈로그: 모든 항목이 상업 무료이거나 소스 공개 조건으로 표시됐고, 조건부 항목은 상업 무료가 아니다', () => {
+test('카탈로그: 모든 항목이 상업 무료·소스 공개 조건·비상업 전용 중 하나로 표시되고 서로 섞이지 않는다', () => {
   const bad = catalog.repos.filter(
-    (repo) => !COMMERCIAL.has(repo.license) && repo.conditionalLicense !== true,
+    (repo) => !COMMERCIAL.has(repo.license) && repo.conditionalLicense !== true && repo.nonCommercial !== true,
   );
   assert.deepEqual(bad.map((repo) => repo.repo), []);
   const conditional = catalog.repos.filter((repo) => repo.conditionalLicense);
@@ -76,17 +76,22 @@ test('카탈로그: 모든 항목이 상업 무료이거나 소스 공개 조건
   // 2026-12-26 OlivierLaflamme/Cheatsheet-God(README 배지 CC-BY-SA-4.0)도 소스 공개 조건으로 들어왔다.
   const COPYLEFT = /^(A?GPL|LGPL|CC-BY-SA)-|^BSD \+/;
   // 2026-12-28 사용자 승인으로 수록한 비영리·연구 전용 9개. 소스 공개 의무가 아니라
-  // 상업 이용 자체가 금지라 commercialUse: false·nonCommercial: true로 따로 표시한다.
+  // 상업 이용 자체가 금지라 commercialUse: false·conditionalLicense: false·nonCommercial: true로 따로 표시한다.
   const NON_COMMERCIAL = /^(CC-BY-NC|NPOSL)-|^(Qwen Research License|MiniMax Non-Commercial|DrissionPage Non-Commercial|Custom NC License)$/;
   for (const repo of conditional) {
     assert.equal(repo.commercialUse, false, `${repo.repo} 조건부인데 상업 무료로 표시`);
-    if (repo.nonCommercial === true) {
-      assert.match(repo.license, NON_COMMERCIAL, `${repo.repo} 비상업 전용 라이선스 ${repo.license}`);
-      assert.match(repo.summary, /※ 비상업 전용/, `${repo.repo} 비상업 전용 주의 문구 없음`);
-    } else {
-      assert.match(repo.license, COPYLEFT, `${repo.repo} 조건부 라이선스 ${repo.license}`);
-    }
+    assert.notEqual(repo.nonCommercial, true, `${repo.repo} 조건부인데 비상업 전용으로 표시`);
+    assert.match(repo.license, COPYLEFT, `${repo.repo} 조건부 라이선스 ${repo.license}`);
   }
+  for (const repo of catalog.repos.filter((item) => item.nonCommercial === true)) {
+    assert.equal(repo.commercialUse, false, `${repo.repo} 비상업 전용인데 상업 무료로 표시`);
+    assert.equal(repo.conditionalLicense, false, `${repo.repo} 비상업 전용인데 소스 공개 조건으로 표시`);
+    assert.match(repo.license, NON_COMMERCIAL, `${repo.repo} 비상업 전용 라이선스 ${repo.license}`);
+    assert.match(repo.summary, /※ 비상업 전용/, `${repo.repo} 비상업 전용 주의 문구 없음`);
+  }
+  const commercial = catalog.repos.filter((repo) => repo.commercialUse).length;
+  const nonCommercial = catalog.repos.filter((repo) => repo.nonCommercial === true).length;
+  assert.equal(commercial + conditional.length + nonCommercial, catalog.count, '상업 무료·소스 공개 조건·비상업 전용 합계');
 });
 
 test('카탈로그: 비영리·연구 전용 9개는 비상업 전용으로 표시하고 상업 무료에서 뺀다', () => {
@@ -106,7 +111,7 @@ test('카탈로그: 비영리·연구 전용 9개는 비상업 전용으로 표�
     const repo = byRepo.get(name.toLowerCase());
     assert.ok(repo, `${name} 없음`);
     assert.equal(repo.commercialUse, false, `${name} 상업 무료로 표시`);
-    assert.equal(repo.conditionalLicense, true, `${name} 조건 배지 없음`);
+    assert.equal(repo.conditionalLicense, false, `${name} 소스 공개 조건으로 표시`);
     assert.equal(repo.nonCommercial, true, `${name} nonCommercial 아님`);
     assert.equal(repo.licenseSource, 'curated', `${name} 라이선스 출처`);
     assert.match(repo.summary, /※ 비상업 전용/, `${name} 비상업 전용 주의 문구 없음`);

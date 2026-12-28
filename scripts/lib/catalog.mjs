@@ -147,8 +147,8 @@ export function isConditionalLicense(spdx) {
 
 /**
  * 비영리·연구 전용(상업 사용 금지) 라이선스. 2026-12-28 사용자 승인으로 수록하되
- * 상업 무료(commercialUse)로는 절대 분류하지 않는다. 화면에는 기존 조건 배지
- * (`소스 공개 조건` 자리)로 표시하고, 요약 끝에 '※ 비상업 전용' 주의 문구를 적는다.
+ * 상업 무료(commercialUse)로도, 소스 공개 조건(conditionalLicense)으로도 분류하지 않는다.
+ * 화면에는 `{license} · 비상업 전용` 배지로 따로 표시하고, 요약 끝에 '※ 비상업 전용' 주의 문구를 적는다.
  * - CC-BY-NC-4.0·CC-BY-NC-SA-3.0·CC-BY-NC-3.0: 출처 표시·비상업 조건, 상업 이용 금지.
  * - NPOSL-3.0: 비영리 오픈소스 라이선스(비영리 목적만 허용).
  * - Qwen Research License: 연구·평가 목적만 무료, 상업 사용은 별도 라이선스.
@@ -268,7 +268,7 @@ export function buildStaleEntry(curated, now) {
     licenseName: null,
     licenseSource: curated.license ? 'curated' : 'none',
     commercialUse: isCommercialLicense(curated.license),
-    conditionalLicense: isConditionalLicense(curated.license) || isNonCommercialLicense(curated.license),
+    conditionalLicense: isConditionalLicense(curated.license),
     ...(isNonCommercialLicense(curated.license) ? { nonCommercial: true } : {}),
     homepage: safeHttpUrl(curated.homepage),
     pushedAt: null,
@@ -340,8 +340,9 @@ export function buildEntry({ curated, repo, readmeText, rootNames, now, previous
           ? 'github'
           : 'none',
     commercialUse: isCommercialLicense(license),
-    conditionalLicense: isConditionalLicense(license) || isNonCommercialLicense(license),
-    // 비영리·연구 전용 라이선스만 표시한다(상업 무료 판정과 섞이지 않게 별도 표시).
+    // 비상업 전용(nonCommercial)은 소스 공개 조건(conditionalLicense)과 섞지 않는다.
+    conditionalLicense: isConditionalLicense(license),
+    // 비영리·연구 전용 라이선스만 표시한다(상업 무료·소스 공개 조건 판정과 섞이지 않게 별도 표시).
     ...(isNonCommercialLicense(license) ? { nonCommercial: true } : {}),
     // 한국어 프로젝트 페이지처럼 사람이 확인한 공식 사이트가 있으면 GitHub 홈페이지보다 우선한다.
     homepage: safeHttpUrl(curated.homepage) ?? safeHttpUrl(repo.homepage),
@@ -452,6 +453,10 @@ export function assertCatalog(catalog) {
     if (typeof entry.commercialUse !== 'boolean') problems.push(`commercialUse 형식 오류: ${entry.repo}`);
     if (entry.conditionalLicense !== undefined && typeof entry.conditionalLicense !== 'boolean')
       problems.push(`conditionalLicense 형식 오류: ${entry.repo}`);
+    if (entry.nonCommercial !== undefined && typeof entry.nonCommercial !== 'boolean')
+      problems.push(`nonCommercial 형식 오류: ${entry.repo}`);
+    if (entry.nonCommercial === true && entry.conditionalLicense === true)
+      problems.push(`nonCommercial과 conditionalLicense가 함께 true: ${entry.repo}`);
   }
 
   if (problems.length > 0) {

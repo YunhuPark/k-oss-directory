@@ -47,6 +47,9 @@ await mkdir(OUT, { recursive: true });
 /** 배포된 catalog.json으로 MCP · 스킬 항목 수를 센다(로컬 filter.mjs 판별과 같은 규칙). */
 const liveCatalog = await (await fetch(new URL('./data/catalog.json', BASE))).json();
 const mcpTotal = (liveCatalog.repos ?? []).filter((repo) => hasMcpSkill(repo)).length;
+const commercialTotal = (liveCatalog.repos ?? []).filter((repo) => repo.commercialUse).length;
+const nonCommercialTotal = (liveCatalog.repos ?? []).filter((repo) => repo.nonCommercial === true).length;
+const nonCommercialPage = Math.min(nonCommercialTotal, 24);
 
 try {
   for (const viewport of [
@@ -117,7 +120,13 @@ try {
       catalog.count >= 1300 && cards === 24,
       moreText,
     );
-    check(`[${viewport.name}] 푸터 수록 현황`, stats.includes(String(catalog.count)), stats);
+    check(
+      `[${viewport.name}] 푸터 수록 현황`,
+      stats.includes(String(catalog.count)) &&
+        stats.includes(`상업 무료 ${commercialTotal}`) &&
+        stats.includes(`비상업 전용 ${nonCommercialTotal}`),
+      stats,
+    );
 
     // 칩 비율: 고정 min-width를 풀고 글자 길이에 맞춘 자연 폭·34~36px 높이·13.5px 글자
     const tabBalance = await page.evaluate(() => {
@@ -183,7 +192,7 @@ try {
     );
     check(
       `[${viewport.name}] 필터 칩 자연 폭·높이 통일`,
-      chipBalance.chips.length === 5 && chipBalance.display === 'flex' && chipBalance.wrap === 'wrap' && chipFits,
+      chipBalance.chips.length === 6 && chipBalance.display === 'flex' && chipBalance.wrap === 'wrap' && chipFits,
       `${chipBalance.chips.map((chip) => `${chip.label} ${chip.w}/${chip.t}`).join(' · ')} · 높이 ${chipBalance.chips[0]?.h}`,
     );
     await page.click('#filter-toggle');
@@ -266,6 +275,45 @@ try {
         mcpHashState.count.includes(String(mcpTotal)),
       mcpHashState.count,
     );
+
+    // 비상업 전용 필터: #f=noncommercial 링크로 바로 열고, 카드 배지가 `{license} · 비상업 전용` 한 줄인지
+    await page.goto(`${BASE}#f=noncommercial`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.card');
+    const ncLive = await page.evaluate(() => {
+      const chip = document.querySelector('.chip[data-filter="noncommercial"]');
+      const cards = [...document.querySelectorAll('.card')];
+      return {
+        panelOpen: !document.getElementById('filter-panel').hidden,
+        chipCount: document.querySelectorAll('#chips .chip').length,
+        chip: chip?.textContent.trim() ?? '',
+        pressed: chip?.getAttribute('aria-pressed'),
+        cards: cards.length,
+        badges: document.querySelectorAll('.card .badge-noncommercial').length,
+        conditionalBadges: document.querySelectorAll('.card .badge-conditional').length,
+        count: document.getElementById('count').textContent.replace(/\s+/g, ' ').trim(),
+        labels: cards.map((card) => card.querySelector('.badge-noncommercial')?.textContent.trim() ?? ''),
+        rows: cards.map((card) => {
+          const badges = [...card.querySelector('.badges').children];
+          return new Set(badges.map((node) => Math.round(node.getBoundingClientRect().top))).size;
+        }),
+      };
+    });
+    check(
+      `[${viewport.name}] 비상업 전용 필터·배지 — ${nonCommercialTotal}개 중 ${ncLive.cards}개`,
+      ncLive.panelOpen &&
+        ncLive.chipCount === 6 &&
+        ncLive.chip === '비상업 전용' &&
+        ncLive.pressed === 'true' &&
+        ncLive.cards === nonCommercialPage &&
+        ncLive.badges === nonCommercialPage &&
+        ncLive.conditionalBadges === 0 &&
+        ncLive.count.includes(String(nonCommercialTotal)) &&
+        ncLive.labels.every((label) => / · 비상업 전용$/.test(label)) &&
+        ncLive.rows.every((rows) => rows === 1),
+      `${ncLive.count} · 배지 ${ncLive.badges} · 조건 배지 ${ncLive.conditionalBadges} · 예: ${ncLive.labels[0]} · 한 줄 ${ncLive.rows.every((rows) => rows === 1)}`,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await page.screenshot({ path: `${OUT}/${TAG}-noncommercial-${viewport.name}.png` });
 
     // 첫 화면으로 돌아와 정렬·칩 상태를 확인하고 캡처
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });

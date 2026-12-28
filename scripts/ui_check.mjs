@@ -204,6 +204,7 @@ async function main() {
   const koreanCount = repos.filter((repo) => repo.koreanDocs).length;
   const commercialCount = repos.filter((repo) => repo.commercialUse).length;
   const conditionalCount = repos.filter((repo) => repo.conditionalLicense).length;
+  const nonCommercialCount = repos.filter((repo) => repo.nonCommercial === true).length;
   const mcpCount = repos.filter((repo) => hasMcpSkill(repo)).length;
   const mcpKoreanCount = repos.filter((repo) => hasMcpSkill(repo) && repo.koreanDocs).length;
   const chartHits = expectedNames(repos, { query: '차트' });
@@ -211,6 +212,8 @@ async function main() {
   const starsFirst = expectedNames(repos, { sort: 'stars' })[0];
   const nameFirst = expectedNames(repos, { sort: 'name' })[0];
   const frontendNames = expectedNames(repos, { category: 'frontend' });
+  // 비상업 전용 필터 첫 카드(스타 많은 순)의 전체 저장소 이름 — data-repo 선택자에 쓴다
+  const ncFirstRepo = selectRepos(repos, { filters: ['noncommercial'], sort: 'stars' })[0]?.repo ?? '';
 
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -396,7 +399,7 @@ async function main() {
           belowGrid: node.getBoundingClientRect().top > document.querySelector('.grid').getBoundingClientRect().bottom,
         };
       });
-      const expectedStats = `${total}개 저장소 · 한국어 문서 ${koreanCount} · 상업 무료 ${commercialCount}${conditionalCount > 0 ? ` · 소스 공개 조건 ${conditionalCount}` : ''} · Docker ${dockerCount}`;
+      const expectedStats = `${total}개 저장소 · 한국어 문서 ${koreanCount} · 상업 무료 ${commercialCount}${conditionalCount > 0 ? ` · 소스 공개 조건 ${conditionalCount}` : ''}${nonCommercialCount > 0 ? ` · 비상업 전용 ${nonCommercialCount}` : ''} · Docker ${dockerCount}`;
       check(
         `[${viewport.name}] 수록 현황은 푸터 한 줄`,
         footerStats?.inFooter && footerStats.belowGrid && footerStats.text === expectedStats && footerStats.fontSize <= 13.5,
@@ -886,7 +889,7 @@ async function main() {
         collapsed.expanded === 'false' &&
           collapsed.hidden &&
           collapsed.panelHeight === 0 &&
-          collapsed.chips === 5 &&
+          collapsed.chips === 6 &&
           collapsed.badgeHidden &&
           collapsed.searchVisible &&
           collapsed.sortVisible,
@@ -1038,7 +1041,7 @@ async function main() {
       }));
       check(
         `[${viewport.name}] 세부 필터 펼침`,
-        opened.expanded === 'true' && opened.height > 0 && opened.items === 5,
+        opened.expanded === 'true' && opened.height > 0 && opened.items === 6,
         `height ${opened.height}px · 칩 ${opened.items}개`,
       );
 
@@ -1081,7 +1084,7 @@ async function main() {
         );
         check(
           `[${viewport.name}] 필터 칩도 글자에 맞춘 자연 폭(${expectedRows}줄·같은 높이)`,
-          boxes.length === 5 &&
+          boxes.length === 6 &&
             chipShape.display === 'flex' &&
             chipShape.flexWrap === 'wrap' &&
             rows.length === expectedRows &&
@@ -1237,7 +1240,7 @@ async function main() {
       const mcpTitles = await page.$$eval('.card-title', (titles) => titles.map((title) => title.textContent.trim()));
       check(
         `[${viewport.name}] MCP · 스킬 필터 — ${mcpCount}개 중 ${mcpPage}개 표시`,
-        mcpState.chips === 5 &&
+        mcpState.chips === 6 &&
           mcpState.label === 'MCP · 스킬' &&
           mcpState.pressed === 'true' &&
           mcpState.hash.includes('f=mcp') &&
@@ -1294,6 +1297,98 @@ async function main() {
         andCount === commercialPage && /조건에 맞는 \d+개/.test(await page.$eval('#count', (node) => node.textContent)),
         `${andCount}개 표시`,
       );
+
+      // 필터: 비상업 전용 — nonCommercial 9개만 나오고, 카드 배지는 `{license} · 비상업 전용` 한 줄
+      await page.click('#reset');
+      await page.waitForFunction((expected) => document.querySelectorAll('.card').length === expected, {}, rendered);
+      await page.click('.chip[data-filter="noncommercial"]');
+      const nonCommercialPage = firstPageCount(nonCommercialCount);
+      await page.waitForFunction(
+        (expected) => document.querySelectorAll('.card').length === expected,
+        {},
+        nonCommercialPage,
+      );
+      const ncState = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('.card')].map((card) => {
+          const badges = card.querySelector('.badges');
+          const boxes = [...badges.children].map((node) => node.getBoundingClientRect());
+          const badgeBox = badges.getBoundingClientRect();
+          const licenseBadge = card.querySelector('.badge-noncommercial');
+          const style = licenseBadge ? getComputedStyle(licenseBadge) : null;
+          return {
+            title: card.querySelector('.card-title')?.textContent.trim() ?? '',
+            badges: [...badges.children].map((node) => node.textContent.trim()),
+            rows: new Set(boxes.map((box) => Math.round(box.top))).size,
+            fits: boxes.every((box) => box.left >= badgeBox.left - 1 && box.right <= badgeBox.right + 1),
+            licenseStyle: style ? `${style.color} / ${style.backgroundColor}` : '',
+          };
+        });
+        const chip = document.querySelector('.chip[data-filter="noncommercial"]');
+        return {
+          chipCount: document.querySelectorAll('#chips .chip').length,
+          label: chip?.textContent.trim() ?? '',
+          pressed: chip?.getAttribute('aria-pressed'),
+          hash: location.hash,
+          cards,
+          badgeCount: document.querySelectorAll('.card .badge-noncommercial').length,
+          conditionalBadges: document.querySelectorAll('.card .badge-conditional').length,
+          count: document.getElementById('count').textContent.replace(/\s+/g, ' ').trim(),
+        };
+      });
+      const ncNames = expectedNames(repos, { filters: ['noncommercial'], sort: 'stars' });
+      check(
+        `[${viewport.name}] 비상업 전용 필터 — ${nonCommercialCount}개 중 ${nonCommercialPage}개 표시`,
+        ncState.chipCount === 6 &&
+          ncState.label === '비상업 전용' &&
+          ncState.pressed === 'true' &&
+          ncState.hash.includes('f=noncommercial') &&
+          ncState.cards.length === nonCommercialPage &&
+          ncState.cards.map((card) => card.title).join(',') === firstPage(ncNames).join(',') &&
+          ncState.badgeCount === nonCommercialPage &&
+          ncState.conditionalBadges === 0 &&
+          ncState.count.includes(String(nonCommercialCount)) &&
+          ncState.cards.every((card) => card.badges.some((label) => label.endsWith(' · 비상업 전용'))) &&
+          ncState.cards.every((card) => card.badges.every((label) => !label.includes('소스 공개 조건'))),
+        `${ncState.cards.length}개 표시 · ${ncState.count} · 배지 ${ncState.badgeCount} · 조건 배지 ${ncState.conditionalBadges} · ${ncState.hash}`,
+      );
+      check(
+        `[${viewport.name}] 비상업 전용 배지 한 줄 유지(접힘·넘침 없음)`,
+        ncState.cards.length === nonCommercialCount &&
+          ncState.cards.every((card) => card.rows === 1 && card.fits) &&
+          new Set(ncState.cards.map((card) => card.licenseStyle)).size === 1 &&
+          !ncState.cards.some((card) => card.licenseStyle === ''),
+        `${ncState.cards
+          .map((card) => `${card.title}[${card.badges.join('|')}] ${card.rows}줄`)
+          .slice(0, 3)
+          .join(' / ')} · 색 ${ncState.cards[0]?.licenseStyle}`,
+      );
+      await settle(page);
+      await screenshot(page, path.join(OUT_DIR, `filter-noncommercial-${viewport.name}.png`), viewport);
+      // 비상업 전용 카드 상세 모달: 판정 칩도 `{license} · 비상업 전용`(rose)으로 표시되고 상업 무료/조건 배지가 아니다
+      await page.click(`.card[data-repo="${ncFirstRepo}"]`);
+      await page.waitForSelector('dialog[open]');
+      const ncDialog = await page.evaluate(() => {
+        const chip = document.querySelector('dialog[open] .judgment[data-kind="noncommercial"]');
+        const style = chip ? getComputedStyle(chip) : null;
+        return {
+          label: chip?.textContent.trim() ?? '',
+          state: chip?.getAttribute('data-state') ?? '',
+          color: style ? `${style.color} / ${style.backgroundColor}` : '',
+          commercialOn: document.querySelectorAll('dialog[open] .judgment[data-kind="commercial"][data-state="on"]').length,
+          conditional: document.querySelectorAll('dialog[open] .judgment[data-kind="conditional"]').length,
+        };
+      });
+      check(
+        `[${viewport.name}] 비상업 전용 카드 상세 판정 칩`,
+        / · 비상업 전용$/.test(ncDialog.label) &&
+          ncDialog.state === 'on' &&
+          ncDialog.commercialOn === 0 &&
+          ncDialog.conditional === 0,
+        `"${ncDialog.label}" · ${ncDialog.state} · ${ncDialog.color}`,
+      );
+      await screenshot(page, path.join(OUT_DIR, `detail-noncommercial-${viewport.name}.png`), viewport);
+      await page.click('.detail-close');
+      await page.waitForFunction(() => !document.querySelector('dialog[open]'));
 
       // 필터 해제 + 정렬
       await page.click('#reset');

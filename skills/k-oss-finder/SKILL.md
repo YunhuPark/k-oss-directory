@@ -114,7 +114,7 @@ node <스킬 폴더>/scripts/find.mjs --project <프로젝트 폴더> --query "<
 | 목적 일치 | 이름·요약이 축의 기능과 **다른 일**을 하면 탈락 (예: PDF *생성* 라이브러리를 PDF *입력 처리*에, 번역 문서 목록을 i18n 라이브러리로) | `summary`·`matchedReason`·`category` |
 | 보관됨 | `archived`는 기본 제외. `--include-archived`로만 나오고 `보관됨·감점`이 붙는다 → 추천 금지 | `matchedReason` |
 | 방치 | 최근 푸시가 **1년 이상** 지났으면 탈락. 3개월 밖이면 탈락은 아니고 **주의 문구로만** 남긴다 | `pushedAt`·`recent`·`최근 3개월 밖 푸시(YYYY-MM-DD)` |
-| 라이선스 | 상업 서비스에 못 쓰는 조건이면 탈락. `conditionalLicense: true`(AGPL·GPL 등)는 **반드시 "소스 공개 조건"과 라이선스명을 명시**하고 "상업 무료"라고 쓰지 않는다. `summary`의 `※ ...` 주의 문구는 그대로 옮긴다 | `commercialUse`·`conditionalLicense`·`license`·`summary`의 `※` |
+| 라이선스 | 상업 서비스에 못 쓰는 조건이면 탈락. `nonCommercial: true`(CC-BY-NC·NPOSL·연구 전용 등)는 **반드시 "비상업 전용"과 라이선스명을 명시**하고 상업 서비스 후보로 쓰지 않는다. `conditionalLicense: true`(AGPL·GPL 등)는 **반드시 "소스 공개 조건"과 라이선스명을 명시**하고 "상업 무료"라고 쓰지 않는다. `summary`의 `※ ...` 주의 문구는 그대로 옮긴다 | `commercialUse`·`conditionalLicense`·`nonCommercial`·`license`·`summary`의 `※` |
 | 기술 적합 | 프로젝트가 **실제로 돌릴 수 없는 런타임·언어**면 탈락 (브라우저 PWA에 C++ 엔진, Cloudflare Worker에 Python 도구, Node 스케줄러 전용을 브라우저에). `언어 일치`가 있으면 가산, `언어 유사`(TypeScript↔JavaScript 등)는 참고 | `language`·`matchedReason` |
 
 - 각 축에서 **가장 잘 맞는 1~2개만** 남기고, 전체 **3~5개**로 압축한다. 5개보다 적으면 **있는 만큼만** 쓴다 — 채우려고 부적합한 항목을 넣지 않는다.
@@ -149,7 +149,7 @@ node <스킬 폴더>/scripts/find.mjs --project <프로젝트 폴더> --query "<
 
 - 상단 2줄: **파악한 프로젝트 요약(정체성 + 스택)** + **이번에 탐색한 축 2~4개**. 1단계에서 코드로 확인한 내용만 쓴다.
 - 각 추천 항목: `저장소명 · ★ · 언어 · 라이선스(상업 무료 / 주의 문구)` / **붙일 위치** / **추천 이유와 주의점 한 줄** / **링크**. 축별로 묶으면 어느 축이 어떤 추천으로 이어졌는지 보인다.
-- 라이선스 표기: `commercialUse=true` → `(상업 무료)`. `conditionalLicense=true` → `(소스 공개 조건: AGPL-3.0)`처럼 쓰고 "상업 무료"라고 하지 않는다. 그 밖 → `(비상업: 라이선스명)`. `※` 주의 문구가 있으면 한 글자도 바꾸지 말고 옮긴다.
+- 라이선스 표기: `commercialUse=true` → `(상업 무료)`. `nonCommercial=true` → `(비상업 전용: CC-BY-NC-4.0)`처럼 쓰고 "상업 무료"라고 하지 않는다. `conditionalLicense=true` → `(소스 공개 조건: AGPL-3.0)`처럼 쓰고 "상업 무료"라고 하지 않는다. 그 밖 → `(비상업: 라이선스명)`. `※` 주의 문구가 있으면 한 글자도 바꾸지 말고 옮긴다.
 - "왜 맞나"는 `matchedReason`을 줄이고, 사용자의 요구·축과 어떻게 이어지는지 한 줄 덧붙인다.
 - 추천이 0개인 축은 본문에 억지로 채우지 말고 하단 **"카탈로그에 없었던 축"**으로 옮긴다(없으면 생략).
 - 하단 **다음 행동 제안**은 한 줄: 가장 먼저 붙여 볼 1개와 어디서 시작할지(파일·명령).
@@ -165,7 +165,7 @@ node <스킬 폴더>/scripts/find.mjs --project <프로젝트 폴더> --query "<
 | `--category <frontend\|ai\|backend\|tool\|learn>` | 분류 필터 |
 | `--lang <언어>` | 저장소 주요 언어 필터(예: `Python`, `TypeScript`, `Go`, `Dart`) |
 | `--korean` | 한국어 문서가 있는 저장소만 |
-| `--commercial-only` | 상업 무료(`commercialUse=true`)만 — 소스 공개 조건(AGPL·GPL 등) 제외 |
+| `--commercial-only` | 상업 무료(`commercialUse=true`)만 — 소스 공개 조건(AGPL·GPL 등)·비상업 전용 제외 |
 | `--include-copyleft` | 소스 공개 조건 저장소를 감점 없이 동등하게 후보로 |
 | `--include-archived` | 보관된 저장소도 포함(기본 제외, 포함해도 감점) |
 | `--refresh` | 카탈로그를 강제로 새로 받음(기본 6시간 캐시) |
@@ -279,4 +279,4 @@ find.mjs --project . --query "웹 크롤링"       # ③ → 후보 83개 (일�
   - **README 키워드 정제** — 코드 블록·인라인 코드·표·URL·경로·`owner/repo`·파일 이름·`<details>`·라이선스 메모/수록 현황/판정 기준/검증/로드맵 섹션을 걷어낸 산문에서만 키워드를 뽑고, `description`·폴더 이름 키워드를 먼저 둔다. `결제 금액`·`문서 길이` 같은 명사구도 키워드로 세지 않는다.
   - 프로젝트 키워드 신호는 유의어로 넓히지 않는다(`image`→`canvas`, `scraper`→`봇` 같은 번짐 방지). 검색어(`--query`)와 프레임워크·의존성 신호만 유의어 확장을 쓴다.
   - **저신뢰 모드** — `--query` 없이 프레임워크·의존성 신호가 0개면 경고를 내고, 서로 다른 키워드 신호 2개 이상을 맞힌 항목만 최대 3개까지 참고 후보로 표시한다.
-- 배율: 언어 일치 ×1.20(유사 ×1.10), 최근 3개월 푸시 ×1.10, 상업 무료 ×1.15, 소스 공개 조건 ×0.80(`--include-copyleft`면 없음), 보관됨 ×0.50, 이미 의존성에 있는 라이브러리 ×0.50.
+- 배율: 언어 일치 ×1.20(유사 ×1.10), 최근 3개월 푸시 ×1.10, 상업 무료 ×1.15, 소스 공개 조건 ×0.80(`--include-copyleft`면 없음), 비상업 전용 ×0.80(항상), 보관됨 ×0.50, 이미 의존성에 있는 라이브러리 ×0.50.
