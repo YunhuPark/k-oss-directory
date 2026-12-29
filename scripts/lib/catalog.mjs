@@ -402,7 +402,9 @@ export async function buildCatalog({ curatedList, client, now = new Date(), prev
     } catch (error) {
       const reason = String(error.message ?? error);
       errors.push({ repo: curated.repo, stage: 'repo', reason });
-      return previous.get(curated.repo) ?? buildStaleEntry(curated, now);
+      const prev = previous.get(curated.repo);
+      // Preserve the last known values, but never present a failed refresh as current.
+      return prev ? { ...prev, stale: true } : buildStaleEntry(curated, now);
     }
   }
 
