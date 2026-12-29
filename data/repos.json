@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -23027,6 +23027,36 @@
       "licenseSource": "curated",
       "addedAt": "2026-12-28",
       "addedVia": "starred"
+    },
+    {
+      "repo": "thisnick/agent-wechat",
+      "vendor": "thisnick",
+      "category": "tool",
+      "summary": "공식 위챗 앱 없이 위챗 계정을 쓰는 오픈소스 데스크톱·CLI(wx)·HTTP/WebSocket API 클라이언트. 대화·그룹, 원본 사진·영상·음성, 통화, 모멘트, 즐겨찾기, 이체·홍바오 상태를 다루고 OpenClaw AI 에이전트 플러그인(도구 21종)과 WASM/Node.js용 wechat-protocol 크레이트를 함께 제공한다. ※ 비공식 클라이언트(위챗 약관상 계정 제한 가능)",
+      "tags": [
+        "Rust",
+        "위챗",
+        "CLI",
+        "데스크톱",
+        "AI 에이전트"
+      ],
+      "addedAt": "2026-12-29",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "Gamer92000/echo-dot-assist",
+      "vendor": "Gamer92000",
+      "category": "tool",
+      "summary": "아마존 에코(Echo Dot 2~5, Echo 2·4, Echo Show 5·8, Echo Input)를 홈어시스턴트 로컬 음성 위성으로 바꾸는 C 데몬(hassmic). 아마존의 마이크 처리·웨이크워드는 그대로 두고 알렉사만 ESPHome·Wyoming 로컬 음성 비서로 바꾸며 방화벽으로 아마존 클라우드 연결을 막는다. ※ 부트로더 언락·벽돌 위험 · AI 작성 미감사 코드 · freeaptx(LGPL-2.1) 정적 링크",
+      "tags": [
+        "C",
+        "홈어시스턴트",
+        "에코",
+        "음성 비서",
+        "ESPHome"
+      ],
+      "addedAt": "2026-12-29",
+      "addedVia": "trending"
     }
   ]
 }
