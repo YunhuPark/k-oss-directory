@@ -70,6 +70,9 @@ export function hasMcpSkill(repo) {
 export const FILTERS = [
   { key: 'korean', label: '한국어 문서', test: (repo) => repo.koreanDocs === true },
   { key: 'commercial', label: '상업 무료', test: (repo) => repo.commercialUse === true },
+  // 상업 사용은 되지만 수정본 배포·네트워크 제공 시 소스 공개 의무가 붙는 라이선스(GPL·AGPL·LGPL·CC-BY-SA 등).
+  // 카드의 `소스 공개 조건` 배지와 같은 값(conditionalLicense)을 본다.
+  { key: 'conditional', label: '소스 공개 조건', test: (repo) => repo.conditionalLicense === true },
   // 비영리·연구 전용(상업 이용 금지)은 상업 무료·소스 공개 조건과 따로 거른다.
   { key: 'noncommercial', label: '비상업 전용', test: (repo) => repo.nonCommercial === true },
   { key: 'docker', label: 'Docker', test: (repo) => repo.docker === true },

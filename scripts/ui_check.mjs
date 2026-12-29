@@ -214,6 +214,9 @@ async function main() {
   const frontendNames = expectedNames(repos, { category: 'frontend' });
   // 비상업 전용 필터 첫 카드(스타 많은 순)의 전체 저장소 이름 — data-repo 선택자에 쓴다
   const ncFirstRepo = selectRepos(repos, { filters: ['noncommercial'], sort: 'stars' })[0]?.repo ?? '';
+  // 소스 공개 조건 필터 첫 카드(스타 많은 순)와 `소스 공개 조건 ∩ 한국어 문서` 건수
+  const conditionalFirstRepo = selectRepos(repos, { filters: ['conditional'], sort: 'stars' })[0]?.repo ?? '';
+  const conditionalKoreanCount = repos.filter((repo) => repo.conditionalLicense === true && repo.koreanDocs === true).length;
 
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -889,7 +892,7 @@ async function main() {
         collapsed.expanded === 'false' &&
           collapsed.hidden &&
           collapsed.panelHeight === 0 &&
-          collapsed.chips === 6 &&
+          collapsed.chips === 7 &&
           collapsed.badgeHidden &&
           collapsed.searchVisible &&
           collapsed.sortVisible,
@@ -1041,7 +1044,7 @@ async function main() {
       }));
       check(
         `[${viewport.name}] 세부 필터 펼침`,
-        opened.expanded === 'true' && opened.height > 0 && opened.items === 6,
+        opened.expanded === 'true' && opened.height > 0 && opened.items === 7,
         `height ${opened.height}px · 칩 ${opened.items}개`,
       );
 
@@ -1075,7 +1078,8 @@ async function main() {
         const boxes = chipShape.boxes;
         const heights = boxes.map((box) => box.height);
         const rows = [...new Set(boxes.map((box) => box.top))];
-        const expectedRows = viewport.width < 560 ? 2 : 1;
+        // 360px에서는 7칩이 자연스럽게 3줄로 접힌다(한국어 문서·상업 무료 / 소스 공개 조건·비상업 전용 / Docker·최근 3개월·MCP · 스킬).
+        const expectedRows = viewport.width < 560 ? 3 : 1;
         // 줄마다 첫 칩의 왼쪽 끝이 맞고, 같은 줄 칩은 높이가 같다.
         const rowStarts = rows.map((top) => boxes.find((box) => box.top === top).left);
         const aligned = new Set(rowStarts).size === 1;
@@ -1084,7 +1088,7 @@ async function main() {
         );
         check(
           `[${viewport.name}] 필터 칩도 글자에 맞춘 자연 폭(${expectedRows}줄·같은 높이)`,
-          boxes.length === 6 &&
+          boxes.length === 7 &&
             chipShape.display === 'flex' &&
             chipShape.flexWrap === 'wrap' &&
             rows.length === expectedRows &&
@@ -1240,7 +1244,7 @@ async function main() {
       const mcpTitles = await page.$$eval('.card-title', (titles) => titles.map((title) => title.textContent.trim()));
       check(
         `[${viewport.name}] MCP · 스킬 필터 — ${mcpCount}개 중 ${mcpPage}개 표시`,
-        mcpState.chips === 6 &&
+        mcpState.chips === 7 &&
           mcpState.label === 'MCP · 스킬' &&
           mcpState.pressed === 'true' &&
           mcpState.hash.includes('f=mcp') &&
@@ -1298,6 +1302,158 @@ async function main() {
         `${andCount}개 표시`,
       );
 
+      // 필터: 소스 공개 조건 — conditionalLicense 174개만 나오고, 카드 배지는 `{license} · 소스 공개 조건` 한 줄
+      await page.click('#reset');
+      await page.waitForFunction((expected) => document.querySelectorAll('.card').length === expected, {}, rendered);
+      await page.click('.chip[data-filter="conditional"]');
+      const conditionalPage = firstPageCount(conditionalCount);
+      await page.waitForFunction(
+        (expected) => document.querySelectorAll('.card').length === expected,
+        {},
+        conditionalPage,
+      );
+      const condState = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('.card')].map((card) => {
+          const badges = card.querySelector('.badges');
+          const boxes = [...badges.children].map((node) => node.getBoundingClientRect());
+          const badgeBox = badges.getBoundingClientRect();
+          const licenseBadge = card.querySelector('.badge-conditional');
+          const style = licenseBadge ? getComputedStyle(licenseBadge) : null;
+          const licenseBox = licenseBadge?.getBoundingClientRect();
+          return {
+            title: card.querySelector('.card-title')?.textContent.trim() ?? '',
+            badges: [...badges.children].map((node) => node.textContent.trim()),
+            fits: boxes.every((box) => box.left >= badgeBox.left - 1 && box.right <= badgeBox.right + 1),
+            licenseStyle: style ? `${style.color} / ${style.backgroundColor}` : '',
+            // 라이선스 배지 자체가 한 줄이고 카드 밖으로 넘치지 않는지(줄바꿈은 칩 안이 아니라 배지 줄 사이에서만 일어난다)
+            licenseOneLine:
+              Boolean(licenseBadge) &&
+              style.whiteSpace === 'nowrap' &&
+              licenseBadge.scrollWidth <= licenseBadge.clientWidth + 1 &&
+              licenseBox.height <= 28 &&
+              licenseBox.right <= badgeBox.right + 1,
+          };
+        });
+        const chip = document.querySelector('.chip[data-filter="conditional"]');
+        return {
+          chips: [...document.querySelectorAll('#chips .chip')].map((node) => node.textContent.trim()),
+          chipCount: document.querySelectorAll('#chips .chip').length,
+          label: chip?.textContent.trim() ?? '',
+          pressed: chip?.getAttribute('aria-pressed'),
+          hash: location.hash,
+          cards,
+          badgeCount: document.querySelectorAll('.card .badge-conditional').length,
+          commercialBadges: document.querySelectorAll('.card .badge-commercial').length,
+          nonCommercialBadges: document.querySelectorAll('.card .badge-noncommercial').length,
+          count: document.getElementById('count').textContent.replace(/\s+/g, ' ').trim(),
+        };
+      });
+      const condNames = expectedNames(repos, { filters: ['conditional'], sort: 'stars' });
+      check(
+        `[${viewport.name}] 소스 공개 조건 필터 — ${conditionalCount}개 중 ${conditionalPage}개 표시`,
+        condState.chipCount === 7 &&
+          condState.chips[2] === '소스 공개 조건' &&
+          condState.label === '소스 공개 조건' &&
+          condState.pressed === 'true' &&
+          condState.hash.includes('f=conditional') &&
+          condState.cards.length === conditionalPage &&
+          condState.cards.map((card) => card.title).join(',') === firstPage(condNames).join(',') &&
+          condState.badgeCount === conditionalPage &&
+          condState.commercialBadges === 0 &&
+          condState.nonCommercialBadges === 0 &&
+          condState.count.includes(String(conditionalCount)) &&
+          condState.cards.every((card) => card.badges.some((label) => label.endsWith(' · 소스 공개 조건'))) &&
+          condState.cards.every((card) => card.badges.every((label) => !label.includes('비상업 전용'))),
+        `${condState.cards.length}개 표시 · ${condState.count} · 배지 ${condState.badgeCount} · 상업 무료 배지 ${condState.commercialBadges} · 비상업 배지 ${condState.nonCommercialBadges} · ${condState.hash}`,
+      );
+      check(
+        `[${viewport.name}] 소스 공개 조건 배지 한 줄 유지(배지 줄 안 넘침·글자 줄바꿈 없음)`,
+        condState.cards.every((card) => card.fits && card.licenseOneLine) &&
+          new Set(condState.cards.map((card) => card.licenseStyle)).size === 1 &&
+          !condState.cards.some((card) => card.licenseStyle === ''),
+        `${condState.cards
+          .map((card) => `${card.title}[${card.badges.join('|')}]`)
+          .slice(0, 3)
+          .join(' / ')} · 색 ${condState.cards[0]?.licenseStyle}`,
+      );
+      await settle(page);
+      await screenshot(page, path.join(OUT_DIR, `filter-conditional-${viewport.name}.png`), viewport);
+      // 소스 공개 조건 카드 상세 모달: 판정 칩도 `{license} · 소스 공개 조건`으로 표시되고 상업 무료/비상업 배지가 아니다
+      await page.click(`.card[data-repo="${conditionalFirstRepo}"]`);
+      await page.waitForSelector('dialog[open]');
+      const condDialog = await page.evaluate(() => {
+        const chip = document.querySelector('dialog[open] .judgment[data-kind="conditional"]');
+        const style = chip ? getComputedStyle(chip) : null;
+        return {
+          label: chip?.textContent.trim() ?? '',
+          state: chip?.getAttribute('data-state') ?? '',
+          color: style ? `${style.color} / ${style.backgroundColor}` : '',
+          commercialOn: document.querySelectorAll('dialog[open] .judgment[data-kind="commercial"][data-state="on"]').length,
+          nonCommercial: document.querySelectorAll('dialog[open] .judgment[data-kind="noncommercial"]').length,
+        };
+      });
+      check(
+        `[${viewport.name}] 소스 공개 조건 카드 상세 판정 칩`,
+        / · 소스 공개 조건$/.test(condDialog.label) &&
+          condDialog.state === 'on' &&
+          condDialog.commercialOn === 0 &&
+          condDialog.nonCommercial === 0,
+        `"${condDialog.label}" · ${condDialog.state} · ${condDialog.color}`,
+      );
+      await screenshot(page, path.join(OUT_DIR, `detail-conditional-${viewport.name}.png`), viewport);
+      await page.click('.detail-close');
+      await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+      // 복수 필터: 소스 공개 조건 ∩ 한국어 문서 → 둘 다 맞는 항목만
+      await page.click('.chip[data-filter="korean"]');
+      await page.waitForFunction(
+        (expected) => document.querySelectorAll('.card').length === expected,
+        {},
+        firstPageCount(conditionalKoreanCount),
+      );
+      const condKoreanState = await page.evaluate(() => ({
+        cards: document.querySelectorAll('.card').length,
+        badge: document.getElementById('filter-count').textContent,
+        badges: document.querySelectorAll('.card .badge-conditional').length,
+        hash: location.hash,
+        count: document.getElementById('count').textContent.replace(/\s+/g, ' ').trim(),
+      }));
+      check(
+        `[${viewport.name}] 소스 공개 조건 ∩ 한국어 문서`,
+        condKoreanState.cards === firstPageCount(conditionalKoreanCount) &&
+          condKoreanState.badge === '2' &&
+          condKoreanState.badges === firstPageCount(conditionalKoreanCount) &&
+          condKoreanState.hash.includes('conditional') &&
+          condKoreanState.hash.includes('korean') &&
+          condKoreanState.count.includes(String(conditionalKoreanCount)),
+        `${condKoreanState.cards}개 표시 · ${conditionalKoreanCount}개 일치 · ${condKoreanState.count} · ${condKoreanState.hash}`,
+      );
+      // 빈 상태: 소스 공개 조건 ∩ 비상업 전용은 서로 배타적이라 0개 — 빈 안내가 뜬다
+      await page.click('.chip[data-filter="noncommercial"]');
+      await page.waitForFunction(() => !document.getElementById('empty').hidden);
+      const condEmpty = await page.evaluate(() => ({
+        emptyShown: !document.getElementById('empty').hidden,
+        emptyTitle: document.querySelector('#empty .empty-title')?.textContent.trim() ?? '',
+        gridHidden: document.getElementById('grid').hidden,
+        cards: document.querySelectorAll('.card').length,
+        count: document.getElementById('count').textContent.replace(/\s+/g, ' ').trim(),
+        badge: document.getElementById('filter-count').textContent,
+        hash: location.hash,
+      }));
+      check(
+        `[${viewport.name}] 소스 공개 조건 ∩ 비상업 전용 → 0개 빈 상태`,
+        condEmpty.emptyShown &&
+          condEmpty.gridHidden &&
+          condEmpty.cards === 0 &&
+          condEmpty.emptyTitle === '조건에 맞는 저장소가 없습니다.' &&
+          condEmpty.count.includes('조건에 맞는 0개') &&
+          condEmpty.badge === '3' &&
+          condEmpty.hash.includes('conditional') &&
+          condEmpty.hash.includes('noncommercial'),
+        `${condEmpty.count} · ${condEmpty.emptyTitle} · ${condEmpty.hash}`,
+      );
+      await settle(page);
+      await screenshot(page, path.join(OUT_DIR, `filter-conditional-empty-${viewport.name}.png`), viewport);
+
       // 필터: 비상업 전용 — nonCommercial 9개만 나오고, 카드 배지는 `{license} · 비상업 전용` 한 줄
       await page.click('#reset');
       await page.waitForFunction((expected) => document.querySelectorAll('.card').length === expected, {}, rendered);
@@ -1338,7 +1494,7 @@ async function main() {
       const ncNames = expectedNames(repos, { filters: ['noncommercial'], sort: 'stars' });
       check(
         `[${viewport.name}] 비상업 전용 필터 — ${nonCommercialCount}개 중 ${nonCommercialPage}개 표시`,
-        ncState.chipCount === 6 &&
+        ncState.chipCount === 7 &&
           ncState.label === '비상업 전용' &&
           ncState.pressed === 'true' &&
           ncState.hash.includes('f=noncommercial') &&
