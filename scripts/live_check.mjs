@@ -50,6 +50,8 @@ const mcpTotal = (liveCatalog.repos ?? []).filter((repo) => hasMcpSkill(repo)).l
 const commercialTotal = (liveCatalog.repos ?? []).filter((repo) => repo.commercialUse).length;
 const nonCommercialTotal = (liveCatalog.repos ?? []).filter((repo) => repo.nonCommercial === true).length;
 const nonCommercialPage = Math.min(nonCommercialTotal, 24);
+const conditionalTotal = (liveCatalog.repos ?? []).filter((repo) => repo.conditionalLicense === true).length;
+const conditionalPage = Math.min(conditionalTotal, 24);
 
 try {
   for (const viewport of [
@@ -192,7 +194,7 @@ try {
     );
     check(
       `[${viewport.name}] 필터 칩 자연 폭·높이 통일`,
-      chipBalance.chips.length === 6 && chipBalance.display === 'flex' && chipBalance.wrap === 'wrap' && chipFits,
+      chipBalance.chips.length === 7 && chipBalance.display === 'flex' && chipBalance.wrap === 'wrap' && chipFits,
       `${chipBalance.chips.map((chip) => `${chip.label} ${chip.w}/${chip.t}`).join(' · ')} · 높이 ${chipBalance.chips[0]?.h}`,
     );
     await page.click('#filter-toggle');
@@ -276,6 +278,50 @@ try {
       mcpHashState.count,
     );
 
+    // 소스 공개 조건 필터: #f=conditional 링크로 바로 열고, 카드 배지가 `{license} · 소스 공개 조건` 한 줄인지
+    await page.goto(`${BASE}#f=conditional`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.card');
+    const condLive = await page.evaluate(() => {
+      const chip = document.querySelector('.chip[data-filter="conditional"]');
+      const cards = [...document.querySelectorAll('.card')];
+      return {
+        panelOpen: !document.getElementById('filter-panel').hidden,
+        chipCount: document.querySelectorAll('#chips .chip').length,
+        chip: chip?.textContent.trim() ?? '',
+        pressed: chip?.getAttribute('aria-pressed'),
+        cards: cards.length,
+        badges: document.querySelectorAll('.card .badge-conditional').length,
+        commercialBadges: document.querySelectorAll('.card .badge-commercial').length,
+        nonCommercialBadges: document.querySelectorAll('.card .badge-noncommercial').length,
+        count: document.getElementById('count').textContent.replace(/\s+/g, ' ').trim(),
+        labels: cards.map((card) => card.querySelector('.badge-conditional')?.textContent.trim() ?? ''),
+        singleLine: cards.every((card) => {
+          const badge = card.querySelector('.badge-conditional');
+          if (!badge) return false;
+          const box = badge.getBoundingClientRect();
+          const track = card.querySelector('.badges').getBoundingClientRect();
+          return box.height <= 28 && badge.scrollWidth <= badge.clientWidth + 1 && box.right <= track.right + 1;
+        }),
+      };
+    });
+    check(
+      `[${viewport.name}] 소스 공개 조건 필터·배지 — ${conditionalTotal}개 중 ${condLive.cards}개`,
+      condLive.panelOpen &&
+        condLive.chipCount === 7 &&
+        condLive.chip === '소스 공개 조건' &&
+        condLive.pressed === 'true' &&
+        condLive.cards === conditionalPage &&
+        condLive.badges === conditionalPage &&
+        condLive.commercialBadges === 0 &&
+        condLive.nonCommercialBadges === 0 &&
+        condLive.count.includes(String(conditionalTotal)) &&
+        condLive.labels.every((label) => / · 소스 공개 조건$/.test(label)) &&
+        condLive.singleLine,
+      `${condLive.count} · 배지 ${condLive.badges} · 상업 무료 배지 ${condLive.commercialBadges} · 비상업 배지 ${condLive.nonCommercialBadges} · 예: ${condLive.labels[0]} · 한 줄 ${condLive.singleLine}`,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await page.screenshot({ path: `${OUT}/${TAG}-conditional-${viewport.name}.png` });
+
     // 비상업 전용 필터: #f=noncommercial 링크로 바로 열고, 카드 배지가 `{license} · 비상업 전용` 한 줄인지
     await page.goto(`${BASE}#f=noncommercial`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.card');
@@ -301,7 +347,7 @@ try {
     check(
       `[${viewport.name}] 비상업 전용 필터·배지 — ${nonCommercialTotal}개 중 ${ncLive.cards}개`,
       ncLive.panelOpen &&
-        ncLive.chipCount === 6 &&
+        ncLive.chipCount === 7 &&
         ncLive.chip === '비상업 전용' &&
         ncLive.pressed === 'true' &&
         ncLive.cards === nonCommercialPage &&

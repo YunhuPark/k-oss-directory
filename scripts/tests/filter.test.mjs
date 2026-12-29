@@ -80,11 +80,37 @@ const repos = [
   },
 ];
 
-test('FILTER_KEYS: 칩 6종', () => {
-  assert.deepEqual(FILTER_KEYS, ['korean', 'commercial', 'noncommercial', 'docker', 'recent', 'mcp']);
-  assert.equal(FILTERS.length, 6);
+test('FILTER_KEYS: 칩 7종', () => {
+  assert.deepEqual(FILTER_KEYS, ['korean', 'commercial', 'conditional', 'noncommercial', 'docker', 'recent', 'mcp']);
+  assert.equal(FILTERS.length, 7);
+  assert.equal(FILTERS.find((filter) => filter.key === 'conditional').label, '소스 공개 조건');
   assert.equal(FILTERS.find((filter) => filter.key === 'noncommercial').label, '비상업 전용');
   assert.equal(FILTERS.at(-1).label, 'MCP · 스킬');
+});
+
+test('소스 공개 조건 필터: conditionalLicense 항목만 상업 무료·비상업 전용과 따로 거른다', () => {
+  const copyleft = { ...base, repo: 'x/agpl', name: 'agpl', commercialUse: false, conditionalLicense: true, koreanDocs: true };
+  const commercial = { ...base, repo: 'x/mit', name: 'mit', commercialUse: true, conditionalLicense: false };
+  const nc = { ...base, repo: 'fb/co-tracker', name: 'co-tracker', commercialUse: false, conditionalLicense: false, nonCommercial: true };
+  const all = [commercial, copyleft, nc];
+  assert.equal(passesFilters(copyleft, ['conditional']), true);
+  assert.equal(passesFilters(commercial, ['conditional']), false);
+  assert.equal(passesFilters(nc, ['conditional']), false);
+  assert.equal(passesFilters({ ...base, conditionalLicense: undefined }, ['conditional']), false);
+  // 값이 true일 때만 거른다(문자열·숫자 1 같은 느슨한 값은 제외).
+  assert.equal(passesFilters({ ...base, conditionalLicense: 1 }, ['conditional']), false);
+  assert.deepEqual(
+    selectRepos(all, { filters: ['conditional'], sort: 'stars' }).map((repo) => repo.name),
+    ['agpl'],
+  );
+  // 복수 필터: 소스 공개 조건 + 한국어 문서 → 둘 다 맞는 항목만
+  assert.deepEqual(
+    selectRepos(all, { filters: ['conditional', 'korean'], sort: 'stars' }).map((repo) => repo.name),
+    ['agpl'],
+  );
+  // 서로 배타적인 조합(소스 공개 조건 + 상업 무료/비상업 전용)은 빈 결과
+  assert.equal(selectRepos(all, { filters: ['conditional', 'commercial'] }).length, 0);
+  assert.equal(selectRepos(all, { filters: ['conditional', 'noncommercial'] }).length, 0);
 });
 
 test('비상업 전용 필터: nonCommercial 항목만 상업 무료·소스 공개 조건과 따로 거른다', () => {
