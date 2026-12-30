@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -23056,6 +23056,41 @@
         "ESPHome"
       ],
       "addedAt": "2026-12-29",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "shinyobjectz/raea",
+      "vendor": "shinyobjectz",
+      "category": "tool",
+      "summary": "AI에게 만들 것을 말하면 React·TypeScript(TSX)로 쓴 영상·모션 그래픽·3D·게임을 내 GPU로 렌더하는 엔진(Rust·Bevy). CLI(`raea render/play/check`)와 Claude Code용 에이전트 스킬(`skills/`, 플러그인)을 함께 제공하고 앱·엔진은 무료, Pro/Team 클라우드 기능은 별도 유료다. ※ FSL-1.1-ALv2: 경쟁 제품 금지, 2년 뒤 Apache-2.0 전환.",
+      "tags": [
+        "TypeScript",
+        "Rust",
+        "영상 렌더링",
+        "3D",
+        "AI 에이전트"
+      ],
+      "license": "FSL-1.1-ALv2",
+      "licenseName": "Functional Source License 1.1, ALv2 Future License",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-30",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "vendor": "infiniflow",
+      "category": "ai",
+      "summary": "심층 문서 이해(DeepDoc) 기반의 오픈소스 RAG 엔진이자 에이전트 네이티브 데이터베이스. 템플릿 청킹, Agentic Retrieval(Low~Ultra 사고 모드), 지식 컴파일(Wiki·Graph·Tree·PageIndex 등)과 근거 인용을 제공하고 Docker·에이전트 스킬·MCP 검색 도구(`/api/v1/mcp`)를 갖췄다. ※ 엔터프라이즈 에디션(EE)·클라우드(cloud.ragflow.io)는 별도 유료",
+      "tags": [
+        "Go",
+        "RAG",
+        "AI 에이전트",
+        "문서 이해",
+        "검색"
+      ],
+      "koreanDocs": true,
+      "docker": true,
+      "addedAt": "2026-12-30",
       "addedVia": "trending"
     }
   ]
