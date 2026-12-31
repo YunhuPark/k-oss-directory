@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -23091,6 +23091,55 @@
       "koreanDocs": true,
       "docker": true,
       "addedAt": "2026-12-30",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "cursor/plugins",
+      "vendor": "Cursor",
+      "category": "tool",
+      "summary": "Cursor 공식 플러그인 규격·마켓플레이스 저장소. 최상위 플러그인 17개와 `third_party/` 601개, 모두 618개의 플러그인(스킬·규칙·MCP 서버·에이전트)을 디렉터리별 `.cursor-plugin/plugin.json` 매니페스트로 제공한다. ※ 루트 LICENSE 파일 없음(README 및 플러그인별 MIT 확인), 외부 MCP 커넥터는 로그인 필요.",
+      "tags": [
+        "TypeScript",
+        "플러그인",
+        "MCP",
+        "Agent Skills",
+        "AI 에이전트"
+      ],
+      "license": "MIT",
+      "licenseName": "MIT License (루트 LICENSE 없음, README 표기 + 플러그인별 LICENSE)",
+      "licenseSource": "curated",
+      "addedAt": "2026-12-31",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "OpenBMB/VoxCPM",
+      "vendor": "OpenBMB",
+      "category": "ai",
+      "summary": "토크나이저 없이 연속 음성 표현을 확산 자기회귀(diffusion autoregressive)로 직접 생성하는 TTS 모델 VoxCPM2. 2B 파라미터로 한국어를 포함한 30개 언어를 지원하고, 자연어 설명만으로 목소리를 만드는 음성 디자인과 짧은 참고 음성으로 목소리를 복제하는 기능, 48kHz 출력, LoRA 파인튜닝·Docker를 함께 제공한다. ※ 코드·가중치 모두 Apache-2.0, 음성 복제 악용(사칭·사기·허위정보) 금지 명시.",
+      "tags": [
+        "Python",
+        "TTS",
+        "음성 복제",
+        "음성 디자인",
+        "한국어"
+      ],
+      "docker": true,
+      "addedAt": "2026-12-31",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "physicsdolphin/nv-uefi-unlocker",
+      "vendor": "physicsdolphin",
+      "category": "tool",
+      "summary": "NVIDIA RTX 20/30/40·GTX 16 그래픽카드의 반속 텐서 경로를 UEFI 드라이버 로드 전 단계에서 푸는 Rust 도구. VBIOS를 굽지 않고 USB로 부팅해 적용하며 전원을 끄면 원래대로 돌아온다. ※ GPL-2.0 소스 공개 조건 · NVIDIA 비공식 개조(보증·안정성·Secure Boot·전력/온도·내장 디스크 설치 시 잔류 주의)",
+      "tags": [
+        "Rust",
+        "NVIDIA",
+        "GPU",
+        "UEFI",
+        "리버스 엔지니어링"
+      ],
+      "addedAt": "2026-12-31",
       "addedVia": "trending"
     }
   ]
