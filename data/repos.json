@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -23140,6 +23140,86 @@
         "리버스 엔지니어링"
       ],
       "addedAt": "2026-12-31",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "bytedance/deer-flow",
+      "vendor": "ByteDance",
+      "category": "ai",
+      "summary": "서브에이전트·메모리·샌드박스·스킬을 오케스트레이션해 조사·코딩·제작 같은 장기 작업을 처리하는 오픈소스 슈퍼에이전트 하네스(DeerFlow 2.0, LangGraph·LangChain 기반). 파일시스템·메모리·격리 셸 샌드박스와 Claude Code 연동을 갖추고 Docker·로컬 실행을 지원하며, 한국어 README(`README_ko.md`)를 제공한다.",
+      "tags": [
+        "Python",
+        "AI 에이전트",
+        "슈퍼에이전트",
+        "서브에이전트",
+        "Docker"
+      ],
+      "docker": true,
+      "addedAt": "2027-01-01",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "OpenBMB/MiniCPM-o",
+      "vendor": "OpenBMB",
+      "category": "ai",
+      "summary": "보고·듣고·말하면서 생각하고 행동하는 오픈소스 옴니모달 모델 MiniCPM-o 5.5(35B-A3B MoE). 실시간 영상·음성을 처리하면서 추론·도구 호출을 번갈아 하는 네이티브 풀듀플렉스 상호작용을 지원하고, vLLM·vLLM-Omni·SGLang-Omni·llama.cpp·llama.cpp-omni로 돌릴 수 있다. ※ 코드·가중치 모두 Apache-2.0, 컴퓨터 조작(CUA)은 아직 단독 미지원(배경 모델·에이전트와 함께 사용).",
+      "tags": [
+        "Python",
+        "옴니모달",
+        "멀티모달",
+        "음성",
+        "실시간"
+      ],
+      "addedAt": "2027-01-01",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "soxoj/maigret",
+      "vendor": "soxoj",
+      "category": "tool",
+      "summary": "사용자명 하나로 3만 개 이상 사이트를 조회해 계정 흔적과 공개 정보를 모으는 OSINT 조사 CLI·웹 UI. 기본은 상위 500개 사이트를 확인하고 `-a`로 전체를 훑으며, HTML·PDF 보고서와 Docker 이미지(`soxoj/maigret`)를 제공한다. ※ OSINT 개인 식별 정보 수집 용도(교육·합법 목적만, 이용자 책임) · 사이트별 조회가 자주 깨져 유지보수 필요 · 유료 사설 DB·API 별도.",
+      "tags": [
+        "Python",
+        "OSINT",
+        "계정 조사",
+        "CLI"
+      ],
+      "addedAt": "2027-01-01",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "ccch1mneyyy/dsh-Go",
+      "vendor": "ccch1mneyyy",
+      "category": "tool",
+      "summary": "DeepSeek Harness(DSH)와 Claude Code·Codex·Antigravity·Gemini CLI 등 코딩 에이전트를 Android·iOS·HarmonyOS·Windows·macOS·Linux에서 쓰고 SSH로 PC를 원격 조종하는 Flutter/Dart 커뮤니티 클라이언트. API 키를 한 번 넣어 여러 에이전트에서 공유하고 한국어 README(`README.ko.md`)를 제공한다. ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무 · 비공식 커뮤니티 클라이언트 · 코어 AGPL-3.0, `sdk/`·`examples/` MIT 혼합 · 이름·로고·마스코트는 AGPL 제외(수정 배포 시 별도 에셋) · 저장소 약 1.4GB.",
+      "tags": [
+        "Dart",
+        "Flutter",
+        "AI 에이전트",
+        "원격 제어",
+        "한국어"
+      ],
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2027-01-01",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "KeygraphHQ/shannon",
+      "vendor": "KeygraphHQ",
+      "category": "tool",
+      "summary": "웹 애플리케이션·API의 소스 코드를 분석해 공격 경로를 찾고 실제 익스플로이트로 취약점을 증명하는 자율 AI 모의침투 테스트 도구. 로컬이나 CI(GitHub Action·GitLab CI)에서 돌리고 LLM 키는 직접 넣는다(BYOK). ※ AGPL-3.0: 수정·네트워크 서비스 제공 시 소스 공개 의무 · 같은 엔진 기반의 유료 Keygraph Pro($50/개발자·월)·Enterprise 상용 에디션이 별도 존재 · 소유하거나 서면 승인받은 대상에만 실행.",
+      "tags": [
+        "TypeScript",
+        "모의침투",
+        "보안",
+        "AI 에이전트"
+      ],
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "licenseSource": "curated",
+      "addedAt": "2027-01-01",
       "addedVia": "trending"
     }
   ]
