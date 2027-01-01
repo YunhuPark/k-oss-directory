@@ -8,7 +8,8 @@ import { readFile } from 'node:fs/promises';
  * 줄어드는 일을 배포 전에 잡는다.
  */
 const root = new URL('../../', import.meta.url);
-const html = await readFile(new URL('public/index.html', root), 'utf8');
+// HTML 입력의 CRLF/CR은 브라우저에서 LF로 정규화된다. 복사 문구도 같은 기준으로 검사한다.
+const html = (await readFile(new URL('public/index.html', root), 'utf8')).replace(/\r\n?/g, '\n');
 const app = await readFile(new URL('public/app.js', root), 'utf8');
 
 const decode = (text) =>
