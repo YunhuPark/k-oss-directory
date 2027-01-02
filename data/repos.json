@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "repos": [
     {
       "repo": "toss/es-toolkit",
@@ -23220,6 +23220,66 @@
       "licenseName": "GNU Affero General Public License v3.0",
       "licenseSource": "curated",
       "addedAt": "2027-01-01",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "t8y2/motty",
+      "vendor": "t8y2",
+      "category": "tool",
+      "summary": "SSH 터미널·SFTP 파일 전송·포트 포워딩·VNC/RDP 원격 데스크톱·AI 어시스턴트·MCP를 한 창에 모은 Go 네이티브 SSH 클라이언트(Viva UI, 웹뷰 없음). 브라우저 빌드는 Docker 이미지(`t8y2/motty-web`·`ghcr.io/t8y2/motty`)로 돌려 NAS·헤드리스 서버·홈랩에서 쓰고, 선택형 MCP 서버(`motty mcp-serve`)로 외부 에이전트에 터미널 도구를 노출한다. ※ Apache-2.0이나 Motty 이름·로고는 라이선스 제외(수정 배포 시 별도 에셋 필요) · RDP 코어는 MIT `gopher-rdp` 수정본, 서드파티 아이콘·에셋은 각자 라이선스.",
+      "tags": [
+        "Go",
+        "SSH",
+        "SFTP",
+        "터미널",
+        "Docker"
+      ],
+      "addedAt": "2027-01-02",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "AlexsJones/llmfit",
+      "vendor": "AlexsJones",
+      "category": "ai",
+      "summary": "내 PC의 CPU·RAM·GPU·VRAM을 감지해 잘 돌아가는 오픈소스 LLM과 양자화 방식(GGUF·AWQ·GPTQ·EXL2)을 추천하는 Rust TUI·CLI. 품질·속도·적합도·컨텍스트로 점수를 매기고 벤치마크 실측값 공유·GPU 클러스터 배치 플랜·REST API·웹 대시보드를 지원하며 Docker 이미지(`ghcr.io/alexsjones/llmfit`)로도 돌린다.",
+      "tags": [
+        "Rust",
+        "로컬 LLM",
+        "하드웨어",
+        "TUI",
+        "벤치마크"
+      ],
+      "addedAt": "2027-01-02",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "google/osv-scanner",
+      "vendor": "구글",
+      "category": "tool",
+      "summary": "OSV.dev 데이터베이스로 의존성·OS 패키지·컨테이너 이미지의 알려진 취약점을 스캔하는 구글의 Go CLI. 라이선스 점검(`--licenses`)·수정 가이드(Guided Remediation, `fix` 명령)·HTML 출력을 제공하고 GitHub Action과 Docker 이미지(`ghcr.io/google/osv-scanner`)를 지원한다.",
+      "tags": [
+        "Go",
+        "보안",
+        "취약점 스캔",
+        "의존성"
+      ],
+      "docker": true,
+      "addedAt": "2027-01-02",
+      "addedVia": "trending"
+    },
+    {
+      "repo": "huggingface/speech-to-speech",
+      "vendor": "허깅페이스",
+      "category": "ai",
+      "summary": "API 키·클라우드 없이 로컬에서 도는 음성 에이전트 파이프라인. 기본 구성은 Silero VAD → Parakeet TDT → Qwen3.5-4B → Qwen3-TTS이고 단계마다 교체할 수 있으며, OpenAI Realtime 프로토콜(WebSocket·WebRTC)과 호환돼 같은 앱을 자기 PC로 돌릴 수 있다. Docker Compose를 지원한다. ※ 저장소 코드는 Apache-2.0이나 선택 TTS 백엔드 일부 가중치(OmniVoice, Pocket TTS 페르시아어, Phonon 40M)는 비상업(CC-BY-NC) · 기본 파이프라인(Silero VAD MIT, Parakeet TDT v3 CC-BY-4.0, Qwen3.5-4B/Qwen3-TTS Apache-2.0)은 상업 가능.",
+      "tags": [
+        "Python",
+        "음성",
+        "TTS",
+        "STT",
+        "로컬 AI"
+      ],
+      "addedAt": "2027-01-02",
       "addedVia": "trending"
     }
   ]
